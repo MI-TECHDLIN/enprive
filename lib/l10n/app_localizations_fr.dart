@@ -2669,4 +2669,160 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quoteCollapsibleDefaultHeader => 'Extrait exact de la politique';
+
+  @override
+  String get watchAppsSettingTitle =>
+      'Surveiller les changements de mes applis vérifiées';
+
+  @override
+  String get watchAppsSettingSubtitle =>
+      'Vérifie les applis enregistrées sur ce téléphone environ une fois par jour et à l\'ouverture d\'Enprive, puis vous avertit si une mise à jour demande de nouvelles autorisations.';
+
+  @override
+  String get watchAppsNotifPrimeTitle =>
+      'Recevoir une alerte discrète si cette appli change ?';
+
+  @override
+  String get watchAppsNotifPrimeBody =>
+      'Enprive peut vérifier vos applis enregistrées sur ce téléphone environ une fois par jour et vous prévenir si une mise à jour demande une nouvelle autorisation comme Position, Appareil photo ou Micro. Rien ne quitte votre téléphone.';
+
+  @override
+  String get watchAppsNotifPrimeAllowBtn => 'Activer les alertes';
+
+  @override
+  String get watchAppsNotifPrimeSkipBtn => 'Alertes dans l\'appli uniquement';
+
+  @override
+  String get changeAlertNotifChannelName =>
+      'Changements d\'autorisations d\'applis';
+
+  @override
+  String get changeAlertNotifChannelDesc =>
+      'Alertes lorsqu\'une appli enregistrée sur ce téléphone demande une nouvelle autorisation sensible';
+
+  @override
+  String changeAlertNotifTitle(String appName) {
+    return 'Autorisations de $appName modifiées';
+  }
+
+  @override
+  String changeAlertNotifSingleAskedBody(
+    String appName,
+    String permissionName,
+  ) {
+    return '$appName demande maintenant : $permissionName. Vérifier ?';
+  }
+
+  @override
+  String changeAlertNotifSingleAllowedBody(
+    String permissionName,
+    String appName,
+  ) {
+    return '$permissionName est maintenant autorisé pour $appName. Vérifier ?';
+  }
+
+  @override
+  String changeAlertNotifMultipleBody(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return '$appName demande maintenant $count nouvelles autorisations, dont $permissionName. Vérifier ?';
+  }
+
+  @override
+  String changeAlertBannerTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count applis vérifiées ont changé sur ce téléphone',
+      one: '1 appli vérifiée a changé sur ce téléphone',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String changeAlertBannerSingleAsked(String appName, String permissionName) {
+    return '$appName demande maintenant : $permissionName.';
+  }
+
+  @override
+  String changeAlertBannerSingleAllowed(String permissionName, String appName) {
+    return '$permissionName est maintenant autorisé pour $appName.';
+  }
+
+  @override
+  String changeAlertBannerMultiple(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return '$appName présente $count changements d\'autorisations, dont $permissionName.';
+  }
+
+  @override
+  String get changeAlertCardChip => 'Autorisations modifiées';
+
+  @override
+  String get changeAlertBtnViewChanges => 'Ce qui a changé';
+
+  @override
+  String whatChangedSheetTitle(String appName) {
+    return 'Ce qui a changé dans $appName';
+  }
+
+  @override
+  String whatChangedVersionLine(String oldVersion, String newVersion) {
+    return 'Mise à jour de $oldVersion vers $newVersion';
+  }
+
+  @override
+  String get whatChangedBeforeLabel =>
+      'Lors de l\'enregistrement de cette vérification';
+
+  @override
+  String get whatChangedNowLabel => 'Maintenant sur ce téléphone';
+
+  @override
+  String get whatChangedStateNotRequested => 'Non demandée par l\'appli';
+
+  @override
+  String get whatChangedStateRequestedNotAllowed =>
+      'Demandée par l\'appli (actuellement refusée)';
+
+  @override
+  String get whatChangedStateAllowed => 'Autorisée sur ce téléphone';
+
+  @override
+  String get whatChangedWhatItAllowsLabel => 'Ce que permet cette autorisation';
+
+  @override
+  String whatChangedNewPermissionHeader(String permissionName) {
+    return 'Nouvelle autorisation : $permissionName';
+  }
+
+  @override
+  String whatChangedNewlyAllowedHeader(String permissionName) {
+    return 'Nouvellement autorisée : $permissionName';
+  }
+
+  @override
+  String whatChangedRemovedNote(String permissions) {
+    return 'Plus demandée par cette appli : $permissions';
+  }
+
+  @override
+  String get whatChangedCalibratedNotice =>
+      'Votre téléphone indique si cette autorisation est demandée ou accordée. Cela ne prouve pas que l\'appli a réellement consulté ou envoyé des données.';
+
+  @override
+  String get whatChangedBtnReviewApp => 'Vérifier cette appli';
+
+  @override
+  String get whatChangedBtnMarkSeen => 'Marquer comme vu';
+
+  @override
+  String whatChangedMarkedSeenSnack(String appName) {
+    return 'Référence enregistrée mise à jour pour $appName.';
+  }
 }

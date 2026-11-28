@@ -2672,5 +2672,234 @@
   "quoteCollapsibleDefaultHeader": "Exact Policy Excerpt",
   "@quoteCollapsibleDefaultHeader": {
     "description": "Default header for collapsible policy quote box"
+  },
+  "watchAppsSettingTitle": "Watch my checked apps for changes",
+  "@watchAppsSettingTitle": {
+    "description": "Settings switch title for watching saved apps for permission changes"
+  },
+  "watchAppsSettingSubtitle": "Check saved apps on this phone about once a day and whenever you open Enprive, and alert you when an update asks for new permissions.",
+  "@watchAppsSettingSubtitle": {
+    "description": "Settings switch explanation for watching saved apps on-device"
+  },
+  "watchAppsNotifPrimeTitle": "Get a quiet alert if this app changes?",
+  "@watchAppsNotifPrimeTitle": {
+    "description": "Dialog title priming Android 13+ notification permission after saving an app"
+  },
+  "watchAppsNotifPrimeBody": "Enprive can check your saved apps on this phone about once a day and tell you if an update asks for a new permission like Location, Camera, or Microphone. Nothing leaves your phone.",
+  "@watchAppsNotifPrimeBody": {
+    "description": "Dialog body explaining local-only permission change alerts before asking for notification permission"
+  },
+  "watchAppsNotifPrimeAllowBtn": "Turn on alerts",
+  "@watchAppsNotifPrimeAllowBtn": {
+    "description": "Primary button in notification permission priming dialog"
+  },
+  "watchAppsNotifPrimeSkipBtn": "Keep in-app alerts only",
+  "@watchAppsNotifPrimeSkipBtn": {
+    "description": "Secondary button declining push notifications while keeping in-app banners"
+  },
+  "changeAlertNotifChannelName": "App permission changes",
+  "@changeAlertNotifChannelName": {
+    "description": "Android notification channel name for watched app permission change alerts"
+  },
+  "changeAlertNotifChannelDesc": "Alerts when a saved app on this phone asks for a new sensitive permission",
+  "@changeAlertNotifChannelDesc": {
+    "description": "Android notification channel description for watched app permission change alerts"
+  },
+  "changeAlertNotifTitle": "{appName} permissions changed",
+  "@changeAlertNotifTitle": {
+    "description": "Local notification title when a watched app has permission changes",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "changeAlertNotifSingleAskedBody": "{appName} now asks for {permissionName}. Review?",
+  "@changeAlertNotifSingleAskedBody": {
+    "description": "Local notification body when a watched app newly requests one sensitive permission",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "permissionName": {
+        "type": "String"
+      }
+    }
+  },
+  "changeAlertNotifSingleAllowedBody": "{permissionName} is now allowed for {appName}. Review?",
+  "@changeAlertNotifSingleAllowedBody": {
+    "description": "Local notification body when a sensitive permission becomes allowed for a watched app",
+    "placeholders": {
+      "permissionName": {
+        "type": "String"
+      },
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "changeAlertNotifMultipleBody": "{appName} now asks for {count} new permissions, including {permissionName}. Review?",
+  "@changeAlertNotifMultipleBody": {
+    "description": "Local notification body when a watched app has multiple permission changes",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "permissionName": {
+        "type": "String"
+      }
+    }
+  },
+  "changeAlertBannerTitle": "{count, plural, =1{1 checked app changed on this phone} other{{count} checked apps changed on this phone}}",
+  "@changeAlertBannerTitle": {
+    "description": "Headline of in-app banner showing how many watched apps have unseen permission changes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "changeAlertBannerSingleAsked": "{appName} now asks for {permissionName}.",
+  "@changeAlertBannerSingleAsked": {
+    "description": "In-app banner summary when one sensitive permission is newly requested",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "permissionName": {
+        "type": "String"
+      }
+    }
+  },
+  "changeAlertBannerSingleAllowed": "{permissionName} is now allowed for {appName}.",
+  "@changeAlertBannerSingleAllowed": {
+    "description": "In-app banner summary when one sensitive permission is newly allowed",
+    "placeholders": {
+      "permissionName": {
+        "type": "String"
+      },
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "changeAlertBannerMultiple": "{appName} has {count} permission changes, including {permissionName}.",
+  "@changeAlertBannerMultiple": {
+    "description": "In-app banner summary when multiple sensitive permissions changed",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "permissionName": {
+        "type": "String"
+      }
+    }
+  },
+  "changeAlertCardChip": "Permissions changed",
+  "@changeAlertCardChip": {
+    "description": "Badge chip on a saved receipt card when the app's permissions changed"
+  },
+  "changeAlertBtnViewChanges": "What changed",
+  "@changeAlertBtnViewChanges": {
+    "description": "Action button opening the What changed detail sheet"
+  },
+  "whatChangedSheetTitle": "What changed in {appName}",
+  "@whatChangedSheetTitle": {
+    "description": "Header title of the What changed bottom sheet",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "whatChangedVersionLine": "Updated from {oldVersion} to {newVersion}",
+  "@whatChangedVersionLine": {
+    "description": "Subtitle line showing version transition when an app updated",
+    "placeholders": {
+      "oldVersion": {
+        "type": "String"
+      },
+      "newVersion": {
+        "type": "String"
+      }
+    }
+  },
+  "whatChangedBeforeLabel": "When you saved this check",
+  "@whatChangedBeforeLabel": {
+    "description": "Before row label on What changed permission card"
+  },
+  "whatChangedNowLabel": "Now on this phone",
+  "@whatChangedNowLabel": {
+    "description": "Now row label on What changed permission card"
+  },
+  "whatChangedStateNotRequested": "Not asked for by the app",
+  "@whatChangedStateNotRequested": {
+    "description": "Permission state when the app did not request this permission"
+  },
+  "whatChangedStateRequestedNotAllowed": "Asked for by the app (currently not allowed)",
+  "@whatChangedStateRequestedNotAllowed": {
+    "description": "Permission state when the app requests the permission but it is denied"
+  },
+  "whatChangedStateAllowed": "Allowed on this phone",
+  "@whatChangedStateAllowed": {
+    "description": "Permission state when the permission is currently granted on this phone"
+  },
+  "whatChangedWhatItAllowsLabel": "What this permission allows",
+  "@whatChangedWhatItAllowsLabel": {
+    "description": "Section label above the plain-language explanation of a permission"
+  },
+  "whatChangedNewPermissionHeader": "New permission: {permissionName}",
+  "@whatChangedNewPermissionHeader": {
+    "description": "Card heading for a newly requested permission",
+    "placeholders": {
+      "permissionName": {
+        "type": "String"
+      }
+    }
+  },
+  "whatChangedNewlyAllowedHeader": "Newly allowed: {permissionName}",
+  "@whatChangedNewlyAllowedHeader": {
+    "description": "Card heading for a permission that was previously not allowed and is now allowed",
+    "placeholders": {
+      "permissionName": {
+        "type": "String"
+      }
+    }
+  },
+  "whatChangedRemovedNote": "No longer asked for by this app: {permissions}",
+  "@whatChangedRemovedNote": {
+    "description": "Informational line listing sensitive permissions removed in the update",
+    "placeholders": {
+      "permissions": {
+        "type": "String"
+      }
+    }
+  },
+  "whatChangedCalibratedNotice": "Your phone shows whether this permission is requested or allowed. It does not prove whether the app actually accessed or sent data.",
+  "@whatChangedCalibratedNotice": {
+    "description": "Calibrated privacy notice clarifying capability versus proven data transmission"
+  },
+  "whatChangedBtnReviewApp": "Review this app",
+  "@whatChangedBtnReviewApp": {
+    "description": "Primary action button in What changed sheet to run a fresh check on the app"
+  },
+  "whatChangedBtnMarkSeen": "Mark as seen",
+  "@whatChangedBtnMarkSeen": {
+    "description": "Secondary action button in What changed sheet to accept the new baseline"
+  },
+  "whatChangedMarkedSeenSnack": "Updated saved baseline for {appName}.",
+  "@whatChangedMarkedSeenSnack": {
+    "description": "Snackbar confirming that the baseline was updated after marking changes as seen",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
   }
 }

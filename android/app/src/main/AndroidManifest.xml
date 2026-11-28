@@ -2,6 +2,10 @@
     xmlns:tools="http://schemas.android.com/tools">
     <!-- Required for genuine public privacy-policy HTTP(S) retrieval in both debug and release builds -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Optional Android 13+ notification permission requested only after saving a watched app or enabling alerts in Settings -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Allows periodic local JobScheduler permission-change checks to survive device reboots -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Optional special Settings permission used ONLY on user tap of Enprive Check Quick Settings tile -->
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
@@ -61,6 +65,11 @@
                 android:name="android.service.quicksettings.ACTIVE_TILE"
                 android:value="false" />
         </service>
+        <!-- On-device daily permission-change check for saved watched apps (zero network) -->
+        <service
+            android:name=".WatchedAppsJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

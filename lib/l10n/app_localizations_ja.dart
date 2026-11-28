@@ -2480,4 +2480,153 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get quoteCollapsibleDefaultHeader => 'ポリシーの原文の抜粋';
+
+  @override
+  String get watchAppsSettingTitle => 'チェック済みアプリの変更を見守る';
+
+  @override
+  String get watchAppsSettingSubtitle =>
+      '保存したアプリを1日1回ほどとEnpriveを開いたときに端末内で確認し、アップデートで新しい権限が追加されたらお知らせします。';
+
+  @override
+  String get watchAppsNotifPrimeTitle => 'このアプリが変わったら静かにお知らせしますか？';
+
+  @override
+  String get watchAppsNotifPrimeBody =>
+      'Enpriveはこの端末に保存したアプリを1日1回ほど確認し、位置情報やカメラ、マイクなどの新しい権限が追加されたらお知らせできます。情報が端末の外に出ることはありません。';
+
+  @override
+  String get watchAppsNotifPrimeAllowBtn => 'お知らせをオンにする';
+
+  @override
+  String get watchAppsNotifPrimeSkipBtn => 'アプリ内のお知らせのみにする';
+
+  @override
+  String get changeAlertNotifChannelName => 'アプリの権限変更';
+
+  @override
+  String get changeAlertNotifChannelDesc => '保存したアプリが新しい重要な権限を求めたときのお知らせ';
+
+  @override
+  String changeAlertNotifTitle(String appName) {
+    return '$appNameの権限が変わりました';
+  }
+
+  @override
+  String changeAlertNotifSingleAskedBody(
+    String appName,
+    String permissionName,
+  ) {
+    return '$appNameが新しく「$permissionName」を求めています。確認しますか？';
+  }
+
+  @override
+  String changeAlertNotifSingleAllowedBody(
+    String permissionName,
+    String appName,
+  ) {
+    return '$appNameで「$permissionName」が許可されました。確認しますか？';
+  }
+
+  @override
+  String changeAlertNotifMultipleBody(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return '$appNameが「$permissionName」を含む$count件の新しい権限を求めています。確認しますか？';
+  }
+
+  @override
+  String changeAlertBannerTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'この端末で確認済みのアプリ$count件に変更があります',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String changeAlertBannerSingleAsked(String appName, String permissionName) {
+    return '$appNameが新しく「$permissionName」を求めています。';
+  }
+
+  @override
+  String changeAlertBannerSingleAllowed(String permissionName, String appName) {
+    return '$appNameで「$permissionName」が許可されました。';
+  }
+
+  @override
+  String changeAlertBannerMultiple(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return '$appNameには「$permissionName」を含む$count件の権限変更があります。';
+  }
+
+  @override
+  String get changeAlertCardChip => '権限が変更されました';
+
+  @override
+  String get changeAlertBtnViewChanges => '変更内容を見る';
+
+  @override
+  String whatChangedSheetTitle(String appName) {
+    return '$appNameの変更内容';
+  }
+
+  @override
+  String whatChangedVersionLine(String oldVersion, String newVersion) {
+    return '$oldVersionから$newVersionに更新';
+  }
+
+  @override
+  String get whatChangedBeforeLabel => '保存したときの確認結果';
+
+  @override
+  String get whatChangedNowLabel => '現在のこの端末の状態';
+
+  @override
+  String get whatChangedStateNotRequested => 'アプリは求めていませんでした';
+
+  @override
+  String get whatChangedStateRequestedNotAllowed => 'アプリが要求中（現在は不許可）';
+
+  @override
+  String get whatChangedStateAllowed => 'この端末で許可されています';
+
+  @override
+  String get whatChangedWhatItAllowsLabel => 'この権限でできること';
+
+  @override
+  String whatChangedNewPermissionHeader(String permissionName) {
+    return '新しい権限：$permissionName';
+  }
+
+  @override
+  String whatChangedNewlyAllowedHeader(String permissionName) {
+    return '新しく許可：$permissionName';
+  }
+
+  @override
+  String whatChangedRemovedNote(String permissions) {
+    return 'このアプリが求めなくなった権限：$permissions';
+  }
+
+  @override
+  String get whatChangedCalibratedNotice =>
+      '端末の表示は権限が求められているか許可されているかを示します。アプリが実際にデータを取得または送信した証明ではありません。';
+
+  @override
+  String get whatChangedBtnReviewApp => 'このアプリを確認する';
+
+  @override
+  String get whatChangedBtnMarkSeen => '確認済みにする';
+
+  @override
+  String whatChangedMarkedSeenSnack(String appName) {
+    return '$appNameの保存済み基準を更新しました。';
+  }
 }

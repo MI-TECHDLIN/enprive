@@ -4411,6 +4411,215 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exact Policy Excerpt'**
   String get quoteCollapsibleDefaultHeader;
+
+  /// Settings switch title for watching saved apps for permission changes
+  ///
+  /// In en, this message translates to:
+  /// **'Watch my checked apps for changes'**
+  String get watchAppsSettingTitle;
+
+  /// Settings switch explanation for watching saved apps on-device
+  ///
+  /// In en, this message translates to:
+  /// **'Check saved apps on this phone about once a day and whenever you open Enprive, and alert you when an update asks for new permissions.'**
+  String get watchAppsSettingSubtitle;
+
+  /// Dialog title priming Android 13+ notification permission after saving an app
+  ///
+  /// In en, this message translates to:
+  /// **'Get a quiet alert if this app changes?'**
+  String get watchAppsNotifPrimeTitle;
+
+  /// Dialog body explaining local-only permission change alerts before asking for notification permission
+  ///
+  /// In en, this message translates to:
+  /// **'Enprive can check your saved apps on this phone about once a day and tell you if an update asks for a new permission like Location, Camera, or Microphone. Nothing leaves your phone.'**
+  String get watchAppsNotifPrimeBody;
+
+  /// Primary button in notification permission priming dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on alerts'**
+  String get watchAppsNotifPrimeAllowBtn;
+
+  /// Secondary button declining push notifications while keeping in-app banners
+  ///
+  /// In en, this message translates to:
+  /// **'Keep in-app alerts only'**
+  String get watchAppsNotifPrimeSkipBtn;
+
+  /// Android notification channel name for watched app permission change alerts
+  ///
+  /// In en, this message translates to:
+  /// **'App permission changes'**
+  String get changeAlertNotifChannelName;
+
+  /// Android notification channel description for watched app permission change alerts
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts when a saved app on this phone asks for a new sensitive permission'**
+  String get changeAlertNotifChannelDesc;
+
+  /// Local notification title when a watched app has permission changes
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} permissions changed'**
+  String changeAlertNotifTitle(String appName);
+
+  /// Local notification body when a watched app newly requests one sensitive permission
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} now asks for {permissionName}. Review?'**
+  String changeAlertNotifSingleAskedBody(String appName, String permissionName);
+
+  /// Local notification body when a sensitive permission becomes allowed for a watched app
+  ///
+  /// In en, this message translates to:
+  /// **'{permissionName} is now allowed for {appName}. Review?'**
+  String changeAlertNotifSingleAllowedBody(
+    String permissionName,
+    String appName,
+  );
+
+  /// Local notification body when a watched app has multiple permission changes
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} now asks for {count} new permissions, including {permissionName}. Review?'**
+  String changeAlertNotifMultipleBody(
+    String appName,
+    int count,
+    String permissionName,
+  );
+
+  /// Headline of in-app banner showing how many watched apps have unseen permission changes
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 checked app changed on this phone} other{{count} checked apps changed on this phone}}'**
+  String changeAlertBannerTitle(int count);
+
+  /// In-app banner summary when one sensitive permission is newly requested
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} now asks for {permissionName}.'**
+  String changeAlertBannerSingleAsked(String appName, String permissionName);
+
+  /// In-app banner summary when one sensitive permission is newly allowed
+  ///
+  /// In en, this message translates to:
+  /// **'{permissionName} is now allowed for {appName}.'**
+  String changeAlertBannerSingleAllowed(String permissionName, String appName);
+
+  /// In-app banner summary when multiple sensitive permissions changed
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} has {count} permission changes, including {permissionName}.'**
+  String changeAlertBannerMultiple(
+    String appName,
+    int count,
+    String permissionName,
+  );
+
+  /// Badge chip on a saved receipt card when the app's permissions changed
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions changed'**
+  String get changeAlertCardChip;
+
+  /// Action button opening the What changed detail sheet
+  ///
+  /// In en, this message translates to:
+  /// **'What changed'**
+  String get changeAlertBtnViewChanges;
+
+  /// Header title of the What changed bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'What changed in {appName}'**
+  String whatChangedSheetTitle(String appName);
+
+  /// Subtitle line showing version transition when an app updated
+  ///
+  /// In en, this message translates to:
+  /// **'Updated from {oldVersion} to {newVersion}'**
+  String whatChangedVersionLine(String oldVersion, String newVersion);
+
+  /// Before row label on What changed permission card
+  ///
+  /// In en, this message translates to:
+  /// **'When you saved this check'**
+  String get whatChangedBeforeLabel;
+
+  /// Now row label on What changed permission card
+  ///
+  /// In en, this message translates to:
+  /// **'Now on this phone'**
+  String get whatChangedNowLabel;
+
+  /// Permission state when the app did not request this permission
+  ///
+  /// In en, this message translates to:
+  /// **'Not asked for by the app'**
+  String get whatChangedStateNotRequested;
+
+  /// Permission state when the app requests the permission but it is denied
+  ///
+  /// In en, this message translates to:
+  /// **'Asked for by the app (currently not allowed)'**
+  String get whatChangedStateRequestedNotAllowed;
+
+  /// Permission state when the permission is currently granted on this phone
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed on this phone'**
+  String get whatChangedStateAllowed;
+
+  /// Section label above the plain-language explanation of a permission
+  ///
+  /// In en, this message translates to:
+  /// **'What this permission allows'**
+  String get whatChangedWhatItAllowsLabel;
+
+  /// Card heading for a newly requested permission
+  ///
+  /// In en, this message translates to:
+  /// **'New permission: {permissionName}'**
+  String whatChangedNewPermissionHeader(String permissionName);
+
+  /// Card heading for a permission that was previously not allowed and is now allowed
+  ///
+  /// In en, this message translates to:
+  /// **'Newly allowed: {permissionName}'**
+  String whatChangedNewlyAllowedHeader(String permissionName);
+
+  /// Informational line listing sensitive permissions removed in the update
+  ///
+  /// In en, this message translates to:
+  /// **'No longer asked for by this app: {permissions}'**
+  String whatChangedRemovedNote(String permissions);
+
+  /// Calibrated privacy notice clarifying capability versus proven data transmission
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone shows whether this permission is requested or allowed. It does not prove whether the app actually accessed or sent data.'**
+  String get whatChangedCalibratedNotice;
+
+  /// Primary action button in What changed sheet to run a fresh check on the app
+  ///
+  /// In en, this message translates to:
+  /// **'Review this app'**
+  String get whatChangedBtnReviewApp;
+
+  /// Secondary action button in What changed sheet to accept the new baseline
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as seen'**
+  String get whatChangedBtnMarkSeen;
+
+  /// Snackbar confirming that the baseline was updated after marking changes as seen
+  ///
+  /// In en, this message translates to:
+  /// **'Updated saved baseline for {appName}.'**
+  String whatChangedMarkedSeenSnack(String appName);
 }
 
 class _AppLocalizationsDelegate

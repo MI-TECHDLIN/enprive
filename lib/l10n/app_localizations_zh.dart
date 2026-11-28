@@ -2422,4 +2422,153 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get quoteCollapsibleDefaultHeader => '政策原文摘录';
+
+  @override
+  String get watchAppsSettingTitle => '关注我检查过的应用变化';
+
+  @override
+  String get watchAppsSettingSubtitle =>
+      '每天大约一次以及打开 Enprive 时在此手机上检查已保存的应用，若更新请求了新权限便提醒您。';
+
+  @override
+  String get watchAppsNotifPrimeTitle => '此应用发生变化时接收轻声提醒？';
+
+  @override
+  String get watchAppsNotifPrimeBody =>
+      'Enprive 可以每天大约一次在此手机上检查您保存的应用，并在更新请求位置、相机或麦克风等新权限时告诉您。所有信息都留在您的手机上。';
+
+  @override
+  String get watchAppsNotifPrimeAllowBtn => '开启提醒';
+
+  @override
+  String get watchAppsNotifPrimeSkipBtn => '仅保留应用内提醒';
+
+  @override
+  String get changeAlertNotifChannelName => '应用权限变化';
+
+  @override
+  String get changeAlertNotifChannelDesc => '当此手机上已保存的应用请求新的敏感权限时发出提醒';
+
+  @override
+  String changeAlertNotifTitle(String appName) {
+    return '$appName 权限已变化';
+  }
+
+  @override
+  String changeAlertNotifSingleAskedBody(
+    String appName,
+    String permissionName,
+  ) {
+    return '$appName 现在请求“$permissionName”。要审查吗？';
+  }
+
+  @override
+  String changeAlertNotifSingleAllowedBody(
+    String permissionName,
+    String appName,
+  ) {
+    return '$appName 现已获得“$permissionName”权限。要审查吗？';
+  }
+
+  @override
+  String changeAlertNotifMultipleBody(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return '$appName 现在请求 $count 项新权限，包括“$permissionName”。要审查吗？';
+  }
+
+  @override
+  String changeAlertBannerTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '此手机上有 $count 个已检查的应用发生变化',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String changeAlertBannerSingleAsked(String appName, String permissionName) {
+    return '$appName 现在请求“$permissionName”。';
+  }
+
+  @override
+  String changeAlertBannerSingleAllowed(String permissionName, String appName) {
+    return '$appName 现已获得“$permissionName”权限。';
+  }
+
+  @override
+  String changeAlertBannerMultiple(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return '$appName 有 $count 项权限变化，包括“$permissionName”。';
+  }
+
+  @override
+  String get changeAlertCardChip => '权限已变化';
+
+  @override
+  String get changeAlertBtnViewChanges => '查看变化';
+
+  @override
+  String whatChangedSheetTitle(String appName) {
+    return '$appName 的变化';
+  }
+
+  @override
+  String whatChangedVersionLine(String oldVersion, String newVersion) {
+    return '已从 $oldVersion 更新到 $newVersion';
+  }
+
+  @override
+  String get whatChangedBeforeLabel => '保存此检查时';
+
+  @override
+  String get whatChangedNowLabel => '现在在此手机上';
+
+  @override
+  String get whatChangedStateNotRequested => '应用未请求';
+
+  @override
+  String get whatChangedStateRequestedNotAllowed => '应用已请求（当前未允许）';
+
+  @override
+  String get whatChangedStateAllowed => '已在此手机上允许';
+
+  @override
+  String get whatChangedWhatItAllowsLabel => '此权限允许的内容';
+
+  @override
+  String whatChangedNewPermissionHeader(String permissionName) {
+    return '新权限：$permissionName';
+  }
+
+  @override
+  String whatChangedNewlyAllowedHeader(String permissionName) {
+    return '新增允许：$permissionName';
+  }
+
+  @override
+  String whatChangedRemovedNote(String permissions) {
+    return '此应用不再请求：$permissions';
+  }
+
+  @override
+  String get whatChangedCalibratedNotice =>
+      '您的手机显示该权限是被请求还是被允许。这并不能证明应用实际上访问或发送了数据。';
+
+  @override
+  String get whatChangedBtnReviewApp => '审查此应用';
+
+  @override
+  String get whatChangedBtnMarkSeen => '标记为已看';
+
+  @override
+  String whatChangedMarkedSeenSnack(String appName) {
+    return '已更新 $appName 的保存基准。';
+  }
 }

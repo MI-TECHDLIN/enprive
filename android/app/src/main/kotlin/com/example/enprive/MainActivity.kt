@@ -1,12 +1,15 @@
 package com.example.enprive
 
+import android.Manifest
 import android.app.Activity
 import android.app.KeyguardManager
 import android.app.StatusBarManager
 import android.content.ActivityNotFoundException
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.drawable.Icon
 import android.net.Uri
@@ -50,11 +53,15 @@ class MainActivity : FlutterActivity() {
     private val CHANNEL = "com.enprive/hybrid_ai"
     private val TAG = "EnpriveHybridAi"
     private val PICK_DOCUMENT_REQUEST_CODE = 4091
+    private val REQUEST_POST_NOTIFICATIONS_CODE = 4092
     private var initialSelectedText: String? = null
     private var initialIncomingPayload: Map<String, Any?>? = null
     private var initialCompanionInvocation: CompanionContract.CompanionInvocation? = null
+    private var initialChangeAlertPackage: String? = null
     private val companionInvocationTracker = CompanionContract.InvocationTracker()
     private var pendingDocumentResult: MethodChannel.Result? = null
+    private var pendingNotificationPermResult: MethodChannel.Result? = null
+    private var packageReplacedReceiver: BroadcastReceiver? = null
     private var voicePlayer: DeniVoicePlayer? = null
     private var methodChannel: MethodChannel? = null
     private var companionChannel: MethodChannel? = null
@@ -84,6 +91,51 @@ class MainActivity : FlutterActivity() {
                 }
             },
         )
+
+        registerRuntimePackageReplacedReceiver()
+    }
+
+    private fun registerRuntimePackageReplacedReceiver() {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                if (intent?.action != Intent.ACTION_PACKAGE_REPLACED) return
+                val updatedPkg = intent.data?.schemeSpecificPart?.trim() ?: return
+                if (!CompanionContract.isValidAndroidPackageName(updatedPkg)) return
+                lifecycleScope.launch(Dispatchers.IO) {
+                    val diff = WatchedAppsRunner.checkSinglePackage(
+                        context = applicationContext,
+                        packageName = updatedPkg,
+                        postNotifications = true,
+                    )
+                    if (diff != null && (diff.hasReportableChange || diff.versionChangedOnly)) {
+                        withContext(Dispatchers.Main) {
+                            try {
+                                methodChannel?.invokeMethod(
+                                    "onWatchedAppChanged",
+                                    mapOf("packageName" to updatedPkg),
+                                )
+                            } catch (_: Exception) {
+                                // Flutter engine may be detached.
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        val filter = IntentFilter(Intent.ACTION_PACKAGE_REPLACED).apply {
+            addDataScheme("package")
+        }
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            } else {
+                @Suppress("UnspecifiedRegisterReceiverFlag")
+                registerReceiver(receiver, filter)
+            }
+            packageReplacedReceiver = receiver
+        } catch (e: Throwable) {
+            Log.w(TAG, "Runtime PACKAGE_REPLACED receiver skipped (${e.javaClass.simpleName})")
+        }
     }
 
     override fun onStop() {
@@ -94,6 +146,10 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        try {
+            packageReplacedReceiver?.let { unregisterReceiver(it) }
+            packageReplacedReceiver = null
+        } catch (_: Exception) {}
         try {
             voicePlayer?.release()
             voicePlayer = null
@@ -139,10 +195,44 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQUEST_POST_NOTIFICATIONS_CODE) return
+        val callback = pendingNotificationPermResult
+        pendingNotificationPermResult = null
+        val granted = grantResults.isNotEmpty() &&
+            grantResults[0] == PackageManager.PERMISSION_GRANTED
+        callback?.success(granted)
+    }
+
     private fun handleIncomingTextIntent(
         incomingIntent: Intent?,
         dispatchIfAttached: Boolean,
     ) {
+        if (incomingIntent?.action == PermissionChangeNotifier.ACTION_OPEN_CHANGE_ALERT) {
+            val pkg = incomingIntent
+                .getStringExtra(PermissionChangeNotifier.EXTRA_PACKAGE_NAME)
+                ?.trim()
+                ?.takeIf { CompanionContract.isValidAndroidPackageName(it) }
+                ?: return
+            val activeChannel = methodChannel
+            if (dispatchIfAttached && activeChannel != null) {
+                initialChangeAlertPackage = null
+                activeChannel.invokeMethod(
+                    "onOpenChangeAlert",
+                    mapOf("packageName" to pkg),
+                )
+            } else {
+                initialChangeAlertPackage = pkg
+            }
+            Log.d(TAG, "Received OPEN_CHANGE_ALERT intent")
+            return
+        }
+
         if (incomingIntent?.action == CompanionContract.ACTION_OPEN_COMPANION) {
             val invocation = CompanionContract.parseCompanionInvocation(
                 intent = incomingIntent,
@@ -563,6 +653,79 @@ class MainActivity : FlutterActivity() {
                     }
                     // Strictly local on-device result - never leaves the device
                     result.success(snapshotMap)
+                }
+
+                "syncWatchedApps" -> {
+                    val enabled = call.argument<Boolean>("enabled") ?: false
+                    val rawBaselines = call.argument<List<*>>("baselines")
+                    val rawTemplates = call.argument<Map<*, *>>("templates")
+                    val baselines = WatchedAppsDiffEngine.parseBaselinesFromChannel(rawBaselines)
+                    val templates = if (rawTemplates != null) {
+                        WatchNotificationTemplates.fromMap(rawTemplates)
+                    } else {
+                        null
+                    }
+                    lifecycleScope.launch(Dispatchers.IO) {
+                        WatchedAppsStore.syncFromFlutter(
+                            context = applicationContext,
+                            enabled = enabled,
+                            baselines = baselines,
+                            templates = templates,
+                        )
+                        WatchedAppsScheduler.syncSchedule(applicationContext)
+                        if (!enabled || baselines.isEmpty()) {
+                            PermissionChangeNotifier.cancelNotification(applicationContext, null)
+                        }
+                        withContext(Dispatchers.Main) {
+                            result.success(true)
+                        }
+                    }
+                }
+
+                "cancelWatchedAppNotification" -> {
+                    val pkg = call.argument<String>("packageName")?.trim()?.takeIf { it.isNotEmpty() }
+                    WatchedAppsStore.clearNotified(applicationContext, pkg)
+                    PermissionChangeNotifier.cancelNotification(applicationContext, pkg)
+                    result.success(true)
+                }
+
+                "getNotificationPermissionStatus" -> {
+                    val requiresRuntime = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                    val granted = PermissionChangeNotifier.isNotificationPermissionGranted(applicationContext)
+                    val canPost = PermissionChangeNotifier.canPostNotifications(applicationContext)
+                    result.success(
+                        mapOf(
+                            "granted" to granted,
+                            "requiresRuntimePermission" to requiresRuntime,
+                            "canPost" to canPost,
+                        ),
+                    )
+                }
+
+                "requestNotificationPermission" -> {
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                        result.success(true)
+                        return@setMethodCallHandler
+                    }
+                    if (PermissionChangeNotifier.isNotificationPermissionGranted(applicationContext)) {
+                        result.success(true)
+                        return@setMethodCallHandler
+                    }
+                    if (pendingNotificationPermResult != null) {
+                        result.success(false)
+                        return@setMethodCallHandler
+                    }
+                    pendingNotificationPermResult = result
+                    requestPermissions(
+                        arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                        REQUEST_POST_NOTIFICATIONS_CODE,
+                    )
+                }
+
+                "getInitialChangeAlertPackage" -> {
+                    val pkg = initialChangeAlertPackage
+                    initialChangeAlertPackage = null
+                    result.success(pkg)
                 }
 
                 "analyseText" -> {
