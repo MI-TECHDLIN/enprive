@@ -81,6 +81,8 @@ abstract final class EnpriveM3ETheme {
     final s = dynamicSchemeFor(brightness, contrastLevel: contrastLevel);
     Color c(DynamicColor role) => Color(role.getArgb(s));
     final review = EnpriveStaticColors.reviewAmber(brightness);
+    final isStandardLight =
+        brightness == Brightness.light && contrastLevel == standardContrast;
 
     return M3EColorScheme(
       brightness: brightness,
@@ -100,21 +102,39 @@ abstract final class EnpriveM3ETheme {
       onError: c(MaterialDynamicColors.onError),
       errorContainer: c(MaterialDynamicColors.errorContainer),
       onErrorContainer: c(MaterialDynamicColors.onErrorContainer),
-      surface: c(MaterialDynamicColors.surface),
+      surface: isStandardLight
+          ? const Color(0xFFFBFBF8)
+          : c(MaterialDynamicColors.surface),
       onSurface: c(MaterialDynamicColors.onSurface),
       onSurfaceVariant: c(MaterialDynamicColors.onSurfaceVariant),
-      surfaceContainerLowest: c(MaterialDynamicColors.surfaceContainerLowest),
-      surfaceContainerLow: c(MaterialDynamicColors.surfaceContainerLow),
-      surfaceContainer: c(MaterialDynamicColors.surfaceContainer),
-      surfaceContainerHigh: c(MaterialDynamicColors.surfaceContainerHigh),
-      surfaceContainerHighest: c(MaterialDynamicColors.surfaceContainerHighest),
-      surfaceDim: c(MaterialDynamicColors.surfaceDim),
-      surfaceBright: c(MaterialDynamicColors.surfaceBright),
+      surfaceContainerLowest: isStandardLight
+          ? const Color(0xFFFFFFFF)
+          : c(MaterialDynamicColors.surfaceContainerLowest),
+      surfaceContainerLow: isStandardLight
+          ? const Color(0xFFFFFFFF)
+          : c(MaterialDynamicColors.surfaceContainerLow),
+      surfaceContainer: isStandardLight
+          ? const Color(0xFFFFFFFF)
+          : c(MaterialDynamicColors.surfaceContainer),
+      surfaceContainerHigh: isStandardLight
+          ? const Color(0xFFF2F1EC)
+          : c(MaterialDynamicColors.surfaceContainerHigh),
+      surfaceContainerHighest: isStandardLight
+          ? const Color(0xFFEAE8E1)
+          : c(MaterialDynamicColors.surfaceContainerHighest),
+      surfaceDim: isStandardLight
+          ? const Color(0xFFE4E2DC)
+          : c(MaterialDynamicColors.surfaceDim),
+      surfaceBright: isStandardLight
+          ? const Color(0xFFFFFFFF)
+          : c(MaterialDynamicColors.surfaceBright),
       inverseSurface: c(MaterialDynamicColors.inverseSurface),
       onInverseSurface: c(MaterialDynamicColors.inverseOnSurface),
       inversePrimary: c(MaterialDynamicColors.inversePrimary),
       outline: c(MaterialDynamicColors.outline),
-      outlineVariant: c(MaterialDynamicColors.outlineVariant),
+      outlineVariant: isStandardLight
+          ? const Color(0xFFE2E0D8)
+          : c(MaterialDynamicColors.outlineVariant),
       shadow: c(MaterialDynamicColors.shadow),
       scrim: c(MaterialDynamicColors.scrim),
       surfaceTint: const Color(0x00000000),
@@ -126,7 +146,9 @@ abstract final class EnpriveM3ETheme {
       success: c(MaterialDynamicColors.secondary),
       warning: review.color,
       danger: c(MaterialDynamicColors.error),
-      surfaceStrong: c(MaterialDynamicColors.surfaceContainerHigh),
+      surfaceStrong: isStandardLight
+          ? const Color(0xFFF2F1EC)
+          : c(MaterialDynamicColors.surfaceContainerHigh),
       onSurfaceStrong: c(MaterialDynamicColors.onSurface),
       outlineStrong: c(MaterialDynamicColors.outline),
     );
@@ -318,9 +340,9 @@ abstract final class EnpriveM3ETheme {
         cornerRadius: EnpriveRadii.chip,
         outlineWidth: 1,
       ),
-      navigationBarTheme: const M3ENavigationBarTheme(
+      navigationBarTheme: const EnpriveM3ENavigationBarTheme(
         elevation: M3EElevation.level0,
-        activeLabelWeight: FontWeight.w700,
+        activeLabelWeight: FontWeight.w600,
         inactiveLabelWeight: FontWeight.w500,
       ),
     );
@@ -341,6 +363,27 @@ abstract final class EnpriveM3ETheme {
         ? darkThemeData
         : lightThemeData;
   }
+}
+
+/// Custom [M3ENavigationBarTheme] that gives the bottom navigation bar its own
+/// slightly deeper Material 3 surface container tone (`surfaceContainerHigh` in
+/// light mode) and renders the selected destination label in medium weight
+/// (`w600`) with the primary teal accent color (`scheme.primary`).
+class EnpriveM3ENavigationBarTheme extends M3ENavigationBarTheme {
+  const EnpriveM3ENavigationBarTheme({
+    super.elevation = M3EElevation.level0,
+    super.activeLabelWeight = FontWeight.w600,
+    super.inactiveLabelWeight = FontWeight.w500,
+  });
+
+  @override
+  Color containerColor(M3EColorScheme scheme) =>
+      scheme.brightness == Brightness.dark
+          ? scheme.surfaceContainer
+          : scheme.surfaceContainerHigh;
+
+  @override
+  Color activeLabelColor(M3EColorScheme scheme) => scheme.primary;
 }
 
 extension on M3ETypeScale {

@@ -117,7 +117,13 @@ void main() {
         final shellRest = tester.widget<AnimatedContainer>(shellFinder);
         final restDecoration = shellRest.decoration! as BoxDecoration;
         expect(restDecoration.boxShadow, isNull);
-        expect(restDecoration.border, isNull);
+        expect(
+          restDecoration.border,
+          Border.all(
+            color: EnpriveM3ETheme.lightColorScheme.outlineVariant,
+            width: 1.0,
+          ),
+        );
         expect(shellRest.margin, isNull);
         expect(
           restDecoration.color,

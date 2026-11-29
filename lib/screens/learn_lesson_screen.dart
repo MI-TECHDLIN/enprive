@@ -397,6 +397,9 @@ class _LearnLessonScreenState extends State<LearnLessonScreen> {
                         decoration: BoxDecoration(
                           color: scheme.surfaceContainerLow,
                           borderRadius: BorderRadius.circular(EnpriveRadii.xl),
+                          border: Theme.of(context).brightness == Brightness.dark
+                              ? null
+                              : Border.all(color: scheme.outlineVariant),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -569,6 +572,9 @@ class _LearnLessonScreenState extends State<LearnLessonScreen> {
                         decoration: BoxDecoration(
                           color: scheme.surfaceContainerLow,
                           borderRadius: BorderRadius.circular(EnpriveRadii.card),
+                          border: Theme.of(context).brightness == Brightness.dark
+                              ? null
+                              : Border.all(color: scheme.outlineVariant),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -770,7 +776,9 @@ class _LearnLessonScreenState extends State<LearnLessonScreen> {
       // Pinned bottom action bar keeps offline Listen/Stop reachable at all scroll depths
       bottomNavigationBar: Material(
         key: const Key('learn_lesson_audio_bar'),
-        color: scheme.surfaceContainer,
+        color: Theme.of(context).brightness == Brightness.dark
+            ? scheme.surfaceContainer
+            : scheme.surfaceContainerHigh,
         elevation: 0,
         child: SafeArea(
           top: false,
@@ -1074,7 +1082,12 @@ class _LessonNavTile extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: scheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(EnpriveRadii.md),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(EnpriveRadii.md),
+          side: Theme.of(context).brightness == Brightness.dark
+              ? BorderSide.none
+              : BorderSide(color: scheme.outlineVariant),
+        ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onPressed,
@@ -1181,7 +1194,14 @@ class _QuickCheckOptionButton extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: bg,
-        borderRadius: BorderRadius.circular(EnpriveRadii.md),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(EnpriveRadii.md),
+          side: (!isCorrectChoice &&
+                  !isIncorrectChoice &&
+                  Theme.of(context).brightness != Brightness.dark)
+              ? BorderSide(color: scheme.outlineVariant)
+              : BorderSide.none,
+        ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onPressed,

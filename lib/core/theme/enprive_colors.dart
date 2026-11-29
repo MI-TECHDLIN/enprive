@@ -12,15 +12,15 @@ import 'package:material_color_utilities/material_color_utilities.dart';
 /// record of the previous palette.
 abstract final class EnpriveColors {
   // ===========================================================================
-  // 1. Light Mode Surfaces ("Warm Archival Paper")
+  // 1. Light Mode Surfaces ("Soft Paper White")
   // ===========================================================================
-  static const Color paper = Color(0xFFFAF8F5);
+  static const Color paper = Color(0xFFFBFBF8);
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color surfaceMuted = Color(0xFFF3F1EC);
-  static const Color surfaceContainer = Color(0xFFECE9E2);
-  static const Color surfaceContainerHigh = Color(0xFFE4E0D7);
-  static const Color quoteSurface = Color(0xFFF6F1E7);
-  static const Color lightHairline = Color(0xFFE2DDD5);
+  static const Color surfaceMuted = Color(0xFFF2F1EC);
+  static const Color surfaceContainer = Color(0xFFFFFFFF);
+  static const Color surfaceContainerHigh = Color(0xFFF2F1EC);
+  static const Color quoteSurface = Color(0xFFF2F1EC);
+  static const Color lightHairline = Color(0xFFE2E0D8);
   static const Color lightStrongBorder = Color(0xFFC4BDB2);
 
   // ===========================================================================

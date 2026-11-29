@@ -42,6 +42,13 @@ void main() {
         final m3eLight = EnpriveM3ETheme.lightColorScheme;
 
         expect(m3eLight.brightness, Brightness.light);
+        expect(m3eLight.surface, const Color(0xFFFBFBF8));
+        expect(m3eLight.surfaceContainer, const Color(0xFFFFFFFF));
+        expect(m3eLight.surfaceContainerLow, const Color(0xFFFFFFFF));
+        expect(m3eLight.surfaceContainerHigh, const Color(0xFFF2F1EC));
+        expect(m3eLight.outlineVariant, const Color(0xFFE2E0D8));
+        expect(surfaces.canvas, const Color(0xFFFBFBF8));
+        expect(surfaces.card, const Color(0xFFFFFFFF));
         expect(
           EnpriveContrast.contrastRatio(m3eLight.onPrimary, m3eLight.primary),
           greaterThanOrEqualTo(6.0),

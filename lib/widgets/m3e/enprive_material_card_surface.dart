@@ -160,12 +160,24 @@ class _EnpriveMaterialCardSurfaceState
         ? Curves.linear
         : motion.emphasizedCurve;
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final scheme = EnpriveM3ETheme.of(context).colorScheme;
+    final Color? defaultLightOutlineColor = !isDark &&
+            !effectiveSelected &&
+            (widget.variant == EnpriveCardVariant.elevated ||
+                widget.variant == EnpriveCardVariant.outlined)
+        ? scheme.outlineVariant
+        : null;
+    final Color? effectiveBorderColor =
+        widget.borderColor ?? defaultLightOutlineColor;
+    final double effectiveBorderWidth = widget.borderWidth ?? 1.0;
+
     Widget cardBody = M3ECard(
       variant: M3ECardVariant.filled,
       color: faceColor,
       elevation: 0,
-      // No border argument: M3ECard turns any BorderSide (even
-      // BorderSide.none) into Border.all, which paints a 1px hairline.
+      // No border argument here: animatedShell below owns the single crisp
+      // outline so M3ECard never double-paints a concentric inner border.
       borderRadius: activeRadius,
       padding: EdgeInsets.zero,
       enabled: widget.enabled,
@@ -195,7 +207,16 @@ class _EnpriveMaterialCardSurfaceState
     Widget animatedShell = AnimatedContainer(
       duration: animDuration,
       curve: animCurve,
-      decoration: BoxDecoration(color: faceColor, borderRadius: activeRadius),
+      decoration: BoxDecoration(
+        color: faceColor,
+        borderRadius: activeRadius,
+        border: effectiveBorderColor != null
+            ? Border.all(
+                color: effectiveBorderColor,
+                width: effectiveBorderWidth,
+              )
+            : null,
+      ),
       clipBehavior: Clip.antiAlias,
       child: cardBody,
     );

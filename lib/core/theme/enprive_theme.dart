@@ -12,7 +12,8 @@ export 'enprive_tokens.dart';
 /// Enprive Material 3 Expressive Theme Foundation (Single Source of Truth),
 /// Direction A "Calm evidence":
 /// - Color: every role comes from [EnpriveM3ETheme.colorSchemeFor], generated
-///   from Deni's body teal. Light is warm paper (`surface` `#FFF8F4`) with a
+///   from Deni's body teal. Light is soft paper white (`surface` `#FBFBF8`)
+///   with plain white (`#FFFFFF`) cards outlined by `outlineVariant` and a
 ///   teal primary; dark is warm charcoal with the same teal hue.
 /// - Elevation: tonal surface steps only, no outlines or drop shadows.
 /// - Typography:
@@ -276,8 +277,13 @@ abstract final class EnpriveTheme {
         color: surfaces.card,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(EnpriveRadii.card)),
+        shape: RoundedRectangleBorder(
+          borderRadius: const BorderRadius.all(
+            Radius.circular(EnpriveRadii.card),
+          ),
+          side: isDark
+              ? BorderSide.none
+              : BorderSide(color: colorScheme.outlineVariant),
         ),
       ),
       appBarTheme: AppBarTheme(
@@ -299,7 +305,9 @@ abstract final class EnpriveTheme {
             : SystemUiOverlayStyle.dark,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: colorScheme.surfaceContainer,
+        backgroundColor: isDark
+            ? colorScheme.surfaceContainer
+            : colorScheme.surfaceContainerHigh,
         indicatorColor: colorScheme.secondaryContainer,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -309,8 +317,8 @@ abstract final class EnpriveTheme {
           return TextStyle(
             fontFamily: secondaryFontBaseFamily,
             fontSize: 12,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? primaryInk : secondaryInk,
+            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+            color: selected ? colorScheme.primary : secondaryInk,
           );
         }),
       ),
