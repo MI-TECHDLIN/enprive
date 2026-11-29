@@ -3067,6 +3067,42 @@ class AppLocalizationsJa extends AppLocalizations {
       'アプリ提供元に質問するための3ステップ図です。ステップ1、根拠から始める、確認したポリシーの引用や権限を示します。ステップ2、明確に質問する、提供先や保存期間や削除方法を尋ねます。ステップ3、自分で確認して送信、Enpriveは下書きを手伝うだけで送信はしません、返信を保管します。破線枠には「子どもの個人情報は書かない、本名、学校名、生年月日、写真は入れないでください。」とあります。下ではDeniがレシートを持ち、「企業からの返信は企業の説明であり、アプリが実際に送信する内容の証明ではありません。」と添えています。';
 
   @override
+  String get onDeviceAiStatusLabel => '端末内AI';
+
+  @override
+  String get onDeviceAiStatusChecking => '確認中...';
+
+  @override
+  String get onDeviceAiStatusReady => 'この端末で利用できます';
+
+  @override
+  String get onDeviceAiStatusDownloadable =>
+      'Wi-Fiでダウンロードできます、現在はオフラインスキャナーを使用中';
+
+  @override
+  String get onDeviceAiStatusDownloading => '端末内モデルをダウンロード中...';
+
+  @override
+  String onDeviceAiStatusDownloadingPercent(int percent) {
+    return '端末内モデルをダウンロード中、$percent%';
+  }
+
+  @override
+  String get onDeviceAiStatusUnsupported => 'この端末では非対応です、オフラインスキャナーを使用します';
+
+  @override
+  String get onDeviceAiStatusError => '現在は確認できませんでした、オフラインスキャナーを使用します';
+
+  @override
+  String get onDeviceAiStatusExplanation =>
+      'Enpriveは常に端末内で先にポリシーを確認し、あなたが同意しない限りクラウドは使いません。';
+
+  @override
+  String onDeviceAiStatusSemantics(String status) {
+    return '端末内AI：$status';
+  }
+
+  @override
   String get learnResourceTypeVideo => '動画';
 
   @override

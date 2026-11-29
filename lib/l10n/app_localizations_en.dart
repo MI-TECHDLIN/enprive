@@ -3217,6 +3217,45 @@ class AppLocalizationsEn extends AppLocalizations {
       'A three-step guide for asking an app maker a question. Step 1: Start with evidence, point to the exact policy quote or phone permission you saw. Step 2: Ask a clear question, ask who gets data, how long it stays, or how to delete it. Step 3: Review and send yourself, Enprive helps draft it and never sends it for you, keep the reply. A dashed reminder box says: Leave out private child details, do not include a child\'s full name, school, birthday, or photos in your message. Below, Deni holds a receipt beside a note: A company\'s reply is their statement, not proof of what the app sends.';
 
   @override
+  String get onDeviceAiStatusLabel => 'On-device AI';
+
+  @override
+  String get onDeviceAiStatusChecking => 'Checking...';
+
+  @override
+  String get onDeviceAiStatusReady => 'Ready on this phone';
+
+  @override
+  String get onDeviceAiStatusDownloadable =>
+      'Ready to download on Wi-Fi, using the offline scanner for now';
+
+  @override
+  String get onDeviceAiStatusDownloading =>
+      'Downloading the on-device model...';
+
+  @override
+  String onDeviceAiStatusDownloadingPercent(int percent) {
+    return 'Downloading the on-device model, $percent%';
+  }
+
+  @override
+  String get onDeviceAiStatusUnsupported =>
+      'Not supported on this phone, using the offline scanner';
+
+  @override
+  String get onDeviceAiStatusError =>
+      'Could not check right now, using the offline scanner';
+
+  @override
+  String get onDeviceAiStatusExplanation =>
+      'Enprive always checks policies on your phone first and never uses the cloud unless you say yes.';
+
+  @override
+  String onDeviceAiStatusSemantics(String status) {
+    return 'On-device AI: $status';
+  }
+
+  @override
   String get learnResourceTypeVideo => 'Video';
 
   @override

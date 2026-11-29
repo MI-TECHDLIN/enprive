@@ -5341,6 +5341,66 @@ abstract class AppLocalizations {
   /// **'A three-step guide for asking an app maker a question. Step 1: Start with evidence, point to the exact policy quote or phone permission you saw. Step 2: Ask a clear question, ask who gets data, how long it stays, or how to delete it. Step 3: Review and send yourself, Enprive helps draft it and never sends it for you, keep the reply. A dashed reminder box says: Leave out private child details, do not include a child\'s full name, school, birthday, or photos in your message. Below, Deni holds a receipt beside a note: A company\'s reply is their statement, not proof of what the app sends.'**
   String get learnAskMakerDiagramSemantic;
 
+  /// Plain label for the On-device AI status row in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'On-device AI'**
+  String get onDeviceAiStatusLabel;
+
+  /// Status text while checking whether on-device AI is available
+  ///
+  /// In en, this message translates to:
+  /// **'Checking...'**
+  String get onDeviceAiStatusChecking;
+
+  /// Status text when the on-device AI model is downloaded and ready
+  ///
+  /// In en, this message translates to:
+  /// **'Ready on this phone'**
+  String get onDeviceAiStatusReady;
+
+  /// Status text when the phone supports on-device AI but the model is not downloaded yet
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to download on Wi-Fi, using the offline scanner for now'**
+  String get onDeviceAiStatusDownloadable;
+
+  /// Status text while the on-device model is downloading without a known percentage
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading the on-device model...'**
+  String get onDeviceAiStatusDownloading;
+
+  /// Status text while the on-device model is downloading with a percentage
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading the on-device model, {percent}%'**
+  String onDeviceAiStatusDownloadingPercent(int percent);
+
+  /// Status text when the phone does not support on-device AI
+  ///
+  /// In en, this message translates to:
+  /// **'Not supported on this phone, using the offline scanner'**
+  String get onDeviceAiStatusUnsupported;
+
+  /// Status text when checking on-device AI availability failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check right now, using the offline scanner'**
+  String get onDeviceAiStatusError;
+
+  /// Plain explanation under the On-device AI status row in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Enprive always checks policies on your phone first and never uses the cloud unless you say yes.'**
+  String get onDeviceAiStatusExplanation;
+
+  /// TalkBack accessibility label combining the On-device AI label and its current status
+  ///
+  /// In en, this message translates to:
+  /// **'On-device AI: {status}'**
+  String onDeviceAiStatusSemantics(String status);
+
   /// Short category chip label on a Learn video resource card
   ///
   /// In en, this message translates to:

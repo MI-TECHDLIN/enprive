@@ -3294,6 +3294,45 @@ class AppLocalizationsFr extends AppLocalizations {
       'Guide en trois étapes pour interroger un éditeur. Étape 1 : Partir de preuves, indiquer la citation exacte ou l\'autorisation observée. Étape 2 : Poser une question claire sur les destinataires, la durée et la suppression. Étape 3 : Relire et envoyer vous-même, Enprive aide à rédiger et n\'envoie jamais à votre place, gardez la réponse. Un encadré pointillé rappelle : Ne partagez aucun détail privé sur l\'enfant, ni nom complet, ni école, ni date de naissance, ni photos. En bas, Deni tient un reçu près de la note : La réponse d\'une entreprise est sa déclaration, pas une preuve de ce que l\'appli envoie.';
 
   @override
+  String get onDeviceAiStatusLabel => 'IA sur cet appareil';
+
+  @override
+  String get onDeviceAiStatusChecking => 'Vérification...';
+
+  @override
+  String get onDeviceAiStatusReady => 'Prête sur ce téléphone';
+
+  @override
+  String get onDeviceAiStatusDownloadable =>
+      'Prête à télécharger en Wi-Fi, analyse hors ligne utilisée pour le moment';
+
+  @override
+  String get onDeviceAiStatusDownloading =>
+      'Téléchargement du modèle sur l\'appareil...';
+
+  @override
+  String onDeviceAiStatusDownloadingPercent(int percent) {
+    return 'Téléchargement du modèle sur l\'appareil, $percent %';
+  }
+
+  @override
+  String get onDeviceAiStatusUnsupported =>
+      'Non prise en charge sur ce téléphone, analyse hors ligne utilisée';
+
+  @override
+  String get onDeviceAiStatusError =>
+      'Impossible de vérifier pour le moment, analyse hors ligne utilisée';
+
+  @override
+  String get onDeviceAiStatusExplanation =>
+      'Enprive vérifie toujours les politiques d\'abord sur votre téléphone et n\'utilise jamais le cloud sans votre accord.';
+
+  @override
+  String onDeviceAiStatusSemantics(String status) {
+    return 'IA sur cet appareil : $status';
+  }
+
+  @override
   String get learnResourceTypeVideo => 'Vidéo';
 
   @override

@@ -3407,6 +3407,56 @@
   "@learnAskMakerDiagramSemantic": {
     "description": "Full TalkBack description for the Lesson 11 Ask the App Maker diagram"
   },
+  "onDeviceAiStatusLabel": "On-device AI",
+  "@onDeviceAiStatusLabel": {
+    "description": "Plain label for the On-device AI status row in Settings"
+  },
+  "onDeviceAiStatusChecking": "Checking...",
+  "@onDeviceAiStatusChecking": {
+    "description": "Status text while checking whether on-device AI is available"
+  },
+  "onDeviceAiStatusReady": "Ready on this phone",
+  "@onDeviceAiStatusReady": {
+    "description": "Status text when the on-device AI model is downloaded and ready"
+  },
+  "onDeviceAiStatusDownloadable": "Ready to download on Wi-Fi, using the offline scanner for now",
+  "@onDeviceAiStatusDownloadable": {
+    "description": "Status text when the phone supports on-device AI but the model is not downloaded yet"
+  },
+  "onDeviceAiStatusDownloading": "Downloading the on-device model...",
+  "@onDeviceAiStatusDownloading": {
+    "description": "Status text while the on-device model is downloading without a known percentage"
+  },
+  "onDeviceAiStatusDownloadingPercent": "Downloading the on-device model, {percent}%",
+  "@onDeviceAiStatusDownloadingPercent": {
+    "description": "Status text while the on-device model is downloading with a percentage",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "onDeviceAiStatusUnsupported": "Not supported on this phone, using the offline scanner",
+  "@onDeviceAiStatusUnsupported": {
+    "description": "Status text when the phone does not support on-device AI"
+  },
+  "onDeviceAiStatusError": "Could not check right now, using the offline scanner",
+  "@onDeviceAiStatusError": {
+    "description": "Status text when checking on-device AI availability failed"
+  },
+  "onDeviceAiStatusExplanation": "Enprive always checks policies on your phone first and never uses the cloud unless you say yes.",
+  "@onDeviceAiStatusExplanation": {
+    "description": "Plain explanation under the On-device AI status row in Settings"
+  },
+  "onDeviceAiStatusSemantics": "On-device AI: {status}",
+  "@onDeviceAiStatusSemantics": {
+    "description": "TalkBack accessibility label combining the On-device AI label and its current status",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "learnResourceTypeVideo": "Video",
   "@learnResourceTypeVideo": {
     "description": "Short category chip label on a Learn video resource card"

@@ -3296,6 +3296,44 @@ class AppLocalizationsRu extends AppLocalizations {
       'Трёхшаговая схема, как задать вопрос разработчику. Шаг 1: Начните с фактов, укажите точную цитату из политики или разрешение на телефоне. Шаг 2: Задайте чёткий вопрос о получателях, сроке хранения и удалении. Шаг 3: Проверьте и отправьте сами, Enprive помогает с черновиком и ничего не отправляет за вас, сохраните ответ. Пунктирный блок напоминает: Не включайте личные данные ребёнка, полное имя, школу, дату рождения или фото. Внизу Deni держит чек рядом с примечанием: Ответ компании это её заявление, а не доказательство того, что отправляет приложение.';
 
   @override
+  String get onDeviceAiStatusLabel => 'ИИ на устройстве';
+
+  @override
+  String get onDeviceAiStatusChecking => 'Проверка...';
+
+  @override
+  String get onDeviceAiStatusReady => 'Готов на этом телефоне';
+
+  @override
+  String get onDeviceAiStatusDownloadable =>
+      'Готов к загрузке по Wi-Fi, пока используется офлайн-сканер';
+
+  @override
+  String get onDeviceAiStatusDownloading => 'Загрузка модели на устройство...';
+
+  @override
+  String onDeviceAiStatusDownloadingPercent(int percent) {
+    return 'Загрузка модели на устройство, $percent%';
+  }
+
+  @override
+  String get onDeviceAiStatusUnsupported =>
+      'Не поддерживается на этом телефоне, используется офлайн-сканер';
+
+  @override
+  String get onDeviceAiStatusError =>
+      'Сейчас не удалось проверить, используется офлайн-сканер';
+
+  @override
+  String get onDeviceAiStatusExplanation =>
+      'Enprive всегда сначала проверяет политики на вашем телефоне и никогда не использует облако без вашего согласия.';
+
+  @override
+  String onDeviceAiStatusSemantics(String status) {
+    return 'ИИ на устройстве: $status';
+  }
+
+  @override
   String get learnResourceTypeVideo => 'Видео';
 
   @override

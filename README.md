@@ -92,6 +92,8 @@ Short videos and plain-language articles on how privacy policies and phone permi
 - [What a privacy policy is and what it cannot prove](https://medium.com/@ezechukwumiracle52/what-a-privacy-policy-is-and-what-it-cannot-prove-143e055bad27)
 - [Android permissions explained for parents and teachers](https://medium.com/@ezechukwumiracle52/android-permissions-explained-for-parents-and-teachers-29296eac7b23)
 - [Who else gets data: ads, analytics and outside companies](https://medium.com/@ezechukwumiracle52/who-else-gets-data-ads-analytics-and-outside-companies-42d76ca1fe9c)
+- [How to read Enprive's evidence](https://medium.com/@ezechukwumiracle52/how-to-read-enprives-evidence-ba167d9a5765)
+- [Why I built Enprive](https://medium.com/@ezechukwumiracle52/why-i-built-enprive-e94d76ef3640)
 
 ---
 
@@ -247,6 +249,8 @@ flutter run
 # Build an arm64 debug APK
 flutter build apk --debug --target-platform android-arm64
 ```
+
+For real-phone Gemini Nano testing steps, supported device lists, Logcat tags, and a pass/fail checklist, see [`docs/gemini-nano-testing.md`](docs/gemini-nano-testing.md).
 
 ### Signing and secrets
 

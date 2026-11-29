@@ -13,6 +13,69 @@
 
 ---
 
+## Iteration 69: On-Device Gemini Nano Readiness Audit, State Machine Hardening, Settings Status Row & Testing Runbook (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-nano-ready` (merged with `main` `a64c04d`)
+- **Models Used**: Gemini 4 Neon
+- **Skills & References Used**:
+  - Skills: `.agents/skills/firebase-ai-logic-basics/SKILL.md` (and `references/usage_patterns_android.md`, `references/flutter_setup.md`), `.agents/skills/flutter-apply-architecture-best-practices/SKILL.md`, `.agents/skills/mobile-app-ui-design/SKILL.md`, `.agents/skills/flutter-setup-localization/SKILL.md`, `.agents/skills/dart-run-static-analysis/SKILL.md`, `.agents/skills/dart-add-unit-test/SKILL.md`, `.agents/skills/flutter-add-widget-test/SKILL.md`
+  - Official References (fetched via `firecrawl-axi`):
+    - Firebase AI Logic Hybrid Overview & Android Guides: `https://firebase.google.com/docs/ai-logic/hybrid`, `https://firebase.google.com/docs/ai-logic/hybrid/android/get-started`, `https://firebase.google.com/docs/ai-logic/hybrid/android/configuration-options`, `https://firebase.google.com/docs/ai-logic/hybrid/android/generate-structured-output`
+    - Firebase Android SDK Release Notes: `https://firebase.google.com/support/release-notes/android`
+    - ML Kit GenAI Device Support & Prompt API Android Guides: `https://developers.google.com/ml-kit/genai`, `https://developers.google.com/ml-kit/genai/prompt/android`, `https://developers.google.com/ml-kit/genai/prompt/android/get-started`
+    - Android Gemini Nano / AICore Architecture: `https://developer.android.com/ai/gemini-nano`
+    - Firebase Agent Skills Repository: `https://github.com/firebase/agent-skills`
+    - Compiled SDK bytecode verification (`javap`): `firebase-ai-18.2.0-runtime.jar`, `firebase-ai-ondevice-16.0.0-beta08-runtime.jar`, `firebase-ai-ondevice-interop-16.0.0-beta08-runtime.jar`, `genai-prompt-1.0.0-beta5.aar`
+- **Audit Summary & What Was Built / Changed**:
+  - **Dependency Audit**: Verified `minSdk = 26`, `firebase-bom:35.2.0` -> `firebase-ai:18.2.0`, `firebase-appcheck-debug:20.1.0`, `firebase-appcheck-playintegrity:20.1.0`, and `firebase-ai-ondevice:16.0.0-beta08` -> `genai-prompt:1.0.0-beta5` match or exceed the documented minimums (`firebase-ai v17.10.0+`, BoM `v34.10.0+`, `genai-prompt:1.0.0-beta4+`). No dependency changes required.
+  - **Native Kotlin Policy & Bridge Hardening (`HybridAiPolicy.kt`, `MainActivity.kt`, `HybridAiPolicyTest.kt`)**:
+    - Replaced hardcoded `OnDeviceModelOption.PREVIEW` with `HybridAiPolicy.resolvePreferredModelOption`, probing `PREVIEW` (Gemini Nano 4 preview) first and falling back to `STABLE` (Gemini Nano 4/3/2 stable) so both Nano 4 preview devices and Nano 3/stable devices work without falsely reporting unsupported.
+    - Exposed the full explicit availability state machine (`UNAVAILABLE`, `DOWNLOADABLE`, `DOWNLOADING`, `AVAILABLE`, `ERROR`) instead of collapsing exceptions into `UNAVAILABLE`, and captured `onDeviceExtension?.getModelName()` when available.
+    - Wired full `DownloadStatus` collection (`DownloadStarted`, `DownloadInProgress`, `DownloadCompleted`, `DownloadFailed`) in `downloadOrCheckModel`, calculating clamped progress percentages via `HybridAiPolicy.computeDownloadPercent`, guarding against duplicate concurrent downloads, and pushing live `"onModelDownloadProgress"` events to Flutter.
+    - Added explicit on-device preflight check in `analyseText` before `ONLY_ON_DEVICE` generation so `MODEL_DOWNLOADABLE`, `MODEL_DOWNLOADING`, `ON_DEVICE_UNSUPPORTED`, and capability errors return clear statuses and never silently escalate to cloud.
+    - Fixed timeout messaging via `HybridAiPolicy.timeoutErrorMessage` (reporting `"On-device AI timed out before completing."` for on-device timeouts instead of `"Cloud AI timed out..."`), classified AICore errors (`AICORE_BUSY`, `AICORE_QUOTA_EXCEEDED`, `AICORE_BACKGROUND_BLOCKED`, `ON_DEVICE_TOKEN_LIMIT`), added `HybridAiPolicy.extractJsonObject` for resilient JSON parsing when on-device responses include fences or surrounding prose, and added sanitized `EnpriveNano` Logcat diagnostics (zero policy text).
+  - **Dart Bridge & Review Coordinator Hardening (`lib/services/platform/hybrid_ai_bridge.dart`, `lib/domain/review/review_coordinator.dart`, `lib/main.dart`)**:
+    - Extended `DeviceCapability` with `modelName`, `downloadProgressPercent`, `bytesDownloaded`, `bytesToDownload`, `errorCode`, and `applyDownloadEvent`, and added `ModelDownloadProgressEvent` + `HybridAiBridge.modelDownloadEvents`.
+    - Fixed `ReviewCoordinator.runPolicyReview` and `askDeniAboutFinding` to catch `HybridOperationCancelledException` on `ONLY_ON_DEVICE` calls: user cancellation still rethrows immediately, while on-device timeouts pause cleanly for user choice without crashing or silently calling cloud.
+  - **Settings "On-device AI" Status Row & 12-Locale Localization (`lib/screens/settings_screen.dart`, `lib/widgets/private_readiness_sheet.dart`, `lib/l10n/app_*.arb`)**:
+    - Added an honest, plain-language, TalkBack-accessible **On-device AI** status row (`settings_on_device_ai_status_row`) inside Settings driven by the real capability check and live download progress stream (Checking / Ready on this phone / Ready to download on Wi-Fi / Downloading the on-device model, 40% with progress bar / Not supported on this phone, using the offline scanner / Could not check right now).
+    - Updated `PrivateReadinessSheet` to subscribe to live download progress events and show honest status text for every state.
+    - Added 10 `onDeviceAiStatus*` keys across all 12 locales following `docs/l10n_glossary.md` with zero em dashes and regenerated localizations (`flutter gen-l10n`).
+  - **Tests & Real-Phone Runbook (`test/on_device_nano_readiness_test.dart`, `docs/gemini-nano-testing.md`, `README.md`)**:
+    - Added 9 Dart/Flutter unit & widget tests with a fake availability/inference bridge covering every Settings row state, live download progress (`40%` -> `85%` -> ready), Arabic RTL + dark mode + 200% text scale + TalkBack labels, `PrivateReadinessSheet` progress, on-device `ON_DEVICE` provenance, download-in-progress/unsupported/error/timeout paths, user cancel propagation, and zero cloud calls without consent.
+    - Added 4 Kotlin JVM unit tests in `HybridAiPolicyTest.kt` for option resolution, download percent calculation, AICore failure classification, timeout messages, and JSON object extraction.
+    - Authored `docs/gemini-nano-testing.md` (explicitly stating Gemini Nano 4 has not yet been demonstrated on physical hardware by this project) and linked it from `README.md`.
+- **Challenges & Root-Cause Fixes**:
+  - *Challenge 1*: `OnDeviceGenerativeModelProvider` in `firebase-ai:18.2.0` ignores `generationConfig.responseMimeType`, and hardcoding `OnDeviceModelOption.PREVIEW` would fail on devices serving Gemini Nano on the `STABLE` channel.
+    - *Fix*: Verified SDK internals via `javap`, added `PREVIEW` -> `STABLE` option resolution in `HybridAiPolicy`, and added balanced JSON object extraction (`extractJsonObject`) so on-device responses wrapped in prose or fences still parse reliably.
+  - *Challenge 2*: Initial Settings TalkBack tree merged the outer `Semantics.label` with inner child `Text` nodes, repeating the title and status twice.
+    - *Fix*: Added `excludeSemantics: true` on the outer `Semantics` node with a single combined TalkBack announcement (`On-device AI: <status>. <explanation>`).
+- **Verification**:
+  - `python3 tool/l10n_status.py --strict`: **875/875 keys across all 11 secondary locales, 0 errors, 0 em dashes**.
+  - `flutter analyze --no-pub`: **0 issues found**.
+  - `flutter test --no-pub`: **all tests passed** (including all 9 new tests in `test/on_device_nano_readiness_test.dart` and `test/l10n_completeness_test.dart`).
+  - `( cd android && ./gradlew :app:testDebugUnitTest --console=plain )`: **BUILD SUCCESSFUL** (0 Kotlin compiler warnings).
+  - `flutter build apk --debug --target-platform android-arm64`: **Success**.
+  - Emulator `emulator-5554` (`Pixel_9`, API 36): Verified live `EnpriveNano` log (`capability state=UNAVAILABLE option=NONE model=none api=36 progress=-1% error=none`) and visually inspected the rendered Settings **On-device AI** row (`Not supported on this phone, using the offline scanner`) in both English and Arabic RTL. Dark mode, 200% text scale, live download progress, and `PrivateReadinessSheet` transitions were verified by `test/on_device_nano_readiness_test.dart`.
+- **Next Immediate Action**: Run `docs/gemini-nano-testing.md` on a physical Gemini Nano 4 phone (such as Pixel 10 or Galaxy S25+) and verify Play Integrity on a signed release build.
+- **Recommended Model for Next Turn**: Gemini 4 Argon
+
+---
+
+## Iteration 68: Add Fourth and Fifth Medium Articles to README (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-readme-links-2` (based on `main` `ace7be4`)
+- **Models Used**: Gemini 4 Neon
+- **What Was Built / Changed** (docs only, no app code):
+  - Added the fourth and fifth Medium articles ("How to read Enprive's evidence" and "Why I built Enprive") to the `### Articles` list under `## Watch and read` in `README.md`, keeping lessons 1 through 4 in order with "Why I built Enprive" at the end.
+- **Challenges & Root-Cause Fixes**: None.
+- **Verification**: Docs only (no Dart or Kotlin changes, so `flutter analyze`, `flutter test`, and Gradle were not run). Verified both link labels and URLs and checked for zero em dashes or en dashes in the diff.
+- **Next**: Physical Gemini Nano phone run, Play Integrity on a signed release build, and adding future Medium articles to the `### Articles` list as they are published. Recommended model: Argon or Opus 5.5 for feature work.
+
+---
+
 ## Iteration 67: Add "Watch and read" Video and Article Links to README (2026-11-29)
 
 - **Date**: 2026-11-29

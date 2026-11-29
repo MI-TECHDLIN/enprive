@@ -3232,6 +3232,44 @@ class AppLocalizationsHi extends AppLocalizations {
       'ऐप निर्माता से सवाल पूछने के लिए तीन कदमों का चित्र। कदम 1: साक्ष्य से शुरुआत करें, नीति के सटीक उद्धरण या फ़ोन अनुमति की ओर संकेत करें। कदम 2: स्पष्ट सवाल पूछें कि डेटा किसे मिलता है, कब तक रहता है या कैसे हटाएँ। कदम 3: खुद जाँचें और भेजें, Enprive ड्राफ़्ट में मदद करता है और कभी खुद नहीं भेजता, जवाब सहेजें। एक डैश वाला बॉक्स याद दिलाता है: बच्चे की निजी जानकारी बाहर रखें, पूरा नाम, स्कूल, जन्मतिथि या फ़ोटो न लिखें। नीचे Deni रसीद पकड़े हुए एक नोट के पास खड़ा है: कंपनी का जवाब उनका बयान है, यह इस बात का प्रमाण नहीं कि ऐप क्या भेजता है।';
 
   @override
+  String get onDeviceAiStatusLabel => 'फ़ोन पर मौजूद AI';
+
+  @override
+  String get onDeviceAiStatusChecking => 'जाँच हो रही है...';
+
+  @override
+  String get onDeviceAiStatusReady => 'इस फ़ोन पर तैयार है';
+
+  @override
+  String get onDeviceAiStatusDownloadable =>
+      'Wi-Fi पर डाउनलोड के लिए तैयार, अभी ऑफ़लाइन स्कैनर का उपयोग हो रहा है';
+
+  @override
+  String get onDeviceAiStatusDownloading => 'फ़ोन पर मॉडल डाउनलोड हो रहा है...';
+
+  @override
+  String onDeviceAiStatusDownloadingPercent(int percent) {
+    return 'फ़ोन पर मॉडल डाउनलोड हो रहा है, $percent%';
+  }
+
+  @override
+  String get onDeviceAiStatusUnsupported =>
+      'इस फ़ोन पर समर्थित नहीं है, ऑफ़लाइन स्कैनर का उपयोग हो रहा है';
+
+  @override
+  String get onDeviceAiStatusError =>
+      'अभी जाँच नहीं हो सकी, ऑफ़लाइन स्कैनर का उपयोग हो रहा है';
+
+  @override
+  String get onDeviceAiStatusExplanation =>
+      'Enprive हमेशा पहले आपके फ़ोन पर नीतियों की जाँच करता है और आपकी अनुमति के बिना कभी क्लाउड का उपयोग नहीं करता।';
+
+  @override
+  String onDeviceAiStatusSemantics(String status) {
+    return 'फ़ोन पर मौजूद AI: $status';
+  }
+
+  @override
   String get learnResourceTypeVideo => 'वीडियो';
 
   @override

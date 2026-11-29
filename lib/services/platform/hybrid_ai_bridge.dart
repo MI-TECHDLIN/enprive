@@ -37,6 +37,11 @@ class DeviceCapability {
   final bool isSupported;
   final ModelDownloadStatus modelStatus;
   final String? modelCategory;
+  final String? modelName;
+  final int? downloadProgressPercent;
+  final int? bytesDownloaded;
+  final int? bytesToDownload;
+  final String? errorCode;
   final int apiLevel;
   final String userMessage;
 
@@ -44,28 +49,96 @@ class DeviceCapability {
     required this.isSupported,
     required this.modelStatus,
     this.modelCategory,
+    this.modelName,
+    this.downloadProgressPercent,
+    this.bytesDownloaded,
+    this.bytesToDownload,
+    this.errorCode,
     required this.apiLevel,
     required this.userMessage,
   });
 
   factory DeviceCapability.fromMap(Map<dynamic, dynamic> map) {
+    final parsedStatus = _parseDownloadStatus(map['modelStatus'] as String?);
+    final rawPercent = (map['downloadProgressPercent'] as num?)?.toInt();
+    final clampedPercent = rawPercent?.clamp(0, 100);
     return DeviceCapability(
       isSupported: map['isSupported'] as bool? ?? false,
-      modelStatus: _parseDownloadStatus(map['modelStatus'] as String?),
+      modelStatus: parsedStatus,
       modelCategory: map['modelCategory'] as String?,
-      apiLevel: map['apiLevel'] as int? ?? 0,
+      modelName: (map['modelName'] as String?)?.trim(),
+      downloadProgressPercent: clampedPercent,
+      bytesDownloaded: (map['bytesDownloaded'] as num?)?.toInt(),
+      bytesToDownload: (map['bytesToDownload'] as num?)?.toInt(),
+      errorCode: (map['errorCode'] as String?)?.trim(),
+      apiLevel: (map['apiLevel'] as num?)?.toInt() ?? 0,
       userMessage: map['userMessage'] as String? ?? 'Status unknown',
     );
   }
 
+  DeviceCapability applyDownloadEvent(ModelDownloadProgressEvent event) {
+    final supported =
+        event.status == ModelDownloadStatus.available ||
+        event.status == ModelDownloadStatus.downloadable ||
+        event.status == ModelDownloadStatus.downloading;
+    return DeviceCapability(
+      isSupported: supported || isSupported,
+      modelStatus: event.status,
+      modelCategory: event.modelCategory ?? modelCategory,
+      modelName: event.modelName ?? modelName,
+      downloadProgressPercent: event.status == ModelDownloadStatus.downloading
+          ? (event.downloadProgressPercent ?? downloadProgressPercent)
+          : (event.status == ModelDownloadStatus.available ? 100 : null),
+      bytesDownloaded: event.bytesDownloaded ?? bytesDownloaded,
+      bytesToDownload: event.bytesToDownload ?? bytesToDownload,
+      errorCode: event.errorCode,
+      apiLevel: apiLevel,
+      userMessage: userMessage,
+    );
+  }
+
   static ModelDownloadStatus _parseDownloadStatus(String? status) {
-    return switch (status?.toUpperCase()) {
+    return switch (status?.trim().toUpperCase()) {
       'AVAILABLE' => ModelDownloadStatus.available,
       'DOWNLOADING' => ModelDownloadStatus.downloading,
       'DOWNLOADABLE' => ModelDownloadStatus.downloadable,
       'UNAVAILABLE' => ModelDownloadStatus.unavailable,
+      'ERROR' || 'FAILED' => ModelDownloadStatus.failed,
       _ => ModelDownloadStatus.failed,
     };
+  }
+}
+
+class ModelDownloadProgressEvent {
+  final ModelDownloadStatus status;
+  final int? downloadProgressPercent;
+  final int? bytesDownloaded;
+  final int? bytesToDownload;
+  final String? modelCategory;
+  final String? modelName;
+  final String? errorCode;
+
+  const ModelDownloadProgressEvent({
+    required this.status,
+    this.downloadProgressPercent,
+    this.bytesDownloaded,
+    this.bytesToDownload,
+    this.modelCategory,
+    this.modelName,
+    this.errorCode,
+  });
+
+  factory ModelDownloadProgressEvent.fromMap(Map<dynamic, dynamic> map) {
+    final rawPercent = (map['downloadProgressPercent'] as num?)?.toInt();
+    return ModelDownloadProgressEvent(
+      status: DeviceCapability._parseDownloadStatus(map['status'] as String?),
+      downloadProgressPercent: rawPercent?.clamp(0, 100),
+      bytesDownloaded: (map['bytesDownloaded'] as num?)?.toInt(),
+      bytesToDownload: (map['bytesToDownload'] as num?)?.toInt(),
+      modelCategory: (map['modelCategory'] as String?)?.trim(),
+      modelName: (map['modelName'] as String?)?.trim(),
+      errorCode: (map['errorCode'] as String?)?.trim(),
+    );
   }
 }
 
@@ -313,6 +386,8 @@ class HybridAiBridge {
   static final Set<StreamController<VoicePlaybackEvent>> _voiceListeners = {};
   static final Set<StreamController<String>> _changeAlertOpenListeners = {};
   static final Set<StreamController<String>> _watchedAppChangedListeners = {};
+  static final Set<StreamController<ModelDownloadProgressEvent>>
+  _modelDownloadListeners = {};
   static bool _handlerBound = false;
 
   final LinkedHashMap<String, Uint8List?> _appIconCache =
@@ -329,6 +404,9 @@ class HybridAiBridge {
       StreamController<String>.broadcast();
   final StreamController<String> _watchedAppChangedController =
       StreamController<String>.broadcast();
+  final StreamController<ModelDownloadProgressEvent>
+  _modelDownloadEventsController =
+      StreamController<ModelDownloadProgressEvent>.broadcast();
 
   Stream<AnalysisStreamEvent> get analysisEvents {
     _nativeListeners.add(_analysisEventsController);
@@ -360,6 +438,12 @@ class HybridAiBridge {
     return _watchedAppChangedController.stream;
   }
 
+  Stream<ModelDownloadProgressEvent> get modelDownloadEvents {
+    _modelDownloadListeners.add(_modelDownloadEventsController);
+    _ensureHandlerBound();
+    return _modelDownloadEventsController.stream;
+  }
+
   void emitProcessEvent(AnalysisStreamEvent event) {
     if (!_analysisEventsController.isClosed) {
       _analysisEventsController.add(event);
@@ -369,6 +453,12 @@ class HybridAiBridge {
   void emitVoicePlaybackEvent(VoicePlaybackEvent event) {
     if (!_voiceEventsController.isClosed) {
       _voiceEventsController.add(event);
+    }
+  }
+
+  void emitModelDownloadEvent(ModelDownloadProgressEvent event) {
+    if (!_modelDownloadEventsController.isClosed) {
+      _modelDownloadEventsController.add(event);
     }
   }
 
@@ -427,6 +517,16 @@ class HybridAiBridge {
             for (final controller in List.of(_watchedAppChangedListeners)) {
               if (!controller.isClosed) {
                 controller.add(pkg);
+              }
+            }
+          }
+        } else if (call.method == 'onModelDownloadProgress') {
+          final args = call.arguments;
+          if (args is Map) {
+            final event = ModelDownloadProgressEvent.fromMap(args);
+            for (final controller in List.of(_modelDownloadListeners)) {
+              if (!controller.isClosed) {
+                controller.add(event);
               }
             }
           }

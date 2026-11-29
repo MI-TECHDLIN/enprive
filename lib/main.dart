@@ -219,6 +219,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   String? _pendingChangeAlertPackage;
   StreamSubscription<String>? _changeAlertOpenSub;
   StreamSubscription<String>? _watchedAppChangedSub;
+  StreamSubscription<ModelDownloadProgressEvent>? _modelDownloadSub;
   late bool _isSplashVisible = widget.showSplashOnLaunch;
   bool _pendingFirstRunOnboarding = false;
   IncomingIntentPayload? _pendingIncomingPayload;
@@ -255,6 +256,30 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _watchedAppChangedSub = _bridge.watchedAppChanges.listen((_) {
       unawaited(_refreshWatchedApps());
     });
+    _modelDownloadSub = _bridge.modelDownloadEvents.listen((event) {
+      if (!mounted) return;
+      final base =
+          _deviceCapability ??
+          DeviceCapability(
+            isSupported:
+                event.status == ModelDownloadStatus.available ||
+                event.status == ModelDownloadStatus.downloadable ||
+                event.status == ModelDownloadStatus.downloading,
+            modelStatus: event.status,
+            modelCategory: event.modelCategory,
+            modelName: event.modelName,
+            downloadProgressPercent: event.downloadProgressPercent,
+            bytesDownloaded: event.bytesDownloaded,
+            bytesToDownload: event.bytesToDownload,
+            errorCode: event.errorCode,
+            apiLevel: 0,
+            userMessage: '',
+          );
+      setState(() {
+        _deviceCapability = base.applyDownloadEvent(event);
+      });
+      _notifySettingsRoute();
+    });
     _initializeDeviceAndIntent();
   }
 
@@ -290,6 +315,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final watchedChangedSub = _watchedAppChangedSub;
     if (watchedChangedSub != null) {
       unawaited(watchedChangedSub.cancel());
+    }
+    final modelDownloadSub = _modelDownloadSub;
+    if (modelDownloadSub != null) {
+      unawaited(modelDownloadSub.cancel());
     }
     _checkScrollController.dispose();
     _receiptsScrollController.dispose();

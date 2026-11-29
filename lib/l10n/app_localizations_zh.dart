@@ -2990,6 +2990,41 @@ class AppLocalizationsZh extends AppLocalizations {
       '向应用开发者提问的三步流程图。第一步：从证据出发，指明您看到的政策原句或此手机上的权限。第二步：提出清晰问题，询问数据去向、保存时长及如何删除。第三步：亲自审核并发送，Enprive仅协助起草且绝不代发，请保存对方回复。虚线提醒框写着：不要包含儿童隐私信息，请勿写入孩子的全名、学校、生日或照片。下方Deni拿着收据站在提示旁：公司的回复代表其自身说法，并不证明应用实际发送了什么数据。';
 
   @override
+  String get onDeviceAiStatusLabel => '本机 AI';
+
+  @override
+  String get onDeviceAiStatusChecking => '正在检查...';
+
+  @override
+  String get onDeviceAiStatusReady => '可在此手机上使用';
+
+  @override
+  String get onDeviceAiStatusDownloadable => '可通过 Wi-Fi 下载，目前先使用离线扫描器';
+
+  @override
+  String get onDeviceAiStatusDownloading => '正在下载本机模型...';
+
+  @override
+  String onDeviceAiStatusDownloadingPercent(int percent) {
+    return '正在下载本机模型，$percent%';
+  }
+
+  @override
+  String get onDeviceAiStatusUnsupported => '此手机不支持，将使用离线扫描器';
+
+  @override
+  String get onDeviceAiStatusError => '暂时无法检查，将使用离线扫描器';
+
+  @override
+  String get onDeviceAiStatusExplanation =>
+      'Enprive 始终会先在您的手机上检查政策，除非您同意，否则绝不使用云端。';
+
+  @override
+  String onDeviceAiStatusSemantics(String status) {
+    return '本机 AI：$status';
+  }
+
+  @override
   String get learnResourceTypeVideo => '视频';
 
   @override
