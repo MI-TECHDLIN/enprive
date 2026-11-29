@@ -2673,6 +2673,186 @@
   "@quoteCollapsibleDefaultHeader": {
     "description": "Default header for collapsible policy quote box"
   },
+  "askMakerCardTitle": "Ask the app maker",
+  "@askMakerCardTitle": {
+    "description": "Title of the Ask the app maker action card on the review result screen"
+  },
+  "askMakerCardSubtitle": "Draft a polite message with the exact policy quotes Enprive found.",
+  "@askMakerCardSubtitle": {
+    "description": "Subtitle explaining what the Ask the app maker action does"
+  },
+  "askMakerBtnOpen": "Write a message",
+  "@askMakerBtnOpen": {
+    "description": "Button label to open the Ask the app maker message draft sheet"
+  },
+  "askMakerSingleFindingBtn": "Ask the app maker about this quote",
+  "@askMakerSingleFindingBtn": {
+    "description": "Secondary button on a finding detail page to draft a message about one quote"
+  },
+  "askMakerSheetTitle": "Ask the app maker",
+  "@askMakerSheetTitle": {
+    "description": "Header title of the Ask the app maker bottom sheet"
+  },
+  "askMakerQuotesUsedCount": "{count, plural, =1{Based on 1 verified quote} other{Based on {count} verified quotes}}",
+  "@askMakerQuotesUsedCount": {
+    "description": "Count of verified policy quotes included in the draft message",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "askMakerEmailFieldLabel": "Developer email (optional)",
+  "@askMakerEmailFieldLabel": {
+    "description": "Label for the optional developer contact email input field"
+  },
+  "askMakerEmailFoundHint": "Found in the policy text",
+  "@askMakerEmailFoundHint": {
+    "description": "Helper label shown when a developer email was extracted locally from the policy text"
+  },
+  "askMakerEmailEmptyHint": "Add an email address, or leave blank to choose in your email app",
+  "@askMakerEmailEmptyHint": {
+    "description": "Helper text shown when no developer email was found in the policy text"
+  },
+  "askMakerSubjectFieldLabel": "Subject",
+  "@askMakerSubjectFieldLabel": {
+    "description": "Label for the message subject input field"
+  },
+  "askMakerDefaultSubject": "Privacy questions about {appName}",
+  "@askMakerDefaultSubject": {
+    "description": "Default email subject line for asking the app developer",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "askMakerBodyFieldLabel": "Your message (you can edit any part)",
+  "@askMakerBodyFieldLabel": {
+    "description": "Label above the editable message body field"
+  },
+  "askMakerResetDraftBtn": "Reset draft",
+  "@askMakerResetDraftBtn": {
+    "description": "Button label to reset manual edits back to the generated draft"
+  },
+  "askMakerPolishWithCloudBtn": "Polish questions with cloud AI",
+  "@askMakerPolishWithCloudBtn": {
+    "description": "Optional button to refine questions using consented cloud AI"
+  },
+  "askMakerPolishingStatus": "Polishing questions...",
+  "@askMakerPolishingStatus": {
+    "description": "Status text shown while on-device or cloud AI refines the draft questions"
+  },
+  "askMakerConsentTitle": "Polish questions with cloud AI?",
+  "@askMakerConsentTitle": {
+    "description": "Title of the cloud consent sheet when polishing developer inquiry questions"
+  },
+  "askMakerConsentDisclosure": "To polish these questions in the cloud, Enprive will send only the verified policy quotes shown above (with personal details hidden) for this one request. Your edits, email addresses, apps, and phone permissions are never sent.",
+  "@askMakerConsentDisclosure": {
+    "description": "Disclosure explaining what is sent and never sent during cloud question polishing"
+  },
+  "askMakerSelfSendNotice": "Enprive never sends messages for you. You review and send this yourself.",
+  "@askMakerSelfSendNotice": {
+    "description": "Reassurance notice clarifying that Enprive never sends messages automatically"
+  },
+  "askMakerBtnCopy": "Copy",
+  "@askMakerBtnCopy": {
+    "description": "Action button to copy the draft message to the clipboard"
+  },
+  "askMakerBtnShare": "Share",
+  "@askMakerBtnShare": {
+    "description": "Action button to open the Android share sheet with the draft message"
+  },
+  "askMakerBtnEmail": "Open in email app",
+  "@askMakerBtnEmail": {
+    "description": "Action button to open the user's email app with a prefilled compose screen"
+  },
+  "askMakerCopiedSnack": "Message copied to clipboard.",
+  "@askMakerCopiedSnack": {
+    "description": "Snackbar confirmation after copying the developer message"
+  },
+  "askMakerNoEmailAppSnack": "No email app was found on this phone. Your message was copied to the clipboard instead.",
+  "@askMakerNoEmailAppSnack": {
+    "description": "Snackbar shown when no Android email app is available"
+  },
+  "askMakerShareUnavailableSnack": "Could not open the share sheet on this phone. Your message was copied to the clipboard instead.",
+  "@askMakerShareUnavailableSnack": {
+    "description": "Snackbar shown if the Android share sheet could not be opened"
+  },
+  "askMakerCloudFallbackSnack": "Cloud polish was unavailable. Keeping your offline draft.",
+  "@askMakerCloudFallbackSnack": {
+    "description": "Snackbar shown when consented cloud polish fails or times out"
+  },
+  "askMakerReplaceEditsTitle": "Replace your edits?",
+  "@askMakerReplaceEditsTitle": {
+    "description": "Dialog title shown before cloud polish overwrites manual user edits"
+  },
+  "askMakerReplaceEditsBody": "You edited this message. Polishing with cloud AI will update the questions while keeping the exact policy quotes.",
+  "@askMakerReplaceEditsBody": {
+    "description": "Dialog explanation before replacing user edits with cloud-polished questions"
+  },
+  "askMakerReplaceEditsConfirm": "Update draft",
+  "@askMakerReplaceEditsConfirm": {
+    "description": "Confirm button to replace edited draft with cloud-polished questions"
+  },
+  "askMakerTemplateGreeting": "Hello {appName} team,",
+  "@askMakerTemplateGreeting": {
+    "description": "Polite greeting line at the start of the developer inquiry message",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "askMakerTemplateIntro": "I am reviewing your app for a child and have a few questions about your privacy policy:",
+  "@askMakerTemplateIntro": {
+    "description": "Opening line explaining why the parent or teacher is writing"
+  },
+  "askMakerTemplateQuotePrefix": "Your policy says:",
+  "@askMakerTemplateQuotePrefix": {
+    "description": "Prefix placed directly before each verbatim verified policy quote"
+  },
+  "askMakerTemplateQuestionPrefix": "Question:",
+  "@askMakerTemplateQuestionPrefix": {
+    "description": "Prefix placed directly before each question to the developer"
+  },
+  "askMakerTemplateClosing": "Thank you for helping parents and teachers understand how your app handles children's data.",
+  "@askMakerTemplateClosing": {
+    "description": "Polite closing line at the end of the developer inquiry message"
+  },
+  "askMakerQuestionSharing": "Which specific third-party partners receive this data, and can I turn off external sharing or advertising identifiers for a child's account?",
+  "@askMakerQuestionSharing": {
+    "description": "Default offline question for third-party sharing or advertising findings"
+  },
+  "askMakerQuestionTracking": "Does the app work for a child if location access is turned off, and how long are location records kept?",
+  "@askMakerQuestionTracking": {
+    "description": "Default offline question for location or tracking findings"
+  },
+  "askMakerQuestionRetention": "Can we opt out of having a child's recordings kept or used for model training, and how can a parent or teacher request full deletion?",
+  "@askMakerQuestionRetention": {
+    "description": "Default offline question for retention, voice, or model-training findings"
+  },
+  "askMakerQuestionDataCollection": "Which app features require this information, and is it linked to a child's profile across sessions?",
+  "@askMakerQuestionDataCollection": {
+    "description": "Default offline question for data collection findings"
+  },
+  "askMakerQuestionParentalConsent": "Which core learning or kid features remain available when optional permissions are turned off?",
+  "@askMakerQuestionParentalConsent": {
+    "description": "Default offline question for parental consent or permission-limitation findings"
+  },
+  "askMakerPhonePermSectionTitle": "Phone permission question (seen on this phone, not in the policy text)",
+  "@askMakerPhonePermSectionTitle": {
+    "description": "Clearly separated local-only heading for undisclosed Android permissions"
+  },
+  "askMakerPhonePermQuestion": "On this Android phone, the app requests {permissions}, which I did not see explained in your privacy policy. Why does the app ask for this, and can a child use the app without allowing it?",
+  "@askMakerPhonePermQuestion": {
+    "description": "Local-only question asking why an undisclosed Android permission is requested",
+    "placeholders": {
+      "permissions": {
+        "type": "String"
+      }
+    }
+  },
   "learnVideoTitle": "Watch this lesson ({seconds, plural, =1{1 second} other{{seconds} seconds}})",
   "@learnVideoTitle": {
     "description": "Title of the optional lesson video card. Plain length in seconds.",

@@ -4412,6 +4412,246 @@ abstract class AppLocalizations {
   /// **'Exact Policy Excerpt'**
   String get quoteCollapsibleDefaultHeader;
 
+  /// Title of the Ask the app maker action card on the review result screen
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the app maker'**
+  String get askMakerCardTitle;
+
+  /// Subtitle explaining what the Ask the app maker action does
+  ///
+  /// In en, this message translates to:
+  /// **'Draft a polite message with the exact policy quotes Enprive found.'**
+  String get askMakerCardSubtitle;
+
+  /// Button label to open the Ask the app maker message draft sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message'**
+  String get askMakerBtnOpen;
+
+  /// Secondary button on a finding detail page to draft a message about one quote
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the app maker about this quote'**
+  String get askMakerSingleFindingBtn;
+
+  /// Header title of the Ask the app maker bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the app maker'**
+  String get askMakerSheetTitle;
+
+  /// Count of verified policy quotes included in the draft message
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Based on 1 verified quote} other{Based on {count} verified quotes}}'**
+  String askMakerQuotesUsedCount(int count);
+
+  /// Label for the optional developer contact email input field
+  ///
+  /// In en, this message translates to:
+  /// **'Developer email (optional)'**
+  String get askMakerEmailFieldLabel;
+
+  /// Helper label shown when a developer email was extracted locally from the policy text
+  ///
+  /// In en, this message translates to:
+  /// **'Found in the policy text'**
+  String get askMakerEmailFoundHint;
+
+  /// Helper text shown when no developer email was found in the policy text
+  ///
+  /// In en, this message translates to:
+  /// **'Add an email address, or leave blank to choose in your email app'**
+  String get askMakerEmailEmptyHint;
+
+  /// Label for the message subject input field
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get askMakerSubjectFieldLabel;
+
+  /// Default email subject line for asking the app developer
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy questions about {appName}'**
+  String askMakerDefaultSubject(String appName);
+
+  /// Label above the editable message body field
+  ///
+  /// In en, this message translates to:
+  /// **'Your message (you can edit any part)'**
+  String get askMakerBodyFieldLabel;
+
+  /// Button label to reset manual edits back to the generated draft
+  ///
+  /// In en, this message translates to:
+  /// **'Reset draft'**
+  String get askMakerResetDraftBtn;
+
+  /// Optional button to refine questions using consented cloud AI
+  ///
+  /// In en, this message translates to:
+  /// **'Polish questions with cloud AI'**
+  String get askMakerPolishWithCloudBtn;
+
+  /// Status text shown while on-device or cloud AI refines the draft questions
+  ///
+  /// In en, this message translates to:
+  /// **'Polishing questions...'**
+  String get askMakerPolishingStatus;
+
+  /// Title of the cloud consent sheet when polishing developer inquiry questions
+  ///
+  /// In en, this message translates to:
+  /// **'Polish questions with cloud AI?'**
+  String get askMakerConsentTitle;
+
+  /// Disclosure explaining what is sent and never sent during cloud question polishing
+  ///
+  /// In en, this message translates to:
+  /// **'To polish these questions in the cloud, Enprive will send only the verified policy quotes shown above (with personal details hidden) for this one request. Your edits, email addresses, apps, and phone permissions are never sent.'**
+  String get askMakerConsentDisclosure;
+
+  /// Reassurance notice clarifying that Enprive never sends messages automatically
+  ///
+  /// In en, this message translates to:
+  /// **'Enprive never sends messages for you. You review and send this yourself.'**
+  String get askMakerSelfSendNotice;
+
+  /// Action button to copy the draft message to the clipboard
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get askMakerBtnCopy;
+
+  /// Action button to open the Android share sheet with the draft message
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get askMakerBtnShare;
+
+  /// Action button to open the user's email app with a prefilled compose screen
+  ///
+  /// In en, this message translates to:
+  /// **'Open in email app'**
+  String get askMakerBtnEmail;
+
+  /// Snackbar confirmation after copying the developer message
+  ///
+  /// In en, this message translates to:
+  /// **'Message copied to clipboard.'**
+  String get askMakerCopiedSnack;
+
+  /// Snackbar shown when no Android email app is available
+  ///
+  /// In en, this message translates to:
+  /// **'No email app was found on this phone. Your message was copied to the clipboard instead.'**
+  String get askMakerNoEmailAppSnack;
+
+  /// Snackbar shown if the Android share sheet could not be opened
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the share sheet on this phone. Your message was copied to the clipboard instead.'**
+  String get askMakerShareUnavailableSnack;
+
+  /// Snackbar shown when consented cloud polish fails or times out
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud polish was unavailable. Keeping your offline draft.'**
+  String get askMakerCloudFallbackSnack;
+
+  /// Dialog title shown before cloud polish overwrites manual user edits
+  ///
+  /// In en, this message translates to:
+  /// **'Replace your edits?'**
+  String get askMakerReplaceEditsTitle;
+
+  /// Dialog explanation before replacing user edits with cloud-polished questions
+  ///
+  /// In en, this message translates to:
+  /// **'You edited this message. Polishing with cloud AI will update the questions while keeping the exact policy quotes.'**
+  String get askMakerReplaceEditsBody;
+
+  /// Confirm button to replace edited draft with cloud-polished questions
+  ///
+  /// In en, this message translates to:
+  /// **'Update draft'**
+  String get askMakerReplaceEditsConfirm;
+
+  /// Polite greeting line at the start of the developer inquiry message
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {appName} team,'**
+  String askMakerTemplateGreeting(String appName);
+
+  /// Opening line explaining why the parent or teacher is writing
+  ///
+  /// In en, this message translates to:
+  /// **'I am reviewing your app for a child and have a few questions about your privacy policy:'**
+  String get askMakerTemplateIntro;
+
+  /// Prefix placed directly before each verbatim verified policy quote
+  ///
+  /// In en, this message translates to:
+  /// **'Your policy says:'**
+  String get askMakerTemplateQuotePrefix;
+
+  /// Prefix placed directly before each question to the developer
+  ///
+  /// In en, this message translates to:
+  /// **'Question:'**
+  String get askMakerTemplateQuestionPrefix;
+
+  /// Polite closing line at the end of the developer inquiry message
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for helping parents and teachers understand how your app handles children\'s data.'**
+  String get askMakerTemplateClosing;
+
+  /// Default offline question for third-party sharing or advertising findings
+  ///
+  /// In en, this message translates to:
+  /// **'Which specific third-party partners receive this data, and can I turn off external sharing or advertising identifiers for a child\'s account?'**
+  String get askMakerQuestionSharing;
+
+  /// Default offline question for location or tracking findings
+  ///
+  /// In en, this message translates to:
+  /// **'Does the app work for a child if location access is turned off, and how long are location records kept?'**
+  String get askMakerQuestionTracking;
+
+  /// Default offline question for retention, voice, or model-training findings
+  ///
+  /// In en, this message translates to:
+  /// **'Can we opt out of having a child\'s recordings kept or used for model training, and how can a parent or teacher request full deletion?'**
+  String get askMakerQuestionRetention;
+
+  /// Default offline question for data collection findings
+  ///
+  /// In en, this message translates to:
+  /// **'Which app features require this information, and is it linked to a child\'s profile across sessions?'**
+  String get askMakerQuestionDataCollection;
+
+  /// Default offline question for parental consent or permission-limitation findings
+  ///
+  /// In en, this message translates to:
+  /// **'Which core learning or kid features remain available when optional permissions are turned off?'**
+  String get askMakerQuestionParentalConsent;
+
+  /// Clearly separated local-only heading for undisclosed Android permissions
+  ///
+  /// In en, this message translates to:
+  /// **'Phone permission question (seen on this phone, not in the policy text)'**
+  String get askMakerPhonePermSectionTitle;
+
+  /// Local-only question asking why an undisclosed Android permission is requested
+  ///
+  /// In en, this message translates to:
+  /// **'On this Android phone, the app requests {permissions}, which I did not see explained in your privacy policy. Why does the app ask for this, and can a child use the app without allowing it?'**
+  String askMakerPhonePermQuestion(String permissions);
+
   /// Title of the optional lesson video card. Plain length in seconds.
   ///
   /// In en, this message translates to:

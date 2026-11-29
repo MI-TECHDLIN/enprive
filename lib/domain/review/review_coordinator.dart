@@ -8,6 +8,7 @@ import '../permissions/permission_comparator.dart';
 import '../privacy/pii_redactor.dart';
 import '../voice/deni_voice_summary.dart';
 import 'app_policy_association.dart';
+import 'developer_letter_builder.dart';
 import 'deterministic_clause_scanner.dart';
 import 'policy_sufficiency.dart';
 import 'review_models.dart';
@@ -898,6 +899,146 @@ class ReviewCoordinator {
         redactedCloudPayload: textForCloud,
         fallbackNote:
             'Cloud AI timed out before responding. Showing Enprive’s offline plain-language summary.',
+      );
+    }
+  }
+
+  /// Generates a polite, quote-locked "Ask the app maker" inquiry draft using
+  /// Enprive's hybrid privacy boundary:
+  /// 1. Only `sourceMatched` policy findings enter AI prompts. Contact emails,
+  ///    installed app lists, package IDs, and Android permissions stay strictly
+  ///    on this phone.
+  /// 2. Without explicit [cloudConsent], attempts `ONLY_ON_DEVICE` Gemini Nano
+  ///    first; when unavailable or too long, returns the complete deterministic
+  ///    offline draft with `canPolishWithCloud = true` and the canonical
+  ///    `PiiRedactor`-scrubbed cloud payload for optional `CloudConsentSheet`.
+  /// 3. With explicit [cloudConsent], sends the exact redacted payload once
+  ///    (`ONLY_IN_CLOUD`, App Check protected, 0 retries) and stitches validated
+  ///    questions back onto the immutable verbatim quotes in Dart.
+  Future<DeveloperInquiryDraft> generateDeveloperLetter({
+    required PolicyReviewReceipt receipt,
+    VerifiedFinding? focusFinding,
+    bool cloudConsent = false,
+    bool forceDeterministicTemplate = false,
+    String languageCode = 'en',
+    String? canonicalRedactedPayload,
+    String? requestId,
+  }) async {
+    final promptPayload = DeveloperLetterBuilder.buildPromptPayload(
+      receipt,
+      focusFinding: focusFinding,
+    );
+
+    if (forceDeterministicTemplate || promptPayload.isEmpty) {
+      return DeveloperLetterBuilder.buildDeterministic(
+        receipt: receipt,
+        focusFinding: focusFinding,
+        languageCode: languageCode,
+      );
+    }
+
+    final reqId = (requestId != null && requestId.trim().isNotEmpty)
+        ? requestId.trim()
+        : 'ask_${DateTime.now().millisecondsSinceEpoch}';
+
+    if (!cloudConsent) {
+      if (PiiRedactor.isComprehensivePolicy(promptPayload)) {
+        return DeveloperLetterBuilder.buildDeterministic(
+          receipt: receipt,
+          focusFinding: focusFinding,
+          languageCode: languageCode,
+          canPolishWithCloud: true,
+          consentReason:
+              'These verified findings exceed on-device summary limits. You can use the offline summary now or send the redacted findings to Cloud AI once.',
+          redactedCloudPayload: canonicalCloudPayload(promptPayload),
+        );
+      }
+
+      try {
+        final localResult = await _bridge.analyseText(
+          requestId: reqId,
+          task: 'draft_developer_questions',
+          text: promptPayload,
+          cloudConsent: false,
+          requestedMode: 'ONLY_ON_DEVICE',
+          languageCode: languageCode,
+        );
+        if (localResult.status == HybridStatus.success &&
+            localResult.structuredOutput != null) {
+          return DeveloperLetterBuilder.validateAndMergeModelOutput(
+            structuredOutput: localResult.structuredOutput!,
+            receipt: receipt,
+            focusFinding: focusFinding,
+            inferenceSource: parseInferenceSource(localResult.inferenceSource),
+            languageCode: languageCode,
+          );
+        }
+        return DeveloperLetterBuilder.buildDeterministic(
+          receipt: receipt,
+          focusFinding: focusFinding,
+          languageCode: languageCode,
+          canPolishWithCloud: true,
+          consentReason:
+              localResult.message ??
+              'On-device AI is unavailable on this phone right now.',
+          redactedCloudPayload: canonicalCloudPayload(promptPayload),
+        );
+      } on HybridOperationCancelledException catch (e) {
+        if (!e.isTimeout) rethrow;
+        return DeveloperLetterBuilder.buildDeterministic(
+          receipt: receipt,
+          focusFinding: focusFinding,
+          languageCode: languageCode,
+          canPolishWithCloud: true,
+          consentReason:
+              'On-device AI is unavailable on this phone right now.',
+          redactedCloudPayload: canonicalCloudPayload(promptPayload),
+        );
+      }
+    }
+
+    // Explicit per-request cloud consent granted: send exact redacted payload once.
+    final textForCloud =
+        canonicalRedactedPayload ?? canonicalCloudPayload(promptPayload);
+    final l10n = lookupAppLocalizations(
+      enpriveLanguageByCode(languageCode).locale,
+    );
+    try {
+      final cloudResult = await _bridge.analyseText(
+        requestId: '${reqId}_appcheck',
+        task: 'draft_developer_questions',
+        text: textForCloud,
+        cloudConsent: true,
+        requestedMode: 'ONLY_IN_CLOUD',
+        languageCode: languageCode,
+      );
+      if (cloudResult.status == HybridStatus.success &&
+          cloudResult.structuredOutput != null) {
+        return DeveloperLetterBuilder.validateAndMergeModelOutput(
+          structuredOutput: cloudResult.structuredOutput!,
+          receipt: receipt,
+          focusFinding: focusFinding,
+          inferenceSource: parseInferenceSource(cloudResult.inferenceSource),
+          languageCode: languageCode,
+        );
+      }
+      return DeveloperLetterBuilder.buildDeterministic(
+        receipt: receipt,
+        focusFinding: focusFinding,
+        languageCode: languageCode,
+        canPolishWithCloud: true,
+        redactedCloudPayload: textForCloud,
+        fallbackNote: l10n.askMakerCloudFallbackSnack,
+      );
+    } on HybridOperationCancelledException catch (e) {
+      if (!e.isTimeout) rethrow;
+      return DeveloperLetterBuilder.buildDeterministic(
+        receipt: receipt,
+        focusFinding: focusFinding,
+        languageCode: languageCode,
+        canPolishWithCloud: true,
+        redactedCloudPayload: textForCloud,
+        fallbackNote: l10n.askMakerCloudFallbackSnack,
       );
     }
   }

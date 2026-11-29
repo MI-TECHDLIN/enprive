@@ -2670,6 +2670,161 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quoteCollapsibleDefaultHeader => 'Точный фрагмент политики';
 
   @override
+  String get askMakerCardTitle => 'Спросить разработчика';
+
+  @override
+  String get askMakerCardSubtitle =>
+      'Подготовьте вежливое письмо с точными цитатами из политики, которые нашёл Enprive.';
+
+  @override
+  String get askMakerBtnOpen => 'Написать письмо';
+
+  @override
+  String get askMakerSingleFindingBtn => 'Спросить разработчика об этой цитате';
+
+  @override
+  String get askMakerSheetTitle => 'Спросить разработчика';
+
+  @override
+  String askMakerQuotesUsedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'На основе $count проверенных цитат',
+      many: 'На основе $count проверенных цитат',
+      few: 'На основе $count проверенных цитат',
+      one: 'На основе $count проверенной цитаты',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get askMakerEmailFieldLabel =>
+      'Электронная почта разработчика (необязательно)';
+
+  @override
+  String get askMakerEmailFoundHint => 'Найдено в тексте политики';
+
+  @override
+  String get askMakerEmailEmptyHint =>
+      'Укажите адрес почты или оставьте поле пустым, чтобы выбрать в почтовом приложении';
+
+  @override
+  String get askMakerSubjectFieldLabel => 'Тема';
+
+  @override
+  String askMakerDefaultSubject(String appName) {
+    return 'Вопросы о конфиденциальности приложения $appName';
+  }
+
+  @override
+  String get askMakerBodyFieldLabel =>
+      'Ваше сообщение (можно изменить любую часть)';
+
+  @override
+  String get askMakerResetDraftBtn => 'Сбросить черновик';
+
+  @override
+  String get askMakerPolishWithCloudBtn =>
+      'Улучшить вопросы с помощью облачного ИИ';
+
+  @override
+  String get askMakerPolishingStatus => 'Улучшаем формулировки...';
+
+  @override
+  String get askMakerConsentTitle => 'Улучшить вопросы с помощью облачного ИИ?';
+
+  @override
+  String get askMakerConsentDisclosure =>
+      'Чтобы улучшить эти вопросы в облаке, Enprive отправит только проверенные цитаты из политики выше (со скрытыми личными данными) для этого одного запроса. Ваши правки, адреса почты, приложения и разрешения телефона никогда не отправляются.';
+
+  @override
+  String get askMakerSelfSendNotice =>
+      'Enprive никогда не отправляет сообщения за вас. Вы проверяете и отправляете всё сами.';
+
+  @override
+  String get askMakerBtnCopy => 'Копировать';
+
+  @override
+  String get askMakerBtnShare => 'Поделиться';
+
+  @override
+  String get askMakerBtnEmail => 'Открыть в почте';
+
+  @override
+  String get askMakerCopiedSnack => 'Сообщение скопировано в буфер обмена.';
+
+  @override
+  String get askMakerNoEmailAppSnack =>
+      'На этом телефоне не найдено почтовое приложение. Сообщение скопировано в буфер обмена.';
+
+  @override
+  String get askMakerShareUnavailableSnack =>
+      'Не удалось открыть меню отправки на этом телефоне. Сообщение скопировано в буфер обмена.';
+
+  @override
+  String get askMakerCloudFallbackSnack =>
+      'Облачное улучшение недоступно. Оставляем ваш локальный черновик.';
+
+  @override
+  String get askMakerReplaceEditsTitle => 'Заменить ваши правки?';
+
+  @override
+  String get askMakerReplaceEditsBody =>
+      'Вы изменили это сообщение. Улучшение через облачный ИИ обновит вопросы, сохранив точные цитаты из политики.';
+
+  @override
+  String get askMakerReplaceEditsConfirm => 'Обновить черновик';
+
+  @override
+  String askMakerTemplateGreeting(String appName) {
+    return 'Здравствуйте, команда $appName,';
+  }
+
+  @override
+  String get askMakerTemplateIntro =>
+      'Я проверяю ваше приложение для ребёнка и хотел(а) бы уточнить несколько моментов по вашей политике конфиденциальности:';
+
+  @override
+  String get askMakerTemplateQuotePrefix => 'В вашей политике сказано:';
+
+  @override
+  String get askMakerTemplateQuestionPrefix => 'Вопрос:';
+
+  @override
+  String get askMakerTemplateClosing =>
+      'Спасибо, что помогаете родителям и учителям понять, как ваше приложение обращается с данными детей.';
+
+  @override
+  String get askMakerQuestionSharing =>
+      'Какие конкретные сторонние партнёры получают эти данные, и можно ли отключить передачу третьим лицам или рекламные идентификаторы для детского аккаунта?';
+
+  @override
+  String get askMakerQuestionTracking =>
+      'Работает ли приложение для ребёнка при отключённом доступе к геолокации, и как долго хранятся данные о местоположении?';
+
+  @override
+  String get askMakerQuestionRetention =>
+      'Можем ли мы отказаться от хранения записей ребёнка и их использования для обучения моделей, и как родитель или учитель может запросить полное удаление?';
+
+  @override
+  String get askMakerQuestionDataCollection =>
+      'Каким функциям приложения нужна эта информация, и связывается ли она с профилем ребёнка между сеансами?';
+
+  @override
+  String get askMakerQuestionParentalConsent =>
+      'Какие основные учебные или детские функции останутся доступны при отключении необязательных разрешений?';
+
+  @override
+  String get askMakerPhonePermSectionTitle =>
+      'Вопрос о разрешениях телефона (замечено на этом телефоне, нет в тексте политики)';
+
+  @override
+  String askMakerPhonePermQuestion(String permissions) {
+    return 'На этом телефоне Android приложение запрашивает $permissions, но я не нашёл(а) объяснения этому в вашей политике конфиденциальности. Зачем приложению это разрешение, и может ли ребёнок пользоваться приложением без него?';
+  }
+
+  @override
   String learnVideoTitle(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
