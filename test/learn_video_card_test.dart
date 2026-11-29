@@ -68,9 +68,20 @@ void main() {
   final l10nEn = lookupAppLocalizations(const Locale('en'));
 
   group('Learn lesson video data', () {
-    test('ships with no published URLs so no card shows yet', () {
-      for (final lesson in buildLearnLessons(l10nEn)) {
-        expect(lesson.video?.isAvailable ?? false, isFalse, reason: lesson.id);
+    test('ships the real L1 link and keeps L2 to L4 hidden for now', () {
+      final lessons = {
+        for (final lesson in buildLearnLessons(l10nEn)) lesson.id: lesson,
+      };
+      expect(
+        lessons[LearnLessonIds.privacyPolicy]!.video!.url,
+        'https://youtu.be/IRBUYB0n4-w',
+      );
+      for (final id in [
+        LearnLessonIds.androidPermissions,
+        LearnLessonIds.thirdParties,
+        LearnLessonIds.evidence,
+      ]) {
+        expect(lessons[id]!.video?.isAvailable ?? false, isFalse, reason: id);
       }
     });
 
@@ -292,10 +303,33 @@ void main() {
       tester,
     ) async {
       final lessons = buildLearnLessons(l10nEn);
+      lessons[0] = _withVideo(lessons[0], null);
       await tester.pumpWidget(screen(lessons, (_) async => true));
       await tester.pump();
       expect(find.byKey(const Key('learn_lesson_intro')), findsOneWidget);
       expect(find.byKey(const Key('learn_video_card')), findsNothing);
+    });
+
+    testWidgets('the shipped L1 lesson opens its real YouTube link', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(400 * 2, 1600 * 2);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+      final opened = <Uri>[];
+      await tester.pumpWidget(
+        screen(buildLearnLessons(l10nEn), (url) async {
+          opened.add(url);
+          return true;
+        }),
+      );
+      await tester.pump();
+      await tester.ensureVisible(
+        find.byKey(const Key('learn_video_watch_btn')),
+      );
+      await tester.tap(find.byKey(const Key('learn_video_watch_btn')));
+      await tester.pump();
+      expect(opened, [Uri.parse('https://youtu.be/IRBUYB0n4-w')]);
     });
 
     testWidgets('shows the card below the intro and opens the URL', (

@@ -34,8 +34,10 @@ abstract final class LearnLessonIds {
 
 /// Builder that produces the localized Flutter-drawn vector illustration for a
 /// lesson.
-typedef LearnDiagramBuilder =
-    Widget Function(BuildContext context, AppLocalizations l10n);
+typedef LearnDiagramBuilder = Widget Function(
+  BuildContext context,
+  AppLocalizations l10n,
+);
 
 /// Interactive one-question comprehension check at the end of a lesson.
 @immutable
@@ -85,7 +87,7 @@ class LearnLessonVideo {
 /// published; lessons without an entry or with a null `url` show no card.
 const Map<String, LearnLessonVideo> learnLessonVideos = {
   LearnLessonIds.privacyPolicy: LearnLessonVideo(
-    url: null,
+    url: 'https://youtu.be/IRBUYB0n4-w',
     previewAsset: 'assets/images/learn_video/lesson_video_l1.jpg',
     seconds: 73,
   ),
@@ -387,7 +389,8 @@ List<LearnLesson> buildLearnLessons(AppLocalizations l10n) {
             l10n.learnDataCollectionDiagramRunsQuietlyItem4,
           ],
           quietNote: l10n.learnDataCollectionDiagramQuietNote,
-          semanticDescription: l10n.learnDataCollectionDiagramSemanticDescription,
+          semanticDescription:
+              l10n.learnDataCollectionDiagramSemanticDescription,
         ),
       ),
       quickCheck: LearnQuickCheck(
@@ -471,7 +474,8 @@ List<LearnLesson> buildLearnLessons(AppLocalizations l10n) {
             l10n.learnUnclearPoliciesDiagramTip3,
           ],
           silenceNote: l10n.learnUnclearPoliciesDiagramSilenceNote,
-          semanticDescription: l10n.learnUnclearPoliciesDiagramSemanticDescription,
+          semanticDescription:
+              l10n.learnUnclearPoliciesDiagramSemanticDescription,
         ),
       ),
       quickCheck: LearnQuickCheck(
