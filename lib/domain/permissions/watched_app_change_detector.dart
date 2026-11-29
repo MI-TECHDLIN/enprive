@@ -519,16 +519,11 @@ abstract final class WatchedAppChangeDetector {
   }
 
   /// Whether [receipt] is linked to a genuine installed app (not a synthetic
-  /// sample fixture) and eligible for permission-change watching.
+  /// demo package) and eligible for permission-change watching.
   static bool isWatchableReceipt(PolicyReviewReceipt receipt) {
     final pkg = receipt.permissionReport?.snapshot.packageName.trim() ?? '';
     if (pkg.isEmpty) return false;
     if (syntheticSamplePackages.contains(pkg.toLowerCase())) return false;
-    if (receipt.sourceSnapshot?.sourceType == PolicySourceType.sample ||
-        receipt.sourceSnapshot?.appIdentityMatchStatus ==
-            AppIdentityMatchStatus.sampleFixture) {
-      return false;
-    }
     return true;
   }
 

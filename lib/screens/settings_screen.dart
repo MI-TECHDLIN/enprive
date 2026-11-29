@@ -34,6 +34,8 @@ class SettingsScreen extends StatefulWidget {
   final VoidCallback onClearAllReceipts;
   final VoidCallback? onReplayOnboarding;
   final VoidCallback? onOpenCompanion;
+  final bool watchCheckedAppsEnabled;
+  final ValueChanged<bool>? onWatchCheckedAppsChanged;
   final bool showAppBar;
 
   const SettingsScreen({
@@ -52,6 +54,8 @@ class SettingsScreen extends StatefulWidget {
     required this.onClearAllReceipts,
     this.onReplayOnboarding,
     this.onOpenCompanion,
+    this.watchCheckedAppsEnabled = false,
+    this.onWatchCheckedAppsChanged,
     this.showAppBar = false,
   });
 
@@ -257,6 +261,35 @@ class _SettingsScreenState extends State<SettingsScreen>
           final effectiveReady = _lastCheckWasOnDeviceReady ?? isReady;
 
           final prefRows = <Widget>[
+            SwitchListTile.adaptive(
+              key: const Key('settings_watch_apps_switch'),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 6,
+              ),
+              secondary: Icon(
+                LucideIcons.bellRing,
+                color: scheme.onSurfaceVariant,
+              ),
+              title: Text(
+                l10n.watchAppsSettingTitle,
+                style: m3e.typeScale.titleMedium.copyWith(
+                  color: scheme.onSurface,
+                ),
+              ),
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  l10n.watchAppsSettingSubtitle,
+                  style: m3e.typeScale.bodySmall.copyWith(
+                    color: scheme.onSurfaceVariant,
+                    height: 1.35,
+                  ),
+                ),
+              ),
+              value: widget.watchCheckedAppsEnabled,
+              onChanged: widget.onWatchCheckedAppsChanged,
+            ),
             ListTile(
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 20,

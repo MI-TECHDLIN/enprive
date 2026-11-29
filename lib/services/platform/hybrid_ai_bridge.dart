@@ -927,7 +927,7 @@ class HybridAiBridge {
       final res = await _channel.invokeMethod<bool>('syncWatchedApps', {
         'enabled': enabled,
         'baselines': baselines,
-        if (templates != null) 'templates': templates,
+        'templates': ?templates,
       });
       return res ?? false;
     } on PlatformException {
@@ -943,7 +943,7 @@ class HybridAiBridge {
     try {
       final res = await _channel.invokeMethod<bool>(
         'cancelWatchedAppNotification',
-        {if (packageName != null) 'packageName': packageName},
+        {'packageName': ?packageName},
       );
       return res ?? false;
     } on PlatformException {
