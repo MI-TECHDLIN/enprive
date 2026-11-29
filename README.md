@@ -54,6 +54,7 @@ Enprive keeps four kinds of information apart so you can always see where a stat
 
 ## What Enprive does
 
+- **Ask the app maker in one tap.** A confusing privacy policy should not leave you stuck with worry. After any check, or from a saved receipt, Enprive drafts a short, polite message to the company with clear questions and the exact lines from their own policy as proof. Your phone writes the draft offline first, can polish the wording on your phone or in the cloud only if you say yes, and lets you edit every word before you copy, share, or open it in your email app. Enprive never sends anything for you.
 - **Check an installed app or any privacy policy** from paste, link, PDF, TXT, DOCX, or an Android share.
 - **See policy text next to phone permissions.** Quotes from the policy sit beside the Android permissions the app requests, clearly separate from each other.
 - **Link an app and a policy from either direction.** Enprive looks for name or App ID clues and warns you when a policy may belong to a different app. Text and web links never prove who owns a policy.
@@ -64,6 +65,14 @@ Enprive keeps four kinds of information apart so you can always see where a stat
   <img src="docs/images/enprive-change-alerts.webp" alt="Enprive asks: Get a quiet alert if this app changes?" width="280">
 - **Learn offline with 8 illustrated lessons**: privacy policies, Android permissions, ads and third parties, reading Enprive's evidence, data collection, retention and deletion, unclear policies, and safe-sharing habits for kids.
 - **Quick Settings Companion.** Add the **Enprive Check** tile to Android Quick Settings to check the app on screen when a permission prompt appears.
+
+### Turn quotes into clear questions
+
+Instead of guessing what a vague policy really means for your child or classroom, one tap turns Enprive's verified quotes into a polite note you can send straight to the developer.
+
+<p align="center">
+  <img src="docs/images/enprive-ask-maker.webp" alt="Enprive Ask the app maker draft sheet showing a polite prefilled email to a developer with exact verified policy quotes, an editable message box, a notice that Enprive never sends messages for you, and Copy, Share, and Open in email app buttons" width="260">
+</p>
 
 ---
 

@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../services/platform/hybrid_ai_bridge.dart';
 import '../widgets/deni_animated_mascot.dart';
 import '../widgets/enprive_tactile_button.dart';
+import '../widgets/learn/learn_video_card.dart';
 import '../widgets/m3e/enprive_m3e_components.dart';
 
 /// Shared Direction A tonal accent roles for a [LearnTopicCategory].
@@ -65,12 +66,16 @@ class LearnLessonScreen extends StatefulWidget {
   final HybridAiBridge hybridBridge;
   final VoidCallback onCheckAppRequested;
 
+  /// Opens a lesson video link outside the app. Overridable in tests.
+  final LearnVideoOpener videoOpener;
+
   const LearnLessonScreen({
     super.key,
     required this.lessons,
     required this.initialIndex,
     required this.hybridBridge,
     required this.onCheckAppRequested,
+    this.videoOpener = openLearnVideoExternally,
   });
 
   /// Builds a route to [LearnLessonScreen], honoring platform reduced motion.
@@ -80,6 +85,7 @@ class LearnLessonScreen extends StatefulWidget {
     required int initialIndex,
     required HybridAiBridge hybridBridge,
     required VoidCallback onCheckAppRequested,
+    LearnVideoOpener videoOpener = openLearnVideoExternally,
   }) {
     final safeIndex = initialIndex.clamp(0, lessons.length - 1);
     final settings = RouteSettings(
@@ -95,6 +101,7 @@ class LearnLessonScreen extends StatefulWidget {
           initialIndex: safeIndex,
           hybridBridge: hybridBridge,
           onCheckAppRequested: onCheckAppRequested,
+          videoOpener: videoOpener,
         ),
       );
     }
@@ -121,6 +128,7 @@ class LearnLessonScreen extends StatefulWidget {
     required int initialIndex,
     required HybridAiBridge hybridBridge,
     required VoidCallback onCheckAppRequested,
+    LearnVideoOpener videoOpener = openLearnVideoExternally,
   }) {
     return Navigator.of(context).push<void>(
       route(
@@ -129,6 +137,7 @@ class LearnLessonScreen extends StatefulWidget {
         initialIndex: initialIndex,
         hybridBridge: hybridBridge,
         onCheckAppRequested: onCheckAppRequested,
+        videoOpener: videoOpener,
       ),
     );
   }
@@ -489,6 +498,15 @@ class _LearnLessonScreenState extends State<LearnLessonScreen> {
                           height: 1.52,
                         ),
                       ),
+
+                      if (lesson.video case final video?
+                          when video.isAvailable) ...[
+                        const SizedBox(height: 22),
+                        LearnVideoCard(
+                          video: video,
+                          opener: widget.videoOpener,
+                        ),
+                      ],
 
                       const SizedBox(height: 22),
 

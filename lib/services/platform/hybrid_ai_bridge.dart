@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
+
 import 'package:flutter/services.dart';
 
 /// Raised when an AI generation or platform call is cancelled (user action,
@@ -22,13 +23,7 @@ class HybridOperationCancelledException implements Exception {
       'HybridOperationCancelledException($requestId, timeout=$isTimeout): $message';
 }
 
-enum HybridStatus {
-  success,
-  unavailable,
-  unsupported,
-  busy,
-  failed,
-}
+enum HybridStatus { success, unavailable, unsupported, busy, failed }
 
 enum ModelDownloadStatus {
   unavailable,
@@ -147,10 +142,12 @@ class HybridAnalysisResult {
       requestId: map['requestId'] as String? ?? '',
       status: _parseStatus(map['status'] as String?),
       inferenceSource: map['inferenceSource'] as String? ?? 'UNKNOWN',
-      structuredOutput: (map['structuredOutput'] as Map?)?.cast<String, dynamic>(),
+      structuredOutput: (map['structuredOutput'] as Map?)
+          ?.cast<String, dynamic>(),
       thoughtSummary: rawThought?.isNotEmpty == true ? rawThought : null,
       thoughtSignature: rawSignature?.isNotEmpty == true ? rawSignature : null,
-      thoughtSignatures: (map['thoughtSignatures'] as List?)
+      thoughtSignatures:
+          (map['thoughtSignatures'] as List?)
               ?.map((e) => e.toString().trim())
               .where((e) => e.isNotEmpty)
               .toList(growable: false) ??
@@ -411,7 +408,9 @@ class HybridAiBridge {
           }
         } else if (call.method == 'onOpenChangeAlert') {
           final args = call.arguments;
-          final pkg = args is Map ? (args['packageName'] as String?)?.trim() : null;
+          final pkg = args is Map
+              ? (args['packageName'] as String?)?.trim()
+              : null;
           if (pkg != null && pkg.isNotEmpty) {
             for (final controller in List.of(_changeAlertOpenListeners)) {
               if (!controller.isClosed) {
@@ -421,7 +420,9 @@ class HybridAiBridge {
           }
         } else if (call.method == 'onWatchedAppChanged') {
           final args = call.arguments;
-          final pkg = args is Map ? (args['packageName'] as String?)?.trim() : null;
+          final pkg = args is Map
+              ? (args['packageName'] as String?)?.trim()
+              : null;
           if (pkg != null && pkg.isNotEmpty) {
             for (final controller in List.of(_watchedAppChangedListeners)) {
               if (!controller.isClosed) {
@@ -937,6 +938,31 @@ class HybridAiBridge {
     }
   }
 
+  /// Opens Android's native share chooser (`ACTION_SEND`, `text/plain`) with
+  /// [subject] and [text]. Never sends anything automatically.
+  Future<bool> sharePlainText({
+    required String text,
+    String? subject,
+    String? chooserTitle,
+  }) async {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return false;
+    try {
+      final res = await _channel.invokeMethod<bool>('sharePlainText', {
+        'text': trimmed,
+        if (subject != null && subject.trim().isNotEmpty)
+          'subject': subject.trim(),
+        if (chooserTitle != null && chooserTitle.trim().isNotEmpty)
+          'chooserTitle': chooserTitle.trim(),
+      });
+      return res ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
   /// Cancels any active permission-change notification for [packageName] (or
   /// all notifications when [packageName] is null) and clears its dedup state.
   Future<bool> cancelWatchedAppNotification({String? packageName}) async {
@@ -1012,6 +1038,33 @@ class HybridAiBridge {
       return null;
     }
   }
+
+  /// Opens the user's installed Android email app in compose mode via
+  /// `ACTION_SENDTO` (`mailto:`). Never sends email automatically.
+  Future<EmailComposeOutcome> composeEmail({
+    String? to,
+    required String subject,
+    required String body,
+  }) async {
+    final trimmedBody = body.trim();
+    if (trimmedBody.isEmpty) return EmailComposeOutcome.failed;
+    try {
+      final res = await _channel.invokeMethod<String>('composeEmail', {
+        if (to != null && to.trim().isNotEmpty) 'to': to.trim(),
+        'subject': subject.trim(),
+        'body': trimmedBody,
+      });
+      return switch (res?.trim().toLowerCase()) {
+        'launched' => EmailComposeOutcome.launched,
+        'no_email_app' => EmailComposeOutcome.noEmailApp,
+        _ => EmailComposeOutcome.failed,
+      };
+    } on PlatformException {
+      return EmailComposeOutcome.failed;
+    } on MissingPluginException {
+      return EmailComposeOutcome.noEmailApp;
+    }
+  }
 }
 
 class NotificationPermissionStatus {
@@ -1034,6 +1087,8 @@ class NotificationPermissionStatus {
     );
   }
 }
+
+enum EmailComposeOutcome { launched, noEmailApp, failed }
 
 class InstalledAppEntry {
   final String packageName;
@@ -1081,18 +1136,19 @@ class AppPermissionSnapshot {
     return AppPermissionSnapshot(
       packageName: map['packageName'] as String? ?? '',
       appName: map['appName'] as String? ?? '',
-      requestedPermissions: (map['requestedPermissions'] as List?)
+      requestedPermissions:
+          (map['requestedPermissions'] as List?)
               ?.map((e) => e.toString())
               .toList(growable: false) ??
           const [],
-      grantedPermissions: (map['grantedPermissions'] as List?)
+      grantedPermissions:
+          (map['grantedPermissions'] as List?)
               ?.map((e) => e.toString())
               .toList(growable: false) ??
           const [],
-      versionName:
-          (rawVersionName != null && rawVersionName.isNotEmpty)
-              ? rawVersionName
-              : null,
+      versionName: (rawVersionName != null && rawVersionName.isNotEmpty)
+          ? rawVersionName
+          : null,
       versionCode: (map['versionCode'] as num?)?.toInt(),
     );
   }
@@ -1102,13 +1158,13 @@ class AppPermissionSnapshot {
       requestedPermissions.contains(permission);
 
   Map<String, dynamic> toJson() => {
-        'packageName': packageName,
-        'appName': appName,
-        'requestedPermissions': requestedPermissions,
-        'grantedPermissions': grantedPermissions,
-        if (versionName != null) 'versionName': versionName,
-        if (versionCode != null) 'versionCode': versionCode,
-      };
+    'packageName': packageName,
+    'appName': appName,
+    'requestedPermissions': requestedPermissions,
+    'grantedPermissions': grantedPermissions,
+    if (versionName != null) 'versionName': versionName,
+    if (versionCode != null) 'versionCode': versionCode,
+  };
 }
 
 class DocumentExtractionOutcome {

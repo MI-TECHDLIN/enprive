@@ -2629,6 +2629,186 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quoteCollapsibleDefaultHeader => 'مقتطف دقيق من السياسة';
 
   @override
+  String get askMakerCardTitle => 'اسأل مطوّر التطبيق';
+
+  @override
+  String get askMakerCardSubtitle =>
+      'اكتب رسالة مهذبة تتضمن الاقتباسات الدقيقة التي وجدها Enprive في السياسة.';
+
+  @override
+  String get askMakerBtnOpen => 'اكتب رسالة';
+
+  @override
+  String get askMakerSingleFindingBtn => 'اسأل مطوّر التطبيق عن هذا الاقتباس';
+
+  @override
+  String get askMakerSheetTitle => 'اسأل مطوّر التطبيق';
+
+  @override
+  String askMakerQuotesUsedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'استناداً إلى $count اقتباس موثّق',
+      many: 'استناداً إلى $count اقتباساً موثّقاً',
+      few: 'استناداً إلى $count اقتباسات موثّقة',
+      two: 'استناداً إلى اقتباسين موثّقين',
+      one: 'استناداً إلى اقتباس واحد موثّق',
+      zero: 'استناداً إلى 0 اقتباسات موثّقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get askMakerEmailFieldLabel => 'بريد المطوّر الإلكتروني (اختياري)';
+
+  @override
+  String get askMakerEmailFoundHint => 'وُجد في نص سياسة الخصوصية';
+
+  @override
+  String get askMakerEmailEmptyHint =>
+      'أضف عنوان بريد إلكتروني، أو اتركه فارغاً للاختيار داخل تطبيق البريد';
+
+  @override
+  String get askMakerSubjectFieldLabel => 'الموضوع';
+
+  @override
+  String askMakerDefaultSubject(String appName) {
+    return 'أسئلة حول الخصوصية لتطبيق $appName';
+  }
+
+  @override
+  String get askMakerBodyFieldLabel => 'رسالتك (يمكنك تعديل أي جزء)';
+
+  @override
+  String get askMakerResetDraftBtn => 'إعادة المسودة';
+
+  @override
+  String get askMakerPolishWithCloudBtn =>
+      'تحسين الأسئلة عبر سحابة الذكاء الاصطناعي';
+
+  @override
+  String get askMakerPolishingStatus => 'جارٍ تحسين الأسئلة...';
+
+  @override
+  String get askMakerConsentTitle => 'تحسين الأسئلة عبر السحابة؟';
+
+  @override
+  String get askMakerConsentDisclosure =>
+      'لتحسين هذه الأسئلة في السحابة، سيرسل Enprive فقط الاقتباسات الموثّقة المعروضة أعلاه (بعد إخفاء التفاصيل الشخصية) لهذا الطلب الواحد. لن تُرسل تعديلاتك أو عناوين البريد أو تطبيقاتك أو أذونات هاتفك أبداً.';
+
+  @override
+  String get askMakerSelfSendNotice =>
+      'لا يرسل Enprive أي رسائل نيابة عنك أبداً. أنت تراجعها وترسلها بنفسك.';
+
+  @override
+  String get askMakerBtnCopy => 'نسخ';
+
+  @override
+  String get askMakerBtnShare => 'مشاركة';
+
+  @override
+  String get askMakerBtnEmail => 'افتح في تطبيق البريد';
+
+  @override
+  String get askMakerCopiedSnack => 'تم نسخ الرسالة إلى الحافظة.';
+
+  @override
+  String get askMakerNoEmailAppSnack =>
+      'لم يُعثر على تطبيق بريد إلكتروني على هذا الهاتف. تم نسخ رسالتك إلى الحافظة بدلاً من ذلك.';
+
+  @override
+  String get askMakerShareUnavailableSnack =>
+      'تعذّر فتح نافذة المشاركة على هذا الهاتف. تم نسخ رسالتك إلى الحافظة بدلاً من ذلك.';
+
+  @override
+  String get askMakerCloudFallbackSnack =>
+      'تعذّر التحسين السحابي حالياً. سيتم الإبقاء على المسودة المحلية.';
+
+  @override
+  String get askMakerReplaceEditsTitle => 'استبدال تعديلاتك؟';
+
+  @override
+  String get askMakerReplaceEditsBody =>
+      'لقد عدّلت هذه الرسالة. سيؤدي التحسين السحابي إلى تحديث الأسئلة مع الحفاظ على اقتباسات السياسة الدقيقة.';
+
+  @override
+  String get askMakerReplaceEditsConfirm => 'تحديث المسودة';
+
+  @override
+  String askMakerTemplateGreeting(String appName) {
+    return 'مرحباً فريق $appName،';
+  }
+
+  @override
+  String get askMakerTemplateIntro =>
+      'أراجع تطبيقكم لطفل ولديّ بضعة أسئلة حول سياسة الخصوصية الخاصة بكم:';
+
+  @override
+  String get askMakerTemplateQuotePrefix => 'تقول سياستكم:';
+
+  @override
+  String get askMakerTemplateQuestionPrefix => 'السؤال:';
+
+  @override
+  String get askMakerTemplateClosing =>
+      'شكراً لمساعدة الآباء والمعلمين على فهم كيفية تعامل تطبيقكم مع بيانات الأطفال.';
+
+  @override
+  String get askMakerQuestionSharing =>
+      'من هم الشركاء الخارجيون المحددون الذين يتلقون هذه البيانات، وهل يمكنني إيقاف المشاركة الخارجية أو معرّفات الإعلانات لحساب طفل؟';
+
+  @override
+  String get askMakerQuestionTracking =>
+      'هل يعمل التطبيق للطفل عند إيقاف الوصول إلى الموقع، وكم المدة التي تُحفظ فيها سجلات الموقع؟';
+
+  @override
+  String get askMakerQuestionRetention =>
+      'هل يمكننا اختيار عدم حفظ تسجيلات الطفل أو عدم استخدامها لتدريب النماذج، وكيف يمكن لولي الأمر أو المعلم طلب الحذف الكامل؟';
+
+  @override
+  String get askMakerQuestionDataCollection =>
+      'ما الميزات التي تحتاج إلى هذه المعلومات في التطبيق، وهل تُربط بملف الطفل عبر الجلسات؟';
+
+  @override
+  String get askMakerQuestionParentalConsent =>
+      'ما الميزات التعليمية أو المخصصة للأطفال التي تبقى متاحة عند إيقاف الأذونات الاختيارية؟';
+
+  @override
+  String get askMakerPhonePermSectionTitle =>
+      'سؤال حول أذونات الهاتف (مرصود على هذا الهاتف، غير مذكور في نص السياسة)';
+
+  @override
+  String askMakerPhonePermQuestion(String permissions) {
+    return 'على هاتف Android هذا، يطلب التطبيق $permissions، ولم أجد شرحاً لذلك في سياسة الخصوصية. لماذا يطلب التطبيق هذا الإذن، وهل يمكن للطفل استخدام التطبيق دون السماح به؟';
+  }
+
+  @override
+  String learnVideoTitle(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds ثانية',
+      many: '$seconds ثانية',
+      few: '$seconds ثوانٍ',
+      two: 'ثانيتان',
+      one: 'ثانية واحدة',
+      zero: '0 ثانية',
+    );
+    return 'شاهد هذا الدرس ($_temp0)';
+  }
+
+  @override
+  String get learnVideoNote => 'يفتح YouTube. لا يتم تحميل أي شيء حتى تضغط.';
+
+  @override
+  String get learnVideoButton => 'شاهد على YouTube';
+
+  @override
+  String get learnVideoOpenFailed =>
+      'تعذّر فتح الفيديو. تأكد من وجود متصفح أو تطبيق YouTube ثم حاول مرة أخرى.';
+
+  @override
   String get watchAppsSettingTitle =>
       'مراقبة التغييرات في التطبيقات التي فحصتها';
 

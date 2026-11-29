@@ -13,6 +13,46 @@
 
 ---
 
+## Iteration 65: "Ask the App Maker" Quote-Locked Inquiry Letter (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-ask-maker` (based on `main` `7176899`)
+- **Models Used**: Gemini 4 Neon
+- **Skills & References Used**: `flutter-apply-architecture-best-practices`, `mobile-app-ui-design`, `material-3`, `flutter-setup-localization`, `flutter-build-responsive-layout`, `dart-add-unit-test`, `flutter-add-widget-test`, `dart-run-static-analysis`
+- **What Was Built / Changed**:
+  - **Quote-Locked Inquiry Domain Layer (`lib/domain/review/developer_letter_builder.dart`, `lib/domain/review/review_coordinator.dart`)**:
+    - Built `DeveloperContactExtractor` running strictly on-device against `receipt.snapshotText` to detect developer contact emails (filtering RFC 2606 example/reserved domains and ranking `privacy@`/`dpo@`/`support@` addresses first) without ever sending contact emails to cloud prompts.
+    - Built `DeveloperLetterBuilder` generating polite, plain-language letters (greeting, intro, 2 to 4 severity-ordered questions citing only `EvidenceStatus.sourceMatched` verbatim quotes, and closing) with offline deterministic defaults across all 12 locales.
+    - Enforced locked Option A audit rules: unverified and `deviceObserved` findings are never quoted as policy text; when an installed app is linked and has undisclosed Android permissions, a clearly separated local *"Phone permission question (seen on this phone, not in the policy text)"* note is appended strictly on-device and excluded from every AI prompt and cloud payload.
+    - Added `ReviewCoordinator.generateDeveloperLetter` following Enprive's 3-tier hybrid contract: instant offline deterministic draft -> automatic `ONLY_ON_DEVICE` Gemini Nano question polish (`task: "draft_developer_questions"`) when available -> optional per-request `ONLY_IN_CLOUD` polish behind `CloudConsentSheet` with local `PiiRedactor` scrubbing and 0 automatic retries. Dart stitches immutable `finding.exactExcerpt` quotes back onto validated model question sentences and drops invented finding IDs or certification claims.
+  - **Native Android Intents & Prompt (`android/app/src/main/kotlin/com/example/enprive/DeveloperMessageIntents.kt`, `MainActivity.kt`, `AndroidManifest.xml`, `lib/services/platform/hybrid_ai_bridge.dart`)**:
+    - Added `"draft_developer_questions"` structured JSON prompt case in `MainActivity.kt`.
+    - Added native Kotlin `"sharePlainText"` (`Intent.ACTION_SEND` chooser) and `"composeEmail"` (`Intent.ACTION_SENDTO` `mailto:` prefilled with recipient, subject, and body) handlers on `com.enprive/hybrid_ai` with zero new Flutter plugins (`url_launcher`/`share_plus` avoided per audit), plus `<queries>` `mailto` declaration in `AndroidManifest.xml`.
+  - **Material 3 Expressive UI (`lib/widgets/review/ask_app_maker_sheet.dart`, `lib/screens/review_result_screen.dart`, `lib/screens/finding_detail_screen.dart`)**:
+    - Added `AskAppMakerActionCard` on `ReviewResultScreen` (shared automatically by fresh checks and opened saved receipts whenever `receipt.sourceMatchedCount > 0`) and a secondary `"Ask the app maker about this quote"` tonal button on `FindingDetailScreen` for `sourceMatched` findings.
+    - Built `AskAppMakerSheet` with editable developer email, subject, and message body fields, `Reset draft`, optional consented cloud polish with edit-replacement guard dialog, clear self-send reassurance (*"Enprive never sends messages for you. You review and send this yourself."*), and adaptive `Copy` / `Share` / `Open in email app` actions with clipboard fallback when no email app is installed.
+  - **12-Locale Localization (`lib/l10n/app_*.arb`, regenerated `lib/l10n/app_localizations*.dart`)**:
+    - Added 40 `askMaker*` keys across all 12 locales following `docs/l10n_glossary.md` (zero em dashes, full CLDR plurals for Arabic and Russian), regenerated via `flutter gen-l10n`, and verified with `python3 tool/l10n_status.py --strict` (752/752 keys across all 11 secondary locales).
+  - **Tests & Documentation**:
+    - Added `test/developer_letter_builder_test.dart`, `test/ask_app_maker_sheet_test.dart`, and `android/app/src/test/kotlin/com/example/enprive/DeveloperMessageIntentsTest.kt`.
+    - Added humane, plain-language feature highlight and 43 KB WebP screenshot (`docs/images/enprive-ask-maker.webp`) to `README.md` and updated Devpost submission copy.
+- **Challenges & Root-Cause Fixes**:
+  - *Challenge 1*: At 200% text scale on a 320dp viewport, pinning both a multi-row header (with provenance and cloud polish pills) and a 3-button stacked footer caused a 265px vertical `RenderFlex` overflow in `AskAppMakerSheet`.
+  - *Fix*: Moved provenance and cloud polish chips inside the scrollable sheet body and adapted the bottom action bar to scroll with the sheet when `textScale >= 1.35`, height `< 560dp`, or the soft keyboard is open, while keeping it pinned with the self-send notice at standard scales.
+  - *Challenge 2*: Live emulator screenshot review showed `FilledButton.tonalIcon` with `FilledButton.styleFrom` rendering dark-teal primary color alongside the primary `Open in email app` button, and `Data Collection` voice-input findings receiving the same retention question template as `Retention & Voice` findings.
+  - *Fix*: Explicitly bound `backgroundColor: scheme.secondaryContainer` and `foregroundColor: scheme.onSecondaryContainer` on the tonal button for clear 3-tier M3E button hierarchy, and scoped `askMakerQuestionRetention` to retention/training/indefinite clauses so `Data Collection` findings produce distinct questions.
+- **Verification**:
+  - `flutter analyze --no-pub`: **0 issues found**.
+  - `flutter test --no-pub`: **407/407 tests passed** (14 new unit & widget tests covering offline drafts, quote immutability, PII/permission exclusion, hybrid fallback, copy/share/email actions, 200% text scale, dark mode, and Arabic RTL).
+  - `( cd android && ./gradlew :app:testDebugUnitTest --console=plain )`: **BUILD SUCCESSFUL** (including `DeveloperMessageIntentsTest`).
+  - `python3 tool/l10n_status.py --strict`: **752/752 keys across all 11 secondary locales, 0 errors**.
+  - `flutter build apk --debug --target-platform android-arm64`: **Success**.
+  - Emulator `emulator-5556` (`Pixel_9_Design`, started and stopped cleanly): Verified end-to-end with synthetic kids-app policy (`SunnyKids Reading`), captured and visually inspected `01_ask_maker_action.png`, `02_ask_maker_draft_sheet.png`, `03_ask_maker_draft_body.png`, and `04_ask_maker_share_sheet.png` in `/Users/mi-tech/firstmate/data/enprive-ask-maker/shots/`.
+- **Next Immediate Action**: Rebase on `origin/main` if needed, push `fm/enprive-ask-maker`, and open a ready-for-review PR against `main`.
+- **Recommended Model for Next Turn**: Gemini 4 Argon
+
+---
+
 ## Iteration 13 — Remove Built-In Sample Apps (EduTrack Classroom & CalmMath Kids) for Release Prep
 
 - **Date**: 2026-11-28
@@ -2214,10 +2254,36 @@
 
 ---
 
-## Iteration 65: "Something changed" permission alerts for saved apps (2026-11-29)
+## Iteration 66: Optional "Watch this lesson" Video Card on Learn Lessons (2026-11-29)
 
 - **Date**: 2026-11-29
-- **Branch / Commits**: `fm/enprive-change-alerts` (`20883d6`, `a8841a6`, plus the docs commit on top), based on `main` `238a59f`
+- **Branch / Commits**: `fm/enprive-lesson-video` (based on `main` `238a59f`)
+- **Models Used**: Claude Sonnet 5.5, Claude Opus 5.5
+- **Skills & References Used**: `material-3`, `flutter-add-widget-test`, `dart-run-static-analysis`
+- **What Was Built / Changed**:
+  - **Data model (`lib/domain/learn/learn_lesson.dart`)**: new `LearnLessonVideo` (`url`, bundled `previewAsset`, `seconds`) and an optional `LearnLesson.video`. The `learnLessonVideos` map attaches L1 to `privacy_policy`, L2 to `android_permissions`, L3 to `third_parties`, L4 to `evidence` (verified against the lesson topics and `enprive-video-kit/report.md`). L1 uses its published link `https://youtu.be/IRBUYB0n4-w`; L2 to L4 stay `null`, so their cards stay hidden until those links are set.
+  - **Video card (`lib/widgets/learn/learn_video_card.dart`)**: bundled 16:9 preview, title "Watch this lesson (N seconds)", the note "Opens YouTube. Nothing is loaded until you tap.", and a tonal "Watch on YouTube" button. It sits right after the lesson intro. Tapping opens the link in the YouTube app or browser through `url_launcher` (`LaunchMode.externalApplication`). If nothing can open it, or the launcher throws, a SnackBar says so.
+  - **Accessibility**: the card is one merged semantics button (label is title plus note) so TalkBack announces it once; the inner button is excluded from semantics and focus; the tap target is at least 48dp; text wraps at 200%; layout tested in all 12 locales (including Arabic RTL) in dark mode.
+  - **Assets**: four optimized 800px JPEG previews in `assets/images/learn_video/` (about 50 KB each, limit 150 KB), registered in `pubspec.yaml`.
+  - **Dependency and Android**: added `url_launcher` (it was not a dependency before) plus the minimum `<queries>` entry (`VIEW` on `https`) so Android 11+ package visibility lets it check for a handler.
+  - **Localization**: four new keys (`learnVideoTitle` with a seconds plural, `learnVideoNote`, `learnVideoButton`, `learnVideoOpenFailed`) translated in all 12 ARBs per `docs/l10n_glossary.md`; `tool/l10n_status.py --strict` is clean and there are no em dashes.
+- **Key Decision: link out, no embedded player.** An in-app YouTube player (webview or `youtube_player_*`) would load Google and tracker scripts inside a privacy app, fail offline, and add a heavy dependency and permissions surface. A bundled preview plus an explicit tap keeps Learn fully offline and makes the network request the reader's visible choice, handled by their own YouTube app or browser. Cost: leaving the app to watch.
+- **Tests**: `test/learn_video_card_test.dart` covers hidden when `null`/empty, shown when set, the real L1 link shipped and opened from the lesson screen, launcher called once with the URL (mock opener, nothing before the tap), failure and exception messages, merged semantics label and 48dp target, 12-locale 200% dark layout, the lesson screen with and without a video, and asset size and mapping guardrails.
+- **Verification**:
+  - `flutter analyze`: **0 issues found**.
+  - `flutter test`: **432/432 tests passed** (after merging `origin/main`).
+  - `flutter build apk --debug --target-platform android-arm64`: **Success**.
+  - Emulator check: not repeated after the worker relaunch because no emulator was running (none was started to limit machine load); layout covered by the 12-locale 200% dark widget tests.
+  - Gradle unit tests: not run, no Kotlin or Gradle source changed (manifest `<queries>` only).
+- **Next Immediate Action**: Firstmate sends the L2 to L4 YouTube links; set them in `learnLessonVideos`.
+- **Recommended Model for Next Turn**: Claude Sonnet 5.5
+
+---
+
+## Iteration 67: "Something changed" permission alerts for saved apps (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-change-alerts` (`20883d6`, `a8841a6`, plus the docs commit on top), merged with `main` `90491cd` (PRs 41 and 42)
 - **Models Used**: Gemini 4 Neon (native monitor, detector, UI), Claude Opus 5.5 (verification, README, journal, PR)
 - **Skills & References Used**: `flutter-setup-localization`, `dart-add-unit-test`, `flutter-add-widget-test`, `dart-run-static-analysis`, `material-3`, `android-design`; binding design from the features audit (`enprive-features-audit/report.md`)
 - **What Was Built / Changed**:
@@ -2232,7 +2298,7 @@
     - *Fix*: run the Kotlin diff tests as `:app:testDebugUnitTest --tests '*WatchedAppsDiffEngineTest*'`.
 - **Verification**:
   - `flutter analyze`: **0 issues found**.
-  - `flutter test`: **404/404 tests passed** (includes `test/watched_app_change_alerts_test.dart`: added, removed, unchanged, version-only diffs and Mark as seen baseline update).
+  - `flutter test`: **443/443 tests passed** (after merging `origin/main`) (includes `test/watched_app_change_alerts_test.dart`: added, removed, unchanged, version-only diffs and Mark as seen baseline update).
   - `:app:testDebugUnitTest` (`WatchedAppsDiffEngineTest`): **passed**.
   - `python3 tool/l10n_status.py --strict`: **exit 0**, all 12 locales 745/745.
   - No debug trigger exists in the app code (no `BuildConfig.DEBUG` or `kDebugMode` paths added).

@@ -2602,6 +2602,178 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quoteCollapsibleDefaultHeader => 'Exact Policy Excerpt';
 
   @override
+  String get askMakerCardTitle => 'Ask the app maker';
+
+  @override
+  String get askMakerCardSubtitle =>
+      'Draft a polite message with the exact policy quotes Enprive found.';
+
+  @override
+  String get askMakerBtnOpen => 'Write a message';
+
+  @override
+  String get askMakerSingleFindingBtn => 'Ask the app maker about this quote';
+
+  @override
+  String get askMakerSheetTitle => 'Ask the app maker';
+
+  @override
+  String askMakerQuotesUsedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Based on $count verified quotes',
+      one: 'Based on 1 verified quote',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get askMakerEmailFieldLabel => 'Developer email (optional)';
+
+  @override
+  String get askMakerEmailFoundHint => 'Found in the policy text';
+
+  @override
+  String get askMakerEmailEmptyHint =>
+      'Add an email address, or leave blank to choose in your email app';
+
+  @override
+  String get askMakerSubjectFieldLabel => 'Subject';
+
+  @override
+  String askMakerDefaultSubject(String appName) {
+    return 'Privacy questions about $appName';
+  }
+
+  @override
+  String get askMakerBodyFieldLabel => 'Your message (you can edit any part)';
+
+  @override
+  String get askMakerResetDraftBtn => 'Reset draft';
+
+  @override
+  String get askMakerPolishWithCloudBtn => 'Polish questions with cloud AI';
+
+  @override
+  String get askMakerPolishingStatus => 'Polishing questions...';
+
+  @override
+  String get askMakerConsentTitle => 'Polish questions with cloud AI?';
+
+  @override
+  String get askMakerConsentDisclosure =>
+      'To polish these questions in the cloud, Enprive will send only the verified policy quotes shown above (with personal details hidden) for this one request. Your edits, email addresses, apps, and phone permissions are never sent.';
+
+  @override
+  String get askMakerSelfSendNotice =>
+      'Enprive never sends messages for you. You review and send this yourself.';
+
+  @override
+  String get askMakerBtnCopy => 'Copy';
+
+  @override
+  String get askMakerBtnShare => 'Share';
+
+  @override
+  String get askMakerBtnEmail => 'Open in email app';
+
+  @override
+  String get askMakerCopiedSnack => 'Message copied to clipboard.';
+
+  @override
+  String get askMakerNoEmailAppSnack =>
+      'No email app was found on this phone. Your message was copied to the clipboard instead.';
+
+  @override
+  String get askMakerShareUnavailableSnack =>
+      'Could not open the share sheet on this phone. Your message was copied to the clipboard instead.';
+
+  @override
+  String get askMakerCloudFallbackSnack =>
+      'Cloud polish was unavailable. Keeping your offline draft.';
+
+  @override
+  String get askMakerReplaceEditsTitle => 'Replace your edits?';
+
+  @override
+  String get askMakerReplaceEditsBody =>
+      'You edited this message. Polishing with cloud AI will update the questions while keeping the exact policy quotes.';
+
+  @override
+  String get askMakerReplaceEditsConfirm => 'Update draft';
+
+  @override
+  String askMakerTemplateGreeting(String appName) {
+    return 'Hello $appName team,';
+  }
+
+  @override
+  String get askMakerTemplateIntro =>
+      'I am reviewing your app for a child and have a few questions about your privacy policy:';
+
+  @override
+  String get askMakerTemplateQuotePrefix => 'Your policy says:';
+
+  @override
+  String get askMakerTemplateQuestionPrefix => 'Question:';
+
+  @override
+  String get askMakerTemplateClosing =>
+      'Thank you for helping parents and teachers understand how your app handles children\'s data.';
+
+  @override
+  String get askMakerQuestionSharing =>
+      'Which specific third-party partners receive this data, and can I turn off external sharing or advertising identifiers for a child\'s account?';
+
+  @override
+  String get askMakerQuestionTracking =>
+      'Does the app work for a child if location access is turned off, and how long are location records kept?';
+
+  @override
+  String get askMakerQuestionRetention =>
+      'Can we opt out of having a child\'s recordings kept or used for model training, and how can a parent or teacher request full deletion?';
+
+  @override
+  String get askMakerQuestionDataCollection =>
+      'Which app features require this information, and is it linked to a child\'s profile across sessions?';
+
+  @override
+  String get askMakerQuestionParentalConsent =>
+      'Which core learning or kid features remain available when optional permissions are turned off?';
+
+  @override
+  String get askMakerPhonePermSectionTitle =>
+      'Phone permission question (seen on this phone, not in the policy text)';
+
+  @override
+  String askMakerPhonePermQuestion(String permissions) {
+    return 'On this Android phone, the app requests $permissions, which I did not see explained in your privacy policy. Why does the app ask for this, and can a child use the app without allowing it?';
+  }
+
+  @override
+  String learnVideoTitle(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'Watch this lesson ($_temp0)';
+  }
+
+  @override
+  String get learnVideoNote =>
+      'Opens YouTube. Nothing is loaded until you tap.';
+
+  @override
+  String get learnVideoButton => 'Watch on YouTube';
+
+  @override
+  String get learnVideoOpenFailed =>
+      'Could not open the video. Check that you have a browser or the YouTube app, then try again.';
+
+  @override
   String get watchAppsSettingTitle => 'Watch my checked apps for changes';
 
   @override

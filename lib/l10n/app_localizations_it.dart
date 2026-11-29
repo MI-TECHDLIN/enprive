@@ -2658,6 +2658,181 @@ class AppLocalizationsIt extends AppLocalizations {
       'Estratto esatto dell\'informativa';
 
   @override
+  String get askMakerCardTitle => 'Chiedi allo sviluppatore';
+
+  @override
+  String get askMakerCardSubtitle =>
+      'Prepara un messaggio cortese con le citazioni esatte dell\'informativa trovate da Enprive.';
+
+  @override
+  String get askMakerBtnOpen => 'Scrivi un messaggio';
+
+  @override
+  String get askMakerSingleFindingBtn =>
+      'Chiedi allo sviluppatore di questa citazione';
+
+  @override
+  String get askMakerSheetTitle => 'Chiedi allo sviluppatore';
+
+  @override
+  String askMakerQuotesUsedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Basato su $count citazioni verificate',
+      one: 'Basato su 1 citazione verificata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get askMakerEmailFieldLabel =>
+      'Email dello sviluppatore (facoltativa)';
+
+  @override
+  String get askMakerEmailFoundHint => 'Trovata nel testo dell\'informativa';
+
+  @override
+  String get askMakerEmailEmptyHint =>
+      'Aggiungi un indirizzo email o lascia vuoto per sceglierlo nella tua app email';
+
+  @override
+  String get askMakerSubjectFieldLabel => 'Oggetto';
+
+  @override
+  String askMakerDefaultSubject(String appName) {
+    return 'Domande sulla privacy riguardo a $appName';
+  }
+
+  @override
+  String get askMakerBodyFieldLabel =>
+      'Il tuo messaggio (puoi modificare ogni parte)';
+
+  @override
+  String get askMakerResetDraftBtn => 'Ripristina bozza';
+
+  @override
+  String get askMakerPolishWithCloudBtn => 'Rifinisci le domande con IA cloud';
+
+  @override
+  String get askMakerPolishingStatus => 'Rifinitura delle domande...';
+
+  @override
+  String get askMakerConsentTitle => 'Rifinire le domande con IA cloud?';
+
+  @override
+  String get askMakerConsentDisclosure =>
+      'Per rifinire queste domande nel cloud, Enprive invierà solo le citazioni verificate mostrate sopra (con i dati personali nascosti) per questa singola richiesta. Le tue modifiche, gli indirizzi email, le app e i permessi del telefono non vengono mai inviati.';
+
+  @override
+  String get askMakerSelfSendNotice =>
+      'Enprive non invia mai messaggi al posto tuo. Sei tu a rileggere e inviare.';
+
+  @override
+  String get askMakerBtnCopy => 'Copia';
+
+  @override
+  String get askMakerBtnShare => 'Condividi';
+
+  @override
+  String get askMakerBtnEmail => 'Apri nell\'app email';
+
+  @override
+  String get askMakerCopiedSnack => 'Messaggio copiato negli appunti.';
+
+  @override
+  String get askMakerNoEmailAppSnack =>
+      'Nessuna app email trovata su questo telefono. Il messaggio è stato copiato negli appunti.';
+
+  @override
+  String get askMakerShareUnavailableSnack =>
+      'Impossibile aprire la finestra di condivisione su questo telefono. Il messaggio è stato copiato negli appunti.';
+
+  @override
+  String get askMakerCloudFallbackSnack =>
+      'Rifinitura cloud non disponibile. Mantengo la tua bozza offline.';
+
+  @override
+  String get askMakerReplaceEditsTitle => 'Sostituire le tue modifiche?';
+
+  @override
+  String get askMakerReplaceEditsBody =>
+      'Hai modificato questo messaggio. La rifinitura con IA cloud aggiornerà le domande mantenendo le citazioni esatte dell\'informativa.';
+
+  @override
+  String get askMakerReplaceEditsConfirm => 'Aggiorna bozza';
+
+  @override
+  String askMakerTemplateGreeting(String appName) {
+    return 'Ciao team di $appName,';
+  }
+
+  @override
+  String get askMakerTemplateIntro =>
+      'Sto valutando la vostra app per un minore e avrei alcune domande sulla vostra informativa sulla privacy:';
+
+  @override
+  String get askMakerTemplateQuotePrefix => 'La vostra informativa dice:';
+
+  @override
+  String get askMakerTemplateQuestionPrefix => 'Domanda:';
+
+  @override
+  String get askMakerTemplateClosing =>
+      'Grazie per aiutare genitori e insegnanti a capire come la vostra app gestisce i dati dei bambini.';
+
+  @override
+  String get askMakerQuestionSharing =>
+      'Quali partner terzi specifici ricevono questi dati, e posso disattivare la condivisione esterna o gli identificatori pubblicitari per l\'account di un minore?';
+
+  @override
+  String get askMakerQuestionTracking =>
+      'L\'app funziona per un minore se l\'accesso alla posizione è disattivato, e per quanto tempo vengono conservati i dati di posizione?';
+
+  @override
+  String get askMakerQuestionRetention =>
+      'Possiamo scegliere di non far conservare o usare le registrazioni di un minore per addestrare modelli, e come può un genitore o insegnante chiedere la cancellazione completa?';
+
+  @override
+  String get askMakerQuestionDataCollection =>
+      'Quali funzioni dell\'app richiedono queste informazioni, e vengono collegate al profilo di un minore tra una sessione e l\'altra?';
+
+  @override
+  String get askMakerQuestionParentalConsent =>
+      'Quali funzioni principali per l\'apprendimento o per bambini restano disponibili quando i permessi facoltativi sono disattivati?';
+
+  @override
+  String get askMakerPhonePermSectionTitle =>
+      'Domanda sui permessi del telefono (rilevato su questo telefono, non nel testo dell\'informativa)';
+
+  @override
+  String askMakerPhonePermQuestion(String permissions) {
+    return 'Su questo telefono Android, l\'app richiede $permissions, ma non ho trovato spiegazioni nella vostra informativa sulla privacy. Perché l\'app lo richiede, e un minore può usare l\'app senza consentirlo?';
+  }
+
+  @override
+  String learnVideoTitle(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds secondi',
+      one: '1 secondo',
+    );
+    return 'Guarda questa lezione ($_temp0)';
+  }
+
+  @override
+  String get learnVideoNote =>
+      'Apre YouTube. Non viene caricato nulla finché non tocchi.';
+
+  @override
+  String get learnVideoButton => 'Guarda su YouTube';
+
+  @override
+  String get learnVideoOpenFailed =>
+      'Impossibile aprire il video. Controlla di avere un browser o l\'app YouTube, poi riprova.';
+
+  @override
   String get watchAppsSettingTitle =>
       'Controlla i cambiamenti delle mie app verificate';
 

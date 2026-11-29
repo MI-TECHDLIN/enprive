@@ -2424,6 +2424,163 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quoteCollapsibleDefaultHeader => '政策原文摘录';
 
   @override
+  String get askMakerCardTitle => '向应用开发者提问';
+
+  @override
+  String get askMakerCardSubtitle => '用 Enprive 找到的政策原句起草一封礼貌具体的询问消息。';
+
+  @override
+  String get askMakerBtnOpen => '撰写消息';
+
+  @override
+  String get askMakerSingleFindingBtn => '就这段原句向开发者提问';
+
+  @override
+  String get askMakerSheetTitle => '向应用开发者提问';
+
+  @override
+  String askMakerQuotesUsedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '基于 $count 条已核对原句',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get askMakerEmailFieldLabel => '开发者邮箱（选填）';
+
+  @override
+  String get askMakerEmailFoundHint => '在隐私政策正文找到';
+
+  @override
+  String get askMakerEmailEmptyHint => '可填写邮箱地址，或留空并在邮箱应用中选择';
+
+  @override
+  String get askMakerSubjectFieldLabel => '主题';
+
+  @override
+  String askMakerDefaultSubject(String appName) {
+    return '关于 $appName 的隐私问题咨询';
+  }
+
+  @override
+  String get askMakerBodyFieldLabel => '您的消息（可自由编辑任何内容）';
+
+  @override
+  String get askMakerResetDraftBtn => '重置草稿';
+
+  @override
+  String get askMakerPolishWithCloudBtn => '用云端 AI 润色问题';
+
+  @override
+  String get askMakerPolishingStatus => '正在润色问题...';
+
+  @override
+  String get askMakerConsentTitle => '使用云端 AI 润色问题？';
+
+  @override
+  String get askMakerConsentDisclosure =>
+      '为在云端润色这些问题，Enprive 仅会针对本次请求发送上方显示的已核对政策原句（已隐藏个人详情）。您的修改、邮箱地址、应用列表和手机权限绝不会被发送。';
+
+  @override
+  String get askMakerSelfSendNotice => 'Enprive 绝不会代您发送消息。您自行查看后再决定发送。';
+
+  @override
+  String get askMakerBtnCopy => '复制';
+
+  @override
+  String get askMakerBtnShare => '分享';
+
+  @override
+  String get askMakerBtnEmail => '在邮箱应用中打开';
+
+  @override
+  String get askMakerCopiedSnack => '消息已复制到剪贴板。';
+
+  @override
+  String get askMakerNoEmailAppSnack => '此手机上未找到邮箱应用，消息已复制到剪贴板。';
+
+  @override
+  String get askMakerShareUnavailableSnack => '无法在此手机上打开分享菜单，消息已复制到剪贴板。';
+
+  @override
+  String get askMakerCloudFallbackSnack => '云端润色暂不可用，已保留您的离线草稿。';
+
+  @override
+  String get askMakerReplaceEditsTitle => '替换您的修改？';
+
+  @override
+  String get askMakerReplaceEditsBody =>
+      '您已编辑过此消息。使用云端 AI 润色将更新问题措辞，同时保留准确的政策原句。';
+
+  @override
+  String get askMakerReplaceEditsConfirm => '更新草稿';
+
+  @override
+  String askMakerTemplateGreeting(String appName) {
+    return '您好，$appName 团队：';
+  }
+
+  @override
+  String get askMakerTemplateIntro => '我正在为孩子评估您的应用，对您的隐私政策有以下几个问题：';
+
+  @override
+  String get askMakerTemplateQuotePrefix => '您的政策写到：';
+
+  @override
+  String get askMakerTemplateQuestionPrefix => '问题：';
+
+  @override
+  String get askMakerTemplateClosing => '感谢您帮助家长和老师了解应用如何处理儿童数据。';
+
+  @override
+  String get askMakerQuestionSharing =>
+      '具体是哪些第三方合作伙伴会收到这些数据？我能否为孩子的账号关闭外部共享或广告标识符？';
+
+  @override
+  String get askMakerQuestionTracking => '如果关闭定位权限，孩子还能使用该应用吗？定位记录会保留多久？';
+
+  @override
+  String get askMakerQuestionRetention =>
+      '我们能否选择不保留孩子的录音或不将其用于模型训练？家长或老师应如何申请彻底删除？';
+
+  @override
+  String get askMakerQuestionDataCollection =>
+      '应用的哪些功能需要这些信息？这些信息是否会在多次使用之间与孩子的个人资料关联？';
+
+  @override
+  String get askMakerQuestionParentalConsent => '关闭非必要权限后，哪些核心学习或儿童功能仍可正常使用？';
+
+  @override
+  String get askMakerPhonePermSectionTitle => '手机权限问题（在此手机上看到，政策正文未提及）';
+
+  @override
+  String askMakerPhonePermQuestion(String permissions) {
+    return '在这台 Android 手机上，该应用请求了 $permissions，但我未在您的隐私政策中看到相关说明。请问应用为何需要此权限？如果不允许，孩子能否继续使用应用？';
+  }
+
+  @override
+  String learnVideoTitle(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds秒',
+    );
+    return '观看这节课（$_temp0）';
+  }
+
+  @override
+  String get learnVideoNote => '将打开 YouTube。在您点击之前不会加载任何内容。';
+
+  @override
+  String get learnVideoButton => '在 YouTube 上观看';
+
+  @override
+  String get learnVideoOpenFailed => '无法打开视频。请确认您有浏览器或 YouTube 应用，然后重试。';
+
+  @override
   String get watchAppsSettingTitle => '关注我检查过的应用变化';
 
   @override
