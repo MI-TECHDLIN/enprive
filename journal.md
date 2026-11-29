@@ -13,10 +13,10 @@
 
 ---
 
-## Iteration 68: On-Device Gemini Nano Readiness Audit, State Machine Hardening, Settings Status Row & Testing Runbook (2026-11-29)
+## Iteration 69: On-Device Gemini Nano Readiness Audit, State Machine Hardening, Settings Status Row & Testing Runbook (2026-11-29)
 
 - **Date**: 2026-11-29
-- **Branch / Commits**: `fm/enprive-nano-ready` (based on `main` `ace7be4`)
+- **Branch / Commits**: `fm/enprive-nano-ready` (merged with `main` `a64c04d`)
 - **Models Used**: Gemini 4 Neon
 - **Skills & References Used**:
   - Skills: `.agents/skills/firebase-ai-logic-basics/SKILL.md` (and `references/usage_patterns_android.md`, `references/flutter_setup.md`), `.agents/skills/flutter-apply-architecture-best-practices/SKILL.md`, `.agents/skills/mobile-app-ui-design/SKILL.md`, `.agents/skills/flutter-setup-localization/SKILL.md`, `.agents/skills/dart-run-static-analysis/SKILL.md`, `.agents/skills/dart-add-unit-test/SKILL.md`, `.agents/skills/flutter-add-widget-test/SKILL.md`
@@ -60,6 +60,19 @@
   - Emulator `emulator-5554` (`Pixel_9`, API 36): Verified live `EnpriveNano` log (`capability state=UNAVAILABLE option=NONE model=none api=36 progress=-1% error=none`) and visually inspected the rendered Settings **On-device AI** row (`Not supported on this phone, using the offline scanner`) in both English and Arabic RTL. Dark mode, 200% text scale, live download progress, and `PrivateReadinessSheet` transitions were verified by `test/on_device_nano_readiness_test.dart`.
 - **Next Immediate Action**: Run `docs/gemini-nano-testing.md` on a physical Gemini Nano 4 phone (such as Pixel 10 or Galaxy S25+) and verify Play Integrity on a signed release build.
 - **Recommended Model for Next Turn**: Gemini 4 Argon
+
+---
+
+## Iteration 68: Add Fourth and Fifth Medium Articles to README (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-readme-links-2` (based on `main` `ace7be4`)
+- **Models Used**: Gemini 4 Neon
+- **What Was Built / Changed** (docs only, no app code):
+  - Added the fourth and fifth Medium articles ("How to read Enprive's evidence" and "Why I built Enprive") to the `### Articles` list under `## Watch and read` in `README.md`, keeping lessons 1 through 4 in order with "Why I built Enprive" at the end.
+- **Challenges & Root-Cause Fixes**: None.
+- **Verification**: Docs only (no Dart or Kotlin changes, so `flutter analyze`, `flutter test`, and Gradle were not run). Verified both link labels and URLs and checked for zero em dashes or en dashes in the diff.
+- **Next**: Physical Gemini Nano phone run, Play Integrity on a signed release build, and adding future Medium articles to the `### Articles` list as they are published. Recommended model: Argon or Opus 5.5 for feature work.
 
 ---
 
