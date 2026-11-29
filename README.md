@@ -12,22 +12,36 @@ Enprive is a calm Android privacy companion built for **Google #BuildHybridAI 20
 
 ---
 
-## See it
+## See the app
 
-All screenshots come from the Android emulator and use a made-up example policy that was pasted in. No real apps or personal data are shown.
+All screenshots come from the Android emulator (`Pixel_9`) using a made-up demo app (`SunnyMath`) and pasted synthetic policy text. No real app lists, personal data, or tokens are shown.
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="docs/images/enprive-home.webp" alt="Enprive home screen with a Check an app button and a Paste terms or URL button" width="240"><br><b>1. Start a check</b><br>Pick an app or paste a policy.</td>
-    <td align="center" width="33%"><img src="docs/images/enprive-consent.webp" alt="Consent sheet listing exactly what would be sent, one hidden email address, with Review on this phone and Use cloud for this check buttons" width="240"><br><b>2. You choose how</b><br>Stay on your phone, or allow the cloud for this one check.</td>
-    <td align="center" width="33%"><img src="docs/images/enprive-result.webp" alt="Review result for a pasted example policy showing one third-party sharing finding with its exact quote and a plain-language summary from Deni" width="240"><br><b>3. See the result</b><br>Findings by topic, and Deni's summary.</td>
+    <td align="center" width="50%"><img src="docs/images/enprive-home.webp" alt="Enprive home screen in the soft paper-white light theme, showing Deni the mascot, Check an app and Paste terms or URL buttons, Quick Settings Companion, and the bottom navigation bar" width="260"><br><b>1. Home (paper-white light theme)</b><br>Start an app or policy check on calm paper-white surfaces.</td>
+    <td align="center" width="50%"><img src="docs/images/enprive-home-dark.webp" alt="Enprive home screen in dark mode, showing Deni the mascot, Check an app and Paste terms or URL buttons, Quick Settings Companion, and the bottom navigation bar on dark surfaces" width="260"><br><b>2. Home (dark mode)</b><br>The same home screen in low-glare dark mode.</td>
   </tr>
   <tr>
-    <td align="center" width="33%"><img src="docs/images/enprive-evidence.webp" alt="List of findings where one finding is expanded to show the exact quote from the policy" width="240"><br><b>4. Check the evidence</b><br>Every finding can show the exact quote.</td>
-    <td align="center" width="33%"><img src="docs/images/enprive-lesson.webp" alt="Learn lesson 1 of 8, What a privacy policy is and what it cannot prove, with a diagram" width="240"><br><b>5. Learn the basics</b><br>Eight short offline lessons with diagrams.</td>
-    <td align="center" width="33%"><img src="docs/images/enprive-ar-home.webp" alt="Enprive home screen in Arabic, laid out right to left" width="240"><br><b>6. Your language</b><br>12 languages, including right-to-left Arabic.</td>
+    <td align="center" width="50%"><img src="docs/images/enprive-consent.webp" alt="Consent sheet for SunnyMath listing what would be sent, showing one hidden email address replaced with an EMAIL tag, the exact text preview, and Review on this phone and Use cloud for this check buttons" width="260"><br><b>3. Check with consent sheet</b><br>See the exact text with personal details hidden, then stay offline or allow cloud for one check.</td>
+    <td align="center" width="50%"><img src="docs/images/enprive-result.webp" alt="Review result for SunnyMath showing two verified findings across Third-Party Sharing and Location and Tracking, Ask Deni button, Deni's plain-language summary, and Listen and Expressive voice controls" width="260"><br><b>4. Review result</b><br>Findings grouped by topic with Deni's plain-language summary and listen-aloud options.</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/enprive-evidence.webp" alt="Finding inspection sheet for Tracks location in the background keeping three layers apart: Matched in policy with the highlighted exact quote, In plain language, and On this phone showing local Android permission state" width="260"><br><b>5. Evidence layers</b><br>Exact policy quote, plain-language explanation, and phone permissions stay clearly separate.</td>
+    <td align="center" width="50%"><img src="docs/images/enprive-ask-maker.webp" alt="Ask the app maker sheet for SunnyMath showing a detected demo contact email, prefilled editable letter with verified policy quotes, a note that Enprive never sends messages for you, and Copy, Share, and Open in email app buttons" width="260"><br><b>6. Ask the app maker</b><br>Turns verified policy quotes into a polite draft you edit and send yourself.</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/enprive-change-alerts.webp" alt="What changed in SunnyMath sheet showing version 1.0 to 1.1 with newly requested Precise location, Approximate location, and Camera permissions, before and now states, plain explanations, and Mark as seen and Review this app buttons" width="260"><br><b>7. Something changed sheet</b><br>On-device before-and-now breakdown when a saved app asks for new permissions.</td>
+    <td align="center" width="50%"><img src="docs/images/enprive-lesson.webp" alt="Learn lesson 1 showing the Watch and read cards: a Video card for a 73-second YouTube lesson and an Article card for a 4-minute Medium article, both noting that nothing loads until you tap, with a pinned Listen button at the bottom" width="260"><br><b>8. Learn: Watch and read</b><br>Offline lessons paired with optional YouTube video and Medium article cards.</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/enprive-settings-ai.webp" alt="Settings screen showing the On-device AI status row reading Not supported on this phone, using the offline scanner, plus Check readiness, explanation depth, Appearance switcher, and permission change alerts toggle" width="260"><br><b>9. Settings: On-device AI row</b><br>Reports honestly when a device uses the offline scanner instead of Gemini Nano.</td>
+    <td align="center" width="50%"><img src="docs/images/enprive-ar-home.webp" alt="Enprive home screen in Arabic laid out right to left, showing Deni, Arabic check buttons, Quick Settings Companion card, and mirrored bottom navigation" width="260"><br><b>10. Arabic (right to left)</b><br>Right-to-left Arabic alongside 11 other languages built into the app.</td>
   </tr>
 </table>
+
+Want to watch the four short lesson videos or read the five companion articles? Jump to [Watch and read](#watch-and-read) below.
+
+<!-- Demo video: coming soon -->
 
 ---
 
@@ -61,24 +75,14 @@ Enprive keeps four kinds of information apart so you can always see where a stat
 - **Ask Deni and listen aloud.** Read on screen, listen offline with your phone's voice, or choose an expressive cloud voice for a single check after giving consent.
 - **Save receipts only when you choose.** Saved reviews live in a local SQLite database on your phone (`enprive_receipts.db`).
 - **Something changed? Enprive tells you.** Apps change quietly with updates, and privacy problems usually arrive that way, not on install day. Once you save a check for an app on your phone, Enprive keeps watch about once a day and whenever you open it. If an update asks for something new like Location, Camera, or Microphone, you hear about it in plain words the day it appears, with a before and now view and one tap to check the app again. It all stays on your phone, with no account and nothing sent anywhere.
-
-  <img src="docs/images/enprive-change-alerts.webp" alt="Enprive asks: Get a quiet alert if this app changes?" width="280">
-- **Learn offline with 8 illustrated lessons**: privacy policies, Android permissions, ads and third parties, reading Enprive's evidence, data collection, retention and deletion, unclear policies, and safe-sharing habits for kids.
+- **Learn offline with 11 illustrated lessons**: privacy policies, Android permissions, ads and third parties, reading Enprive's evidence, data collection, retention and deletion, unclear policies, safe-sharing habits for kids, children's accounts and privacy protections, location/camera/microphone defaults, and asking an app maker clear questions. Lessons 1 to 4 include optional **Watch and read** cards for companion videos and articles, and Learn home includes a **Behind the app** article card.
 - **Quick Settings Companion.** Add the **Enprive Check** tile to Android Quick Settings to check the app on screen when a permission prompt appears.
-
-### Turn quotes into clear questions
-
-Instead of guessing what a vague policy really means for your child or classroom, one tap turns Enprive's verified quotes into a polite note you can send straight to the developer.
-
-<p align="center">
-  <img src="docs/images/enprive-ask-maker.webp" alt="Enprive Ask the app maker draft sheet showing a polite prefilled email to a developer with exact verified policy quotes, an editable message box, a notice that Enprive never sends messages for you, and Copy, Share, and Open in email app buttons" width="260">
-</p>
 
 ---
 
 ## Watch and read
 
-Short videos and plain-language articles on how privacy policies and phone permissions work for families and classrooms. These lessons also appear inside the app's Learn section as "Watch this lesson" cards.
+Short videos and plain-language articles on how privacy policies and phone permissions work for families and classrooms. These videos and articles also appear inside the app's Learn section as optional "Watch and read" and "Behind the app" cards (nothing loads until you tap).
 
 ### Videos
 
@@ -180,7 +184,7 @@ flowchart TD
 | Evidence validation | Rejects any quote that is not in the captured policy text | [`evidence_validator.dart`](lib/domain/evidence/evidence_validator.dart) |
 | Receipts | Local SQLite storage, written only when you tap Save | [`receipt_repository.dart`](lib/services/storage/receipt_repository.dart) |
 | Kotlin native bridge | Android share and process-text intents, DOCX extraction, permission inspection | [`IncomingShareRouter.kt`](android/app/src/main/kotlin/com/example/enprive/IncomingShareRouter.kt), [`DocumentTextExtractor.kt`](android/app/src/main/kotlin/com/example/enprive/DocumentTextExtractor.kt), [`AppPackageInspector.kt`](android/app/src/main/kotlin/com/example/enprive/AppPackageInspector.kt) |
-| Learn lessons registry | Builds the 8 offline lessons from localized text | [`learn_lesson.dart`](lib/domain/learn/learn_lesson.dart) |
+| Learn lessons registry | Builds the 11 offline lessons and optional Watch and read cards from localized text | [`learn_lesson.dart`](lib/domain/learn/learn_lesson.dart) |
 | Localization | One ARB file per language, generated Flutter localizations | [`lib/l10n/`](lib/l10n) |
 
 Enprive also calculates a document fingerprint (FNV-1a 64-bit and SHA-256, visible under **Advanced details**) from the exact text it checked. If even one letter of the policy changes later, the fingerprint changes too.
@@ -193,12 +197,12 @@ Enprive is currently **paused for physical-device testing** on a signed release 
 
 | Area | Current status |
 | --- | --- |
-| Core app, intake, two-way linking, Deni, 8 Learn lessons, Quick Settings Companion, SQLite receipts | Built and merged on `main`; checked by automated suites (`flutter test` 392 tests, Kotlin JVM tests, `flutter analyze` 0 issues) and live walkthroughs on the Android 16 emulator (`Pixel_9` AVD). |
+| Core app, intake, two-way linking, Deni, 11 Learn lessons (with Watch and read cards), Ask the app maker, Something changed alerts, Quick Settings Companion, SQLite receipts | Built and merged on `main`; checked by automated suites (`flutter test` 517 tests, Kotlin JVM tests, `flutter analyze` 0 issues) and live walkthroughs on the Android 16 emulator (`Pixel_9` AVD). |
 | Firebase App Check | Enforcement is **on** for Firebase AI Logic (replay protection is off). In the last 7 days, 30 of 35 requests (86%) were verified. The rest came from debug and test runs before their tokens were registered, and were rejected. Production Play Integrity on a signed release build on a physical device is still to be verified. See the [screenshot below](#firebase-app-check-in-the-console). |
-| On-device AI | On phones that support Gemini Nano, such as Pixel 10 and Galaxy S25 and newer, Enprive uses on device AI. On other phones it uses the offline scanner, or a cloud check only with your yes. |
+| On-device AI | On phones that support Gemini Nano, such as Pixel 10 and Galaxy S25 and newer, Enprive uses on device AI. On other phones it uses the offline scanner, or a cloud check only with your yes. Settings shows this status honestly via the **On-device AI** row. |
 | Cloud summary and expressive voice | Consent gating, local redaction, single-attempt enforcement, and offline fallback are verified. Free-tier capacity limits sometimes force the fallback. |
 | Accessibility on a real phone | Pending (TalkBack, Switch Access, audio playback). |
-| Translations | All 12 languages complete (729 keys each), AI-drafted, native-speaker review pending. |
+| Translations | All 12 languages complete (895 keys each), AI-drafted, native-speaker review pending for the 11 translations. |
 
 ### Firebase App Check in the console
 
@@ -208,7 +212,26 @@ Enprive is currently **paused for physical-device testing** on a signed release 
 
 Firebase console, last 7 days: App Check is enforced for Firebase AI Logic, and 30 of 35 requests were verified.
 
-### After the hackathon
+---
+
+## After the hackathon
+
+All hackathon features are merged on `main`, and the next goal is to bring Enprive to families and teachers on Google Play calmly and honestly, without rushing past real-device checks or promising release dates before the work is done.
+
+### Launch on Google Play
+
+Before Enprive goes live on Google Play, these steps still need to be completed and verified:
+
+1. **Signed release build and Firebase fingerprint.** `android/app/build.gradle.kts` is already wired to read release signing credentials from `android/key.properties` or `ENPRIVE_RELEASE_*` environment variables (and currently builds unsigned when those credentials are not set). Next is generating and safely storing the upload keystore, producing a signed release App Bundle, and registering the release and Play App Signing SHA-256 certificate fingerprints in Firebase.
+2. **Play Integrity for App Check on the release build.** Release and debug App Check installers are already separated in source sets: the debug provider stays strictly in `android/app/src/debug/` for debug builds only, while `android/app/src/release/` wires Play Integrity with no debug provider bundled. Next is linking Google Play Console to Firebase App Check and verifying live Play Integrity tokens on a signed release build running on real hardware.
+3. **Play Console listing, Data safety form, and public privacy policy.** Write the plain-language Google Play store listing, complete the Play Console Data safety declaration accurately (reflecting local-only app inspection and optional per-check consented cloud summaries), and publish a public privacy policy page for Enprive itself.
+4. **Staged rollout: internal testing, then closed testing, then production.** Ship first to an internal testing track to verify signing, installation, updates, and Play Integrity; then open a closed testing track with invited parents and teachers to catch rough edges on real phones before promoting to production.
+5. **Real-phone checks (Gemini Nano and TalkBack).** Run the first physical-device Gemini Nano walkthrough on a supported phone (such as Pixel 10 or Galaxy S25+) following [`docs/gemini-nano-testing.md`](docs/gemini-nano-testing.md), and complete a full hands-on TalkBack and Switch Access accessibility pass along with real-device audio playback checks.
+6. **Human review of the 11 translations.** All 11 non-English translations (Arabic, Spanish, French, Hindi, German, Italian, Portuguese, Russian, Japanese, Korean, and Simplified Chinese, 895 keys each) are AI-drafted today. Native speakers need to review the wording for tone, clarity, and privacy calibration before removing the draft notice in Settings.
+7. **Reliable cloud AI capacity.** Move optional cloud summaries and expressive voice off free-tier limits by enabling production quota or billing with a budget alert in place, while keeping the offline scanner and phone voice as honest fallbacks.
+8. **Education validation sprint.** Work directly with schools, teachers, and parents to test how Enprive fits real classroom and family app choices before building larger institutional workflows.
+
+### Planned features (not built)
 
 These three ideas are **planned, not built**:
 
@@ -283,16 +306,7 @@ A quick map of where the hybrid AI and privacy-boundary mechanics live in the co
 
 ## What this README does not promise
 
-Enprive is an informational privacy reading companion, **not** legal advice, **not** a school compliance certification tool, and **not** a network traffic monitor. Reading a policy and checking Android permissions cannot prove what an app's servers do in the background. Any item marked pending in **Where things stand** (including physical-device Play Integrity on a signed release build) has not yet been proven on real hardware.
-
----
-
-## Roadmap
-
-- **Physical-device checks**: Run Gemini Nano 4 on a supported phone, verify Play Integrity on a signed release build, physical TalkBack and audio quality, and real-device intake flows.
-- **Native-speaker review**: All 12 languages are translated; next is native-speaker review of the AI-drafted text.
-- **#BuildHybridAI 2026 submission**: Complete pre-freeze checks (28 November 2026) and record the real-device demo before the 30 November 2026 deadline.
-- **After the competition**: Validate an education-focused workflow with parents and teachers before expanding checklists or institutional tools.
+Enprive is an informational privacy reading companion, **not** legal advice, **not** a school compliance certification tool, and **not** a network traffic monitor. Reading a policy and checking Android permissions cannot prove what an app's servers do in the background. Any item marked pending in **Where things stand** or listed under **After the hackathon** (including physical-device Gemini Nano, Play Integrity on a signed release build, and Google Play launch steps) is not yet complete.
 
 ---
 
