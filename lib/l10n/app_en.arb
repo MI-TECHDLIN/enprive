@@ -2852,5 +2852,26 @@
         "type": "String"
       }
     }
+  },
+  "learnVideoTitle": "Watch this lesson ({seconds, plural, =1{1 second} other{{seconds} seconds}})",
+  "@learnVideoTitle": {
+    "description": "Title of the optional lesson video card. Plain length in seconds.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "learnVideoNote": "Opens YouTube. Nothing is loaded until you tap.",
+  "@learnVideoNote": {
+    "description": "Privacy note under the video card title: nothing loads until tap"
+  },
+  "learnVideoButton": "Watch on YouTube",
+  "@learnVideoButton": {
+    "description": "Button label that opens the lesson video on YouTube"
+  },
+  "learnVideoOpenFailed": "Could not open the video. Check that you have a browser or the YouTube app, then try again.",
+  "@learnVideoOpenFailed": {
+    "description": "Snackbar shown when no app or browser could open the lesson video link"
   }
 }

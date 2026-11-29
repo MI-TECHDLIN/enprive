@@ -49,6 +49,7 @@ dependencies:
   material_3_expressive: 1.2.1
   material_color_utilities: ^0.13.0
   material_ui: ^1.11.0
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
@@ -72,6 +73,7 @@ flutter:
   assets:
     - assets/fonts/
     - assets/images/
+    - assets/images/learn_video/
 
   fonts:
     - family: Nunito

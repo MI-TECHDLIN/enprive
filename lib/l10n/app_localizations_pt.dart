@@ -2794,4 +2794,26 @@ class AppLocalizationsPt extends AppLocalizations {
   String askMakerPhonePermQuestion(String permissions) {
     return 'Neste telefone Android, o app solicita $permissions, mas não encontrei explicação na sua política de privacidade. Por que o app pede isso, e uma criança pode usar o app sem permitir?';
   }
+
+  @override
+  String learnVideoTitle(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds segundos',
+      one: '1 segundo',
+    );
+    return 'Assistir a esta lição ($_temp0)';
+  }
+
+  @override
+  String get learnVideoNote =>
+      'Abre o YouTube. Nada é carregado até você tocar.';
+
+  @override
+  String get learnVideoButton => 'Assistir no YouTube';
+
+  @override
+  String get learnVideoOpenFailed =>
+      'Não foi possível abrir o vídeo. Verifique se você tem um navegador ou o app do YouTube e tente de novo.';
 }

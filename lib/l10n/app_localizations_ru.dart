@@ -2823,4 +2823,28 @@ class AppLocalizationsRu extends AppLocalizations {
   String askMakerPhonePermQuestion(String permissions) {
     return 'На этом телефоне Android приложение запрашивает $permissions, но я не нашёл(а) объяснения этому в вашей политике конфиденциальности. Зачем приложению это разрешение, и может ли ребёнок пользоваться приложением без него?';
   }
+
+  @override
+  String learnVideoTitle(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds секунды',
+      many: '$seconds секунд',
+      few: '$seconds секунды',
+      one: '$seconds секунда',
+    );
+    return 'Смотреть этот урок ($_temp0)';
+  }
+
+  @override
+  String get learnVideoNote =>
+      'Откроется YouTube. Пока вы не нажмёте, ничего не загружается.';
+
+  @override
+  String get learnVideoButton => 'Смотреть на YouTube';
+
+  @override
+  String get learnVideoOpenFailed =>
+      'Не удалось открыть видео. Проверьте, что есть браузер или приложение YouTube, и попробуйте ещё раз.';
 }

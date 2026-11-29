@@ -751,5 +751,9 @@
   "askMakerQuestionDataCollection": "アプリのどの機能にこの情報が必要ですか？また、複数回の利用にわたって子どものプロフィールに紐づけられますか？",
   "askMakerQuestionParentalConsent": "任意の権限をオフにした場合、主な学習機能や子ども向け機能のうちどれが引き続き利用できますか？",
   "askMakerPhonePermSectionTitle": "端末の権限に関する質問（この端末で確認、ポリシー本文には記載なし）",
-  "askMakerPhonePermQuestion": "このAndroid端末ではアプリが {permissions} を求めていますが、プライバシーポリシーに説明が見当たりませんでした。なぜこの権限が必要ですか？許可しなくても子どもはアプリを使えますか？"
+  "askMakerPhonePermQuestion": "このAndroid端末ではアプリが {permissions} を求めていますが、プライバシーポリシーに説明が見当たりませんでした。なぜこの権限が必要ですか？許可しなくても子どもはアプリを使えますか？",
+  "learnVideoTitle": "このレッスンを見る（{seconds, plural, other{{seconds}秒}}）",
+  "learnVideoNote": "YouTubeが開きます。タップするまで何も読み込まれません。",
+  "learnVideoButton": "YouTubeで見る",
+  "learnVideoOpenFailed": "動画を開けませんでした。ブラウザまたはYouTubeアプリがあるか確認して、もう一度お試しください。"
 }

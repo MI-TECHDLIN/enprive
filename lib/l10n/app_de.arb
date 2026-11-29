@@ -751,5 +751,9 @@
   "askMakerQuestionDataCollection": "Welche App-Funktionen benötigen diese Angaben, und werden sie über mehrere Sitzungen mit einem Kinderprofil verknüpft?",
   "askMakerQuestionParentalConsent": "Welche wichtigen Lern- oder Kinderfunktionen bleiben nutzbar, wenn optionale Berechtigungen ausgeschaltet sind?",
   "askMakerPhonePermSectionTitle": "Frage zu Geräteberechtigungen (auf diesem Gerät gesehen, nicht im Text der Erklärung)",
-  "askMakerPhonePermQuestion": "Auf diesem Android-Gerät fordert die App {permissions} an, was ich in Ihrer Datenschutzerklärung nicht erklärt gefunden habe. Warum fragt die App danach, und kann ein Kind die App auch ohne Erlaubnis nutzen?"
+  "askMakerPhonePermQuestion": "Auf diesem Android-Gerät fordert die App {permissions} an, was ich in Ihrer Datenschutzerklärung nicht erklärt gefunden habe. Warum fragt die App danach, und kann ein Kind die App auch ohne Erlaubnis nutzen?",
+  "learnVideoTitle": "Diese Lektion ansehen ({seconds, plural, =1{1 Sekunde} other{{seconds} Sekunden}})",
+  "learnVideoNote": "Öffnet YouTube. Es wird nichts geladen, bevor Sie tippen.",
+  "learnVideoButton": "Auf YouTube ansehen",
+  "learnVideoOpenFailed": "Das Video konnte nicht geöffnet werden. Prüfen Sie, ob ein Browser oder die YouTube-App vorhanden ist, und versuchen Sie es erneut."
 }

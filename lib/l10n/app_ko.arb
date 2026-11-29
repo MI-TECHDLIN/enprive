@@ -751,5 +751,9 @@
   "askMakerQuestionDataCollection": "앱의 어떤 기능에 이 정보가 필요하며, 여러 세션에 걸쳐 아이의 프로필과 연결되나요?",
   "askMakerQuestionParentalConsent": "선택 권한을 끄면 핵심 학습 기능이나 아동용 기능 중 어떤 기능이 계속 작동하나요?",
   "askMakerPhonePermSectionTitle": "휴대폰 권한 문의 (이 휴대폰에서 확인됨, 방침 본문에 없음)",
-  "askMakerPhonePermQuestion": "이 Android 휴대폰에서 앱이 {permissions} 권한을 요청하지만 개인정보 처리방침에서는 설명을 찾지 못했습니다. 이 권한을 요청하는 이유가 무엇이며, 허용하지 않아도 아이가 앱을 사용할 수 있나요?"
+  "askMakerPhonePermQuestion": "이 Android 휴대폰에서 앱이 {permissions} 권한을 요청하지만 개인정보 처리방침에서는 설명을 찾지 못했습니다. 이 권한을 요청하는 이유가 무엇이며, 허용하지 않아도 아이가 앱을 사용할 수 있나요?",
+  "learnVideoTitle": "이 레슨 보기 ({seconds, plural, other{{seconds}초}})",
+  "learnVideoNote": "YouTube가 열립니다. 탭하기 전에는 아무것도 불러오지 않습니다.",
+  "learnVideoButton": "YouTube에서 보기",
+  "learnVideoOpenFailed": "동영상을 열 수 없습니다. 브라우저나 YouTube 앱이 있는지 확인하고 다시 시도하세요."
 }

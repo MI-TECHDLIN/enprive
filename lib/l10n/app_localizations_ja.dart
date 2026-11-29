@@ -2628,4 +2628,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String askMakerPhonePermQuestion(String permissions) {
     return 'このAndroid端末ではアプリが $permissions を求めていますが、プライバシーポリシーに説明が見当たりませんでした。なぜこの権限が必要ですか？許可しなくても子どもはアプリを使えますか？';
   }
+
+  @override
+  String learnVideoTitle(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds秒',
+    );
+    return 'このレッスンを見る（$_temp0）';
+  }
+
+  @override
+  String get learnVideoNote => 'YouTubeが開きます。タップするまで何も読み込まれません。';
+
+  @override
+  String get learnVideoButton => 'YouTubeで見る';
+
+  @override
+  String get learnVideoOpenFailed =>
+      '動画を開けませんでした。ブラウザまたはYouTubeアプリがあるか確認して、もう一度お試しください。';
 }

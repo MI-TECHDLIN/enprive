@@ -751,5 +751,9 @@
   "askMakerQuestionDataCollection": "ما الميزات التي تحتاج إلى هذه المعلومات في التطبيق، وهل تُربط بملف الطفل عبر الجلسات؟",
   "askMakerQuestionParentalConsent": "ما الميزات التعليمية أو المخصصة للأطفال التي تبقى متاحة عند إيقاف الأذونات الاختيارية؟",
   "askMakerPhonePermSectionTitle": "سؤال حول أذونات الهاتف (مرصود على هذا الهاتف، غير مذكور في نص السياسة)",
-  "askMakerPhonePermQuestion": "على هاتف Android هذا، يطلب التطبيق {permissions}، ولم أجد شرحاً لذلك في سياسة الخصوصية. لماذا يطلب التطبيق هذا الإذن، وهل يمكن للطفل استخدام التطبيق دون السماح به؟"
+  "askMakerPhonePermQuestion": "على هاتف Android هذا، يطلب التطبيق {permissions}، ولم أجد شرحاً لذلك في سياسة الخصوصية. لماذا يطلب التطبيق هذا الإذن، وهل يمكن للطفل استخدام التطبيق دون السماح به؟",
+  "learnVideoTitle": "شاهد هذا الدرس ({seconds, plural, =0{0 ثانية} =1{ثانية واحدة} =2{ثانيتان} few{{seconds} ثوانٍ} many{{seconds} ثانية} other{{seconds} ثانية}})",
+  "learnVideoNote": "يفتح YouTube. لا يتم تحميل أي شيء حتى تضغط.",
+  "learnVideoButton": "شاهد على YouTube",
+  "learnVideoOpenFailed": "تعذّر فتح الفيديو. تأكد من وجود متصفح أو تطبيق YouTube ثم حاول مرة أخرى."
 }

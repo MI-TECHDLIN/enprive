@@ -751,5 +751,9 @@
   "askMakerQuestionDataCollection": "应用的哪些功能需要这些信息？这些信息是否会在多次使用之间与孩子的个人资料关联？",
   "askMakerQuestionParentalConsent": "关闭非必要权限后，哪些核心学习或儿童功能仍可正常使用？",
   "askMakerPhonePermSectionTitle": "手机权限问题（在此手机上看到，政策正文未提及）",
-  "askMakerPhonePermQuestion": "在这台 Android 手机上，该应用请求了 {permissions}，但我未在您的隐私政策中看到相关说明。请问应用为何需要此权限？如果不允许，孩子能否继续使用应用？"
+  "askMakerPhonePermQuestion": "在这台 Android 手机上，该应用请求了 {permissions}，但我未在您的隐私政策中看到相关说明。请问应用为何需要此权限？如果不允许，孩子能否继续使用应用？",
+  "learnVideoTitle": "观看这节课（{seconds, plural, other{{seconds}秒}}）",
+  "learnVideoNote": "将打开 YouTube。在您点击之前不会加载任何内容。",
+  "learnVideoButton": "在 YouTube 上观看",
+  "learnVideoOpenFailed": "无法打开视频。请确认您有浏览器或 YouTube 应用，然后重试。"
 }

@@ -4651,6 +4651,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On this Android phone, the app requests {permissions}, which I did not see explained in your privacy policy. Why does the app ask for this, and can a child use the app without allowing it?'**
   String askMakerPhonePermQuestion(String permissions);
+
+  /// Title of the optional lesson video card. Plain length in seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch this lesson ({seconds, plural, =1{1 second} other{{seconds} seconds}})'**
+  String learnVideoTitle(int seconds);
+
+  /// Privacy note under the video card title: nothing loads until tap
+  ///
+  /// In en, this message translates to:
+  /// **'Opens YouTube. Nothing is loaded until you tap.'**
+  String get learnVideoNote;
+
+  /// Button label that opens the lesson video on YouTube
+  ///
+  /// In en, this message translates to:
+  /// **'Watch on YouTube'**
+  String get learnVideoButton;
+
+  /// Snackbar shown when no app or browser could open the lesson video link
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the video. Check that you have a browser or the YouTube app, then try again.'**
+  String get learnVideoOpenFailed;
 }
 
 class _AppLocalizationsDelegate

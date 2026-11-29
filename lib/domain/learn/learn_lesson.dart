@@ -34,8 +34,10 @@ abstract final class LearnLessonIds {
 
 /// Builder that produces the localized Flutter-drawn vector illustration for a
 /// lesson.
-typedef LearnDiagramBuilder =
-    Widget Function(BuildContext context, AppLocalizations l10n);
+typedef LearnDiagramBuilder = Widget Function(
+  BuildContext context,
+  AppLocalizations l10n,
+);
 
 /// Interactive one-question comprehension check at the end of a lesson.
 @immutable
@@ -55,6 +57,57 @@ class LearnQuickCheck {
   });
 }
 
+/// Companion video for a lesson, hosted on YouTube.
+///
+/// The preview image is bundled so the card renders offline. [url] is null
+/// until the video is published, which keeps the card hidden.
+@immutable
+class LearnLessonVideo {
+  /// Public watch link opened in the YouTube app or browser on tap, or null
+  /// when the video is not published yet.
+  final String? url;
+
+  /// Bundled preview image asset path.
+  final String previewAsset;
+
+  /// Video length in seconds, shown in the card title.
+  final int seconds;
+
+  const LearnLessonVideo({
+    required this.url,
+    required this.previewAsset,
+    required this.seconds,
+  });
+
+  /// Whether the card should be shown.
+  bool get isAvailable => url != null && url!.isNotEmpty;
+}
+
+/// Companion videos by lesson id. Set a lesson's `url` once its video is
+/// published; lessons without an entry or with a null `url` show no card.
+const Map<String, LearnLessonVideo> learnLessonVideos = {
+  LearnLessonIds.privacyPolicy: LearnLessonVideo(
+    url: 'https://youtu.be/IRBUYB0n4-w',
+    previewAsset: 'assets/images/learn_video/lesson_video_l1.jpg',
+    seconds: 73,
+  ),
+  LearnLessonIds.androidPermissions: LearnLessonVideo(
+    url: null,
+    previewAsset: 'assets/images/learn_video/lesson_video_l2.jpg',
+    seconds: 73,
+  ),
+  LearnLessonIds.thirdParties: LearnLessonVideo(
+    url: null,
+    previewAsset: 'assets/images/learn_video/lesson_video_l3.jpg',
+    seconds: 79,
+  ),
+  LearnLessonIds.evidence: LearnLessonVideo(
+    url: null,
+    previewAsset: 'assets/images/learn_video/lesson_video_l4.jpg',
+    seconds: 80,
+  ),
+};
+
 /// Immutable data-driven domain model for an offline illustrated Learn lesson.
 @immutable
 class LearnLesson {
@@ -70,6 +123,11 @@ class LearnLesson {
   final LearnDiagramBuilder diagramBuilder;
   final LearnQuickCheck quickCheck;
 
+  /// Optional companion video for this lesson. When null, no video card is
+  /// shown. The card only opens the link on tap, so nothing is fetched or
+  /// embedded.
+  final LearnLessonVideo? video;
+
   const LearnLesson({
     required this.id,
     required this.category,
@@ -82,6 +140,7 @@ class LearnLesson {
     required this.headerPose,
     required this.diagramBuilder,
     required this.quickCheck,
+    this.video,
   });
 
   /// Short folder-card stat reflecting the exact number of steps in this lesson.
@@ -112,6 +171,7 @@ List<LearnLesson> buildLearnLessons(AppLocalizations l10n) {
   return [
     LearnLesson(
       id: LearnLessonIds.privacyPolicy,
+      video: learnLessonVideos[LearnLessonIds.privacyPolicy],
       category: LearnTopicCategory.policies,
       folderTitle: l10n.learnPolicyFolderTitle,
       title: l10n.learnPolicyTitle,
@@ -152,6 +212,7 @@ List<LearnLesson> buildLearnLessons(AppLocalizations l10n) {
     ),
     LearnLesson(
       id: LearnLessonIds.androidPermissions,
+      video: learnLessonVideos[LearnLessonIds.androidPermissions],
       category: LearnTopicCategory.permissions,
       folderTitle: l10n.learnPermissionsFolderTitle,
       title: l10n.learnPermissionsTitle,
@@ -195,6 +256,7 @@ List<LearnLesson> buildLearnLessons(AppLocalizations l10n) {
     ),
     LearnLesson(
       id: LearnLessonIds.thirdParties,
+      video: learnLessonVideos[LearnLessonIds.thirdParties],
       category: LearnTopicCategory.sharing,
       folderTitle: l10n.learnSharingFolderTitle,
       title: l10n.learnSharingTitle,
@@ -234,6 +296,7 @@ List<LearnLesson> buildLearnLessons(AppLocalizations l10n) {
     ),
     LearnLesson(
       id: LearnLessonIds.evidence,
+      video: learnLessonVideos[LearnLessonIds.evidence],
       category: LearnTopicCategory.evidence,
       folderTitle: l10n.learnEvidenceFolderTitle,
       title: l10n.learnEvidenceTitle,
@@ -326,7 +389,8 @@ List<LearnLesson> buildLearnLessons(AppLocalizations l10n) {
             l10n.learnDataCollectionDiagramRunsQuietlyItem4,
           ],
           quietNote: l10n.learnDataCollectionDiagramQuietNote,
-          semanticDescription: l10n.learnDataCollectionDiagramSemanticDescription,
+          semanticDescription:
+              l10n.learnDataCollectionDiagramSemanticDescription,
         ),
       ),
       quickCheck: LearnQuickCheck(
@@ -410,7 +474,8 @@ List<LearnLesson> buildLearnLessons(AppLocalizations l10n) {
             l10n.learnUnclearPoliciesDiagramTip3,
           ],
           silenceNote: l10n.learnUnclearPoliciesDiagramSilenceNote,
-          semanticDescription: l10n.learnUnclearPoliciesDiagramSemanticDescription,
+          semanticDescription:
+              l10n.learnUnclearPoliciesDiagramSemanticDescription,
         ),
       ),
       quickCheck: LearnQuickCheck(

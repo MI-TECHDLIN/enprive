@@ -751,5 +751,9 @@
   "askMakerQuestionDataCollection": "¿Qué funciones de la app necesitan esta información, y se vincula al perfil del menor entre sesiones?",
   "askMakerQuestionParentalConsent": "¿Qué funciones principales de aprendizaje o para menores siguen disponibles cuando se desactivan los permisos opcionales?",
   "askMakerPhonePermSectionTitle": "Pregunta sobre permisos del teléfono (visto en este teléfono, no en el texto de la política)",
-  "askMakerPhonePermQuestion": "En este teléfono Android, la app solicita {permissions}, algo que no vi explicado en su política de privacidad. ¿Por qué pide esto la app, y puede un menor usarla sin permitirlo?"
+  "askMakerPhonePermQuestion": "En este teléfono Android, la app solicita {permissions}, algo que no vi explicado en su política de privacidad. ¿Por qué pide esto la app, y puede un menor usarla sin permitirlo?",
+  "learnVideoTitle": "Mira esta lección ({seconds, plural, =1{1 segundo} other{{seconds} segundos}})",
+  "learnVideoNote": "Abre YouTube. No se carga nada hasta que toques.",
+  "learnVideoButton": "Ver en YouTube",
+  "learnVideoOpenFailed": "No se pudo abrir el video. Comprueba que tienes un navegador o la app de YouTube e inténtalo de nuevo."
 }

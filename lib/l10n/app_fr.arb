@@ -751,5 +751,9 @@
   "askMakerQuestionDataCollection": "Quelles fonctionnalités de l'application ont besoin de ces informations, et sont-elles associées au profil d'un enfant entre plusieurs sessions ?",
   "askMakerQuestionParentalConsent": "Quelles fonctions essentielles d'apprentissage ou pour enfants restent accessibles lorsque les autorisations facultatives sont désactivées ?",
   "askMakerPhonePermSectionTitle": "Question sur les autorisations du téléphone (observé sur ce téléphone, absent du texte de la politique)",
-  "askMakerPhonePermQuestion": "Sur ce téléphone Android, l'application demande {permissions}, ce que je n'ai pas vu expliqué dans votre politique de confidentialité. Pourquoi l'application le demande-t-elle, et un enfant peut-il l'utiliser sans l'autoriser ?"
+  "askMakerPhonePermQuestion": "Sur ce téléphone Android, l'application demande {permissions}, ce que je n'ai pas vu expliqué dans votre politique de confidentialité. Pourquoi l'application le demande-t-elle, et un enfant peut-il l'utiliser sans l'autoriser ?",
+  "learnVideoTitle": "Regarder cette leçon ({seconds, plural, =1{1 seconde} other{{seconds} secondes}})",
+  "learnVideoNote": "Ouvre YouTube. Rien n'est chargé tant que vous n'appuyez pas.",
+  "learnVideoButton": "Regarder sur YouTube",
+  "learnVideoOpenFailed": "Impossible d'ouvrir la vidéo. Vérifiez que vous avez un navigateur ou l'application YouTube, puis réessayez."
 }

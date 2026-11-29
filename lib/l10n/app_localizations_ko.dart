@@ -2640,4 +2640,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String askMakerPhonePermQuestion(String permissions) {
     return '이 Android 휴대폰에서 앱이 $permissions 권한을 요청하지만 개인정보 처리방침에서는 설명을 찾지 못했습니다. 이 권한을 요청하는 이유가 무엇이며, 허용하지 않아도 아이가 앱을 사용할 수 있나요?';
   }
+
+  @override
+  String learnVideoTitle(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds초',
+    );
+    return '이 레슨 보기 ($_temp0)';
+  }
+
+  @override
+  String get learnVideoNote => 'YouTube가 열립니다. 탭하기 전에는 아무것도 불러오지 않습니다.';
+
+  @override
+  String get learnVideoButton => 'YouTube에서 보기';
+
+  @override
+  String get learnVideoOpenFailed =>
+      '동영상을 열 수 없습니다. 브라우저나 YouTube 앱이 있는지 확인하고 다시 시도하세요.';
 }
