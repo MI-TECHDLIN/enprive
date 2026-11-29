@@ -3003,4 +3003,295 @@ class AppLocalizationsRu extends AppLocalizations {
   String whatChangedMarkedSeenSnack(String appName) {
     return 'Сохранённое состояние для $appName обновлено.';
   }
+
+  @override
+  String get learnChildrensPrivacyFolderTitle => 'Детские аккаунты';
+
+  @override
+  String get learnChildrensPrivacyTitle =>
+      'Детские аккаунты и защита приватности';
+
+  @override
+  String get learnChildrensPrivacySubtitle =>
+      'Четыре главных вопроса, которые родители и учителя проверяют в детских приложениях';
+
+  @override
+  String get learnChildrensPrivacyIntro =>
+      'Детям нужна особая защита приватности по мере взросления, и эта обязанность лежит на создателях приложений и взрослых, а не на ребёнке, нажимающем «Принять». Возрастные правила различаются по странам, поэтому семьи и учителя по всему миру проверяют четыре базовые меры защиты.';
+
+  @override
+  String get learnChildrensPrivacyStep1 =>
+      'Возраст и согласие родителей: Проверьте, запрашивает ли приложение разрешение родителя перед созданием детского аккаунта или передачей данных вовне. Возрастной порог зависит от страны (часто 13, 16 или 18 лет).';
+
+  @override
+  String get learnChildrensPrivacyStep2 =>
+      'Приватность по умолчанию: Ищите настройки, которые изначально закрыты для детей: геолокация, публичные профили и рекламное отслеживание выключены, пока взрослый не изменит это.';
+
+  @override
+  String get learnChildrensPrivacyStep3 =>
+      'Минимум данных и понятное удаление: Учебное приложение должно просить лишь то, что нужно для работы, и ясно объяснять, как родитель может просмотреть или удалить данные ребёнка.';
+
+  @override
+  String get learnChildrensPrivacyStep4 =>
+      'Отдельные профили для детей и взрослых: Если ребёнок пользуется телефоном или аккаунтом взрослого, приложения могут считать его взрослым. Используйте детские или контролируемые профили.';
+
+  @override
+  String get learnChildrensPrivacyStep5 =>
+      'Только справочная информация: Enprive показывает текст политики конфиденциальности и разрешения на этом телефоне. Это не юридическая консультация и не подтверждение соблюдения законов.';
+
+  @override
+  String get learnChildrensPrivacyQuizQuestion =>
+      'Что лучше всего проверить в первую очередь, настраивая учебное приложение для ребёнка?';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceA =>
+      'Есть ли у приложения яркая мультяшная иконка';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceB =>
+      'Ясно ли описаны согласие родителей, приватные настройки по умолчанию и удаление данных';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceC =>
+      'Можно ли скачать приложение бесплатно в магазине';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackRight =>
+      'Верно: проверка согласия родителей, приватных настроек и шагов удаления показывает, как приложение заявляет об обращении с детскими данными.';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackWrong =>
+      'Не совсем: иконка и бесплатная загрузка не говорят о том, как обрабатываются данные ребёнка. Проверьте согласие родителей, настройки приватности и удаление.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Title =>
+      'Возраст и согласие родителей';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Detail =>
+      'Возрастные правила зависят от страны (часто 13-18 лет). Ищите понятное подтверждение родителя.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Title =>
+      'Приватно по умолчанию';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Detail =>
+      'Геолокация, открытые профили и рекламный трекинг должны быть выключены сразу.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Title => 'Минимум данных';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Detail =>
+      'Запрашивать только то, что действительно нужно для учёбы.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Title => 'Просмотр и удаление';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Detail =>
+      'У родителей должен быть ясный способ проверить, отключить или стереть данные.';
+
+  @override
+  String get learnChildrensPrivacyDiagramDisclaimer =>
+      'Вопросы для семей по всему миру: правила различаются по странам, и это не юридическая консультация.';
+
+  @override
+  String get learnChildrensPrivacyDiagramSemantic =>
+      'Диаграмма из четырёх опорных вопросов для детских приложений. 1: Возраст и согласие родителей, правила зависят от страны. 2: Приватно по умолчанию, геолокация, открытые профили и рекламный трекинг выключены сразу. 3: Минимум данных, только нужное для учёбы. 4: Просмотр и удаление, ясный способ проверить или стереть данные. Внизу Deni поднимает руку рядом с примечанием: Вопросы для семей по всему миру, правила различаются по странам, и это не юридическая консультация.';
+
+  @override
+  String get learnSensorsLocationFolderTitle => 'Геолокация, мик и камера';
+
+  @override
+  String get learnSensorsLocationTitle => 'Геолокация, камера и микрофон';
+
+  @override
+  String get learnSensorsLocationSubtitle =>
+      'Как работают чувствительные датчики телефона и как их ограничить';
+
+  @override
+  String get learnSensorsLocationIntro =>
+      'Геолокация, микрофон и камера вашего телефона могут раскрыть, где находится ребёнок, как он выглядит и что говорят дома или в классе. Иногда учебному приложению нужен один из датчиков для реальной функции, например сканирования задания или чтения вслух, поэтому стоит проверить каждый отдельно.';
+
+  @override
+  String get learnSensorsLocationStep1 =>
+      'Геолокация (приблизительная вместо точной): В Android можно выбрать «Приблизительное» (район) вместо «Точного» (конкретное здание) и «Только при использовании» вместо «Всегда».';
+
+  @override
+  String get learnSensorsLocationStep2 =>
+      'Микрофон: Приложениям для чтения или языков он нужен при устной практике, а тихой викторине обычно нет. Следите за зелёной точкой вверху экрана Android, когда микрофон активен.';
+
+  @override
+  String get learnSensorsLocationStep3 =>
+      'Камера и фото: Камера помогает отсканировать лист с заданием, но проверьте в политике, остаются ли снимки на телефоне или загружаются. Фото также могут хранить скрытую геолокацию.';
+
+  @override
+  String get learnSensorsLocationStep4 =>
+      'Проверяйте недавнее использование в любой момент: Откройте настройки Android и Панель конфиденциальности, чтобы увидеть, какие приложения недавно обращались к геолокации, камере или микрофону.';
+
+  @override
+  String get learnSensorsLocationStep5 =>
+      'Возможность не равна доказательству: Включённое разрешение в Enprive показывает лишь доступ на этом телефоне. Оно не доказывает, что приложение записывало звук, делало фото или отправляло локацию.';
+
+  @override
+  String get learnSensorsLocationQuizQuestion =>
+      'Приложение погоды или местной библиотеки просит доступ к геолокации. Какой выбор обычно даёт больше приватности, сохраняя работу приложения?';
+
+  @override
+  String get learnSensorsLocationQuizChoiceA =>
+      'Разрешить всегда с точной геолокацией';
+
+  @override
+  String get learnSensorsLocationQuizChoiceB =>
+      'Включить заодно камеру и микрофон на всякий случай';
+
+  @override
+  String get learnSensorsLocationQuizChoiceC =>
+      'Приблизительная геолокация, только во время использования приложения';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackRight =>
+      'Верно: приблизительная геолокация только при использовании передаёт лишь общий район и прекращается после закрытия приложения.';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackWrong =>
+      'Не совсем: большинству обычных приложений не нужны ваш точный адрес и фоновый доступ. Начните с приблизительной геолокации только при использовании.';
+
+  @override
+  String get learnSensorsLocationDiagramLocTitle => 'Геолокация';
+
+  @override
+  String get learnSensorsLocationDiagramLocSafer =>
+      'Лучше приблизительная, только при использовании';
+
+  @override
+  String get learnSensorsLocationDiagramLocWatch =>
+      'Спросите зачем, если нужно «Всегда»';
+
+  @override
+  String get learnSensorsLocationDiagramMicTitle => 'Микрофон';
+
+  @override
+  String get learnSensorsLocationDiagramMicSafer =>
+      'Разрешайте только для речи и чтения';
+
+  @override
+  String get learnSensorsLocationDiagramMicWatch =>
+      'Следите за зелёной точкой активности Android';
+
+  @override
+  String get learnSensorsLocationDiagramCamTitle => 'Камера';
+
+  @override
+  String get learnSensorsLocationDiagramCamSafer =>
+      'Разрешайте только для сканирования и фото';
+
+  @override
+  String get learnSensorsLocationDiagramCamWatch =>
+      'Проверьте, остаются ли фото на телефоне или уходят';
+
+  @override
+  String get learnSensorsLocationDiagramHonestyNote =>
+      'Включённое разрешение показывает, к чему у приложения есть доступ, но не доказывает запись или отправку данных.';
+
+  @override
+  String get learnSensorsLocationDiagramSemantic =>
+      'Памятка по трём датчикам: геолокация, микрофон и камера. Геолокация: лучше приблизительная только при использовании, спрашивайте зачем, если нужно всегда. Микрофон: разрешайте только для речи и следите за зелёной точкой Android. Камера: разрешайте только для сканирования и фото, проверяйте, остаются ли снимки на телефоне. Внизу Deni указывает на примечание: Включённое разрешение показывает, к чему у приложения есть доступ, но не доказывает запись или отправку данных.';
+
+  @override
+  String get learnAskMakerFolderTitle => 'Спросить разработчика';
+
+  @override
+  String get learnAskMakerTitle => 'Как задать вопрос разработчику приложения';
+
+  @override
+  String get learnAskMakerSubtitle =>
+      'Как превратить цитату из политики или разрешение в чёткий вопрос';
+
+  @override
+  String get learnAskMakerIntro =>
+      'Если политика конфиденциальности звучит туманно или приложение просит неожиданное разрешение, не нужно гадать. Короткий вежливый вопрос по точным словам, которые вы проверили, помогает получить ясный ответ до того, как ребёнок начнёт пользоваться приложением.';
+
+  @override
+  String get learnAskMakerStep1 =>
+      'Начните с конкретных фактов: Скопируйте точную фразу из политики конфиденциальности или назовите разрешение, замеченное на этом телефоне, чтобы разработчик понял суть вопроса.';
+
+  @override
+  String get learnAskMakerStep2 =>
+      'Задавайте точные вопросы: Спросите, кто получает данные, сколько они хранятся, как удалить детский аккаунт и работают ли учебные функции при выключенном необязательном разрешении.';
+
+  @override
+  String get learnAskMakerStep3 =>
+      'Не добавляйте личные сведения: Никогда не указывайте полное имя ребёнка, школу, дату рождения, домашний адрес или фото в письме разработчику.';
+
+  @override
+  String get learnAskMakerStep4 =>
+      'Вы проверяете и отправляете сами: Enprive помогает составить вежливый черновик по проверенному тексту политики, но никогда не отправляет письма за вас. Сохраните ответ рядом с чеком.';
+
+  @override
+  String get learnAskMakerStep5 =>
+      'Проверяйте снова при изменениях: Если ответ остался расплывчатым или политика позже обновилась, проверьте новый текст, ограничьте разрешения или попросите удалить аккаунт.';
+
+  @override
+  String get learnAskMakerQuizQuestion =>
+      'Что стоит включить в письмо разработчику, если вы спрашиваете о неясном пункте политики конфиденциальности?';
+
+  @override
+  String get learnAskMakerQuizChoiceA =>
+      'Полное имя, школу и дату рождения ребёнка для поиска аккаунта';
+
+  @override
+  String get learnAskMakerQuizChoiceB =>
+      'Точную цитату из политики или разрешение и короткий конкретный вопрос без личных данных ребёнка';
+
+  @override
+  String get learnAskMakerQuizChoiceC =>
+      'Список всех остальных приложений, установленных на вашем телефоне';
+
+  @override
+  String get learnAskMakerQuizFeedbackRight =>
+      'Верно: точная цитата и конкретный вопрос помогают получить понятный ответ и сохраняют личные данные ребёнка в тайне.';
+
+  @override
+  String get learnAskMakerQuizFeedbackWrong =>
+      'Не совсем: никогда не делитесь личными данными ребёнка или списком других приложений. Укажите точную строку политики или разрешение и задайте один чёткий вопрос.';
+
+  @override
+  String get learnAskMakerDiagramStep1Title => 'Начните с фактов';
+
+  @override
+  String get learnAskMakerDiagramStep1Detail =>
+      'Укажите точную цитату из политики или разрешение на телефоне.';
+
+  @override
+  String get learnAskMakerDiagramStep2Title => 'Задайте чёткий вопрос';
+
+  @override
+  String get learnAskMakerDiagramStep2Detail =>
+      'Спросите, кто получает данные, как долго их хранят и как удалить.';
+
+  @override
+  String get learnAskMakerDiagramStep3Title => 'Проверьте и отправьте сами';
+
+  @override
+  String get learnAskMakerDiagramStep3Detail =>
+      'Enprive помогает с черновиком и сам ничего не отправляет. Сохраните ответ.';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutTitle =>
+      'Не включайте личные данные ребёнка';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutDetail =>
+      'Не пишите полное имя, школу, дату рождения и не прикрепляйте фото.';
+
+  @override
+  String get learnAskMakerDiagramHonestyNote =>
+      'Ответ компании это её заявление, а не доказательство того, что отправляет приложение.';
+
+  @override
+  String get learnAskMakerDiagramSemantic =>
+      'Трёхшаговая схема, как задать вопрос разработчику. Шаг 1: Начните с фактов, укажите точную цитату из политики или разрешение на телефоне. Шаг 2: Задайте чёткий вопрос о получателях, сроке хранения и удалении. Шаг 3: Проверьте и отправьте сами, Enprive помогает с черновиком и ничего не отправляет за вас, сохраните ответ. Пунктирный блок напоминает: Не включайте личные данные ребёнка, полное имя, школу, дату рождения или фото. Внизу Deni держит чек рядом с примечанием: Ответ компании это её заявление, а не доказательство того, что отправляет приложение.';
 }

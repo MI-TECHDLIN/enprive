@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:enprive/domain/learn/learn_lesson.dart';
 import 'package:enprive/l10n/app_localizations.dart';
 import 'package:enprive/l10n/enprive_languages.dart';
 import 'package:enprive/screens/settings_screen.dart';
@@ -185,6 +186,14 @@ void main() {
         expect(l10n.permissionComparisonMismatchNote(4), isNotEmpty);
         expect(l10n.learnLessonStepCount(1), isNotEmpty);
         expect(l10n.learnLessonStepCount(5), isNotEmpty);
+
+        final lessons = buildLearnLessons(l10n);
+        expect(lessons, hasLength(11), reason: 'Expected 11 lessons in $code');
+        for (final lesson in lessons) {
+          expect(lesson.title.trim(), isNotEmpty);
+          expect(lesson.intro.trim(), isNotEmpty);
+          expect(lesson.spokenText(l10n), isNot(contains('\u2014')));
+        }
       }
     });
 

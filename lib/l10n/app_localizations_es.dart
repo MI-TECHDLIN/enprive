@@ -2975,4 +2975,295 @@ class AppLocalizationsEs extends AppLocalizations {
   String whatChangedMarkedSeenSnack(String appName) {
     return 'Se actualizó la referencia guardada de $appName.';
   }
+
+  @override
+  String get learnChildrensPrivacyFolderTitle => 'Cuentas infantiles';
+
+  @override
+  String get learnChildrensPrivacyTitle =>
+      'Cuentas infantiles y protección de privacidad';
+
+  @override
+  String get learnChildrensPrivacySubtitle =>
+      'Cuatro preguntas clave que familias y docentes revisan en apps para menores';
+
+  @override
+  String get learnChildrensPrivacyIntro =>
+      'Los niños merecen un cuidado especial de su privacidad mientras crecen, y protegerlos corresponde a los creadores de apps y a los adultos, no a un menor que pulsa \"Aceptar\". Las edades legales varían según el país, por eso familias y docentes de todo el mundo buscan cuatro protecciones básicas.';
+
+  @override
+  String get learnChildrensPrivacyStep1 =>
+      'Edad y permiso parental: Comprueba si la app pide permiso a madres, padres o tutores antes de crear una cuenta infantil o compartir datos fuera de la app. La edad cambia según el país (a menudo 13, 16 o 18).';
+
+  @override
+  String get learnChildrensPrivacyStep2 =>
+      'Privado por defecto: Busca ajustes que empiecen privados para menores, con ubicación, perfiles públicos y seguimiento publicitario apagados salvo que un adulto elija otra cosa.';
+
+  @override
+  String get learnChildrensPrivacyStep3 =>
+      'Datos mínimos y borrado claro: Una app educativa debe pedir solo lo necesario para funcionar y explicar cómo un adulto puede revisar o borrar los datos del menor.';
+
+  @override
+  String get learnChildrensPrivacyStep4 =>
+      'Separar perfiles de menores y adultos: Si un niño usa el teléfono o la cuenta de un adulto, las apps pueden tratarlo como adulto. Usa cuentas infantiles o perfiles supervisados cuando existan.';
+
+  @override
+  String get learnChildrensPrivacyStep5 =>
+      'Solo guía informativa: Enprive muestra lo que dice la política de privacidad y los permisos de este teléfono. No es asesoramiento legal ni certifica que una app cumpla la ley de ningún país.';
+
+  @override
+  String get learnChildrensPrivacyQuizQuestion =>
+      '¿Qué conviene revisar primero al configurar una app educativa para un niño?';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceA =>
+      'Si la app tiene un icono colorido de dibujos';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceB =>
+      'Si explica con claridad el permiso parental, los ajustes privados y cómo borrar los datos';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceC =>
+      'Si la app se puede descargar gratis en la tienda';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackRight =>
+      'Correcto: revisar el permiso parental, los ajustes privados y el borrado te muestra cómo dice la app que trata los datos infantiles.';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackWrong =>
+      'No del todo: los iconos y que sea gratis no dicen cómo se manejan los datos de un menor. Revisa el permiso parental, la privacidad por defecto y el borrado.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Title =>
+      'Edad y permiso parental';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Detail =>
+      'Las edades varían según el país (a menudo 13 a 18). Busca pasos claros de aprobación.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Title => 'Privado por defecto';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Detail =>
+      'La ubicación, los perfiles públicos y el rastreo de anuncios deben iniciar apagados.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Title => 'Datos mínimos';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Detail =>
+      'Pedir solo lo que la actividad de aprendizaje realmente necesita.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Title => 'Ver y borrar';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Detail =>
+      'Los padres deben tener una vía clara para revisar, apagar o borrar datos.';
+
+  @override
+  String get learnChildrensPrivacyDiagramDisclaimer =>
+      'Preguntas útiles para familias de todo el mundo: las normas cambian por país y esto no es asesoramiento legal.';
+
+  @override
+  String get learnChildrensPrivacyDiagramSemantic =>
+      'Diagrama de cuatro pilares con preguntas de privacidad para apps infantiles. 1: Edad y permiso parental, las edades varían por país y conviene buscar aprobación clara. 2: Privado por defecto, ubicación, perfiles públicos y rastreo publicitario deben iniciar apagados. 3: Datos mínimos, pedir solo lo necesario para aprender. 4: Ver y borrar, una vía clara para revisar o borrar datos. Abajo, Deni levanta la mano junto a una nota: Preguntas útiles para familias de todo el mundo, las normas cambian por país y esto no es asesoramiento legal.';
+
+  @override
+  String get learnSensorsLocationFolderTitle => 'Ubicación, mic y cámara';
+
+  @override
+  String get learnSensorsLocationTitle => 'Ubicación, cámara y micrófono';
+
+  @override
+  String get learnSensorsLocationSubtitle =>
+      'Cómo funcionan los sensores sensibles del teléfono y cómo limitarlos';
+
+  @override
+  String get learnSensorsLocationIntro =>
+      'La ubicación, el micrófono y la cámara de tu teléfono pueden revelar dónde está un menor, cómo luce y qué se dice en casa o en clase. A veces una app educativa necesita uno para una función real, como escanear tareas o leer en voz alta, así que conviene revisar cada permiso con calma.';
+
+  @override
+  String get learnSensorsLocationStep1 =>
+      'Ubicación (aproximada frente a precisa): Android te deja elegir \"Aproximada\" (zona general) en vez de \"Precisa\" (edificio exacto), y \"Solo mientras se usa\" en vez de \"Siempre\".';
+
+  @override
+  String get learnSensorsLocationStep2 =>
+      'Micrófono: Una app de lectura o idiomas puede necesitarlo al hablar, pero un cuestionario silencioso no. Fíjate en el punto verde arriba de la pantalla de Android cuando el micrófono esté activo.';
+
+  @override
+  String get learnSensorsLocationStep3 =>
+      'Cámara y fotos: La cámara puede servir para escanear una hoja, pero revisa en la política si las fotos se quedan en tu teléfono o se suben. Las fotos también pueden guardar datos ocultos de ubicación.';
+
+  @override
+  String get learnSensorsLocationStep4 =>
+      'Revisa el uso reciente cuando quieras: Abre los Ajustes de Android y entra al Panel de privacidad para ver qué apps usaron ubicación, cámara o micrófono hace poco, y desactiva las que sobren.';
+
+  @override
+  String get learnSensorsLocationStep5 =>
+      'Poder acceder no es prueba: Ver un permiso activado en Enprive muestra a qué puede acceder la app en este teléfono, pero no prueba que haya grabado audio, tomado fotos o enviado tu ubicación.';
+
+  @override
+  String get learnSensorsLocationQuizQuestion =>
+      'Una app del clima o de una biblioteca local pide tu ubicación. ¿Qué opción suele dar más privacidad sin dejar de funcionar?';
+
+  @override
+  String get learnSensorsLocationQuizChoiceA =>
+      'Permitir siempre con ubicación precisa';
+
+  @override
+  String get learnSensorsLocationQuizChoiceB =>
+      'Activar también cámara y micrófono por si acaso';
+
+  @override
+  String get learnSensorsLocationQuizChoiceC =>
+      'Ubicación aproximada, permitida solo mientras se usa la app';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackRight =>
+      'Correcto: la ubicación aproximada solo mientras usas la app comparte una zona general y se detiene al cerrarla.';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackWrong =>
+      'No del todo: la mayoría de apps cotidianas no necesitan tu calle exacta ni rastreo en segundo plano. Empieza con ubicación aproximada solo mientras la usas.';
+
+  @override
+  String get learnSensorsLocationDiagramLocTitle => 'Ubicación';
+
+  @override
+  String get learnSensorsLocationDiagramLocSafer =>
+      'Prefiere aproximada y solo mientras se usa';
+
+  @override
+  String get learnSensorsLocationDiagramLocWatch =>
+      'Pregunta por qué si pide \"Siempre\"';
+
+  @override
+  String get learnSensorsLocationDiagramMicTitle => 'Micrófono';
+
+  @override
+  String get learnSensorsLocationDiagramMicSafer =>
+      'Permítelo solo para tareas de voz o lectura';
+
+  @override
+  String get learnSensorsLocationDiagramMicWatch =>
+      'Fíjate en el punto verde activo de Android';
+
+  @override
+  String get learnSensorsLocationDiagramCamTitle => 'Cámara';
+
+  @override
+  String get learnSensorsLocationDiagramCamSafer =>
+      'Permítela solo para escanear o sacar fotos';
+
+  @override
+  String get learnSensorsLocationDiagramCamWatch =>
+      'Revisa si las fotos quedan en el teléfono o se suben';
+
+  @override
+  String get learnSensorsLocationDiagramHonestyNote =>
+      'Un permiso activado muestra a qué puede llegar una app, no prueba que haya grabado o enviado datos.';
+
+  @override
+  String get learnSensorsLocationDiagramSemantic =>
+      'Guía de tres sensores para ubicación, micrófono y cámara. Ubicación: prefiere aproximada solo mientras se usa y pregunta por qué si pide siempre. Micrófono: permítelo solo para tareas de voz y fíjate en el punto verde activo de Android. Cámara: permítela solo para escanear o fotos y revisa si se quedan en el teléfono o se suben. Abajo, Deni señala una nota: Un permiso activado muestra a qué puede llegar una app, no prueba que haya grabado o enviado datos.';
+
+  @override
+  String get learnAskMakerFolderTitle => 'Preguntar al creador';
+
+  @override
+  String get learnAskMakerTitle =>
+      'Cómo hacer una pregunta al creador de la app';
+
+  @override
+  String get learnAskMakerSubtitle =>
+      'Convierte una cita de la política o un permiso en una pregunta clara';
+
+  @override
+  String get learnAskMakerIntro =>
+      'Cuando una política de privacidad es confusa o una app pide un permiso inesperado, no tienes que adivinar. Escribir una pregunta corta y amable basada en las palabras exactas que revisaste es una gran forma de obtener respuestas claras antes de que un menor use la app.';
+
+  @override
+  String get learnAskMakerStep1 =>
+      'Empieza con pruebas concretas: Copia la frase exacta de la política de privacidad o nombra el permiso que viste en este teléfono para que el creador sepa de qué hablas.';
+
+  @override
+  String get learnAskMakerStep2 =>
+      'Haz preguntas concretas: Pregunta quién recibe los datos, cuánto tiempo se guardan, cómo borrar una cuenta infantil o si la app sigue funcionando con un permiso opcional apagado.';
+
+  @override
+  String get learnAskMakerStep3 =>
+      'No incluyas datos privados: Nunca escribas el nombre completo del menor, su colegio, fecha de nacimiento, dirección ni fotos al enviar un correo al creador.';
+
+  @override
+  String get learnAskMakerStep4 =>
+      'Tú revisas y envías el mensaje: Enprive puede ayudarte a redactar una nota amable con el texto que revisaste, pero nunca envía mensajes por ti. Guarda la respuesta junto a tu recibo.';
+
+  @override
+  String get learnAskMakerStep5 =>
+      'Vuelve a revisar si cambia la política: Si la respuesta sigue siendo vaga o la app actualiza su política más adelante, revisa el texto nuevo, ajusta permisos o pide el borrado.';
+
+  @override
+  String get learnAskMakerQuizQuestion =>
+      'Cuando escribes al creador de una app por una cláusula de privacidad confusa, ¿qué debes incluir?';
+
+  @override
+  String get learnAskMakerQuizChoiceA =>
+      'El nombre completo, colegio y cumpleaños de tu hijo para buscar la cuenta';
+
+  @override
+  String get learnAskMakerQuizChoiceB =>
+      'La cita exacta de la política o el permiso y una pregunta breve y clara, sin datos privados del menor';
+
+  @override
+  String get learnAskMakerQuizChoiceC =>
+      'Una lista de todas las demás apps instaladas en tu teléfono';
+
+  @override
+  String get learnAskMakerQuizFeedbackRight =>
+      'Correcto: citar la línea exacta y hacer una pregunta puntual logra respuestas más claras y protege los datos personales del menor.';
+
+  @override
+  String get learnAskMakerQuizFeedbackWrong =>
+      'No del todo: nunca compartas datos privados del menor ni otras apps instaladas. Cita la línea exacta de la política o el permiso y haz una pregunta clara.';
+
+  @override
+  String get learnAskMakerDiagramStep1Title => 'Empieza con pruebas';
+
+  @override
+  String get learnAskMakerDiagramStep1Detail =>
+      'Señala la cita exacta de la política o el permiso que viste.';
+
+  @override
+  String get learnAskMakerDiagramStep2Title => 'Haz una pregunta clara';
+
+  @override
+  String get learnAskMakerDiagramStep2Detail =>
+      'Pregunta quién recibe datos, cuánto duran o cómo borrarlos.';
+
+  @override
+  String get learnAskMakerDiagramStep3Title => 'Revisa y envía tú';
+
+  @override
+  String get learnAskMakerDiagramStep3Detail =>
+      'Enprive ayuda a redactar, nunca envía por ti. Guarda la respuesta.';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutTitle =>
+      'Deja fuera los datos privados del menor';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutDetail =>
+      'No incluyas nombre completo, colegio, cumpleaños ni fotos de un niño.';
+
+  @override
+  String get learnAskMakerDiagramHonestyNote =>
+      'La respuesta de una empresa es su declaración, no prueba de lo que envía la app.';
+
+  @override
+  String get learnAskMakerDiagramSemantic =>
+      'Guía de tres pasos para preguntar al creador de una app. Paso 1: Empieza con pruebas, señala la cita exacta de la política o el permiso que viste. Paso 2: Haz una pregunta clara, pregunta quién recibe datos, cuánto duran o cómo borrarlos. Paso 3: Revisa y envía tú, Enprive ayuda a redactar y nunca envía por ti, guarda la respuesta. Un recuadro con borde discontinuo dice: Deja fuera los datos privados del menor, no incluyas nombre completo, colegio, cumpleaños ni fotos. Abajo, Deni sostiene un recibo junto a una nota: La respuesta de una empresa es su declaración, no prueba de lo que envía la app.';
 }

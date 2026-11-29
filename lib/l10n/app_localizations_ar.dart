@@ -2965,4 +2965,293 @@ class AppLocalizationsAr extends AppLocalizations {
   String whatChangedMarkedSeenSnack(String appName) {
     return 'تم تحديث الحالة المحفوظة لتطبيق $appName.';
   }
+
+  @override
+  String get learnChildrensPrivacyFolderTitle => 'حسابات الأطفال';
+
+  @override
+  String get learnChildrensPrivacyTitle => 'حسابات الأطفال وحماية الخصوصية';
+
+  @override
+  String get learnChildrensPrivacySubtitle =>
+      'أربعة أسئلة أساسية تفحصها الأسر والمعلمون في تطبيقات الأطفال';
+
+  @override
+  String get learnChildrensPrivacyIntro =>
+      'يستحق الأطفال عناية إضافية بالخصوصية أثناء نموهم، وتقع مسؤولية حمايتهم على صانعي التطبيقات والبالغين، لا على الأطفال عند الضغط على «موافق». تختلف قواعد السن من بلد لآخر، لذلك تبحث الأسر والمعلمون عالمياً عن أربع حمايات أساسية في أي تطبيق يستخدمه الأطفال.';
+
+  @override
+  String get learnChildrensPrivacyStep1 =>
+      'السن وموافقة ولي الأمر: تحقق مما إذا كان التطبيق يطلب إذن ولي الأمر قبل إنشاء حساب لطفل أو مشاركة البيانات خارج التطبيق. تختلف حدود السن حسب البلد (غالباً 13 أو 16 أو 18 عاماً).';
+
+  @override
+  String get learnChildrensPrivacyStep2 =>
+      'الخصوصية افتراضياً: ابحث عن إعدادات تبدأ خاصة للأطفال، بحيث تكون مشاركة الموقع والملفات العامة وتتبع الإعلانات متوقفة ما لم يختر شخص بالغ غير ذلك.';
+
+  @override
+  String get learnChildrensPrivacyStep3 =>
+      'بيانات بالحد الأدنى وحذف واضح: ينبغي لتطبيق التعلم أن يطلب فقط ما يحتاجه للعمل، وأن يوضح كيف يمكن لولي الأمر مراجعة بيانات الطفل أو حذفها.';
+
+  @override
+  String get learnChildrensPrivacyStep4 =>
+      'فصل حسابات الأطفال عن البالغين: عندما يستخدم طفل هاتف ولي الأمر أو حسابه، قد تعامله التطبيقات كشخص بالغ. استخدم حسابات الأطفال أو الملفات الخاضعة للإشراف عند توفرها.';
+
+  @override
+  String get learnChildrensPrivacyStep5 =>
+      'دليل تثقيفي فقط: يعرض Enprive ما تقوله سياسة الخصوصية والأذونات الموجودة على هذا الهاتف. هذا ليس استشارة قانونية ولا يثبت التزام التطبيق بقوانين أي بلد.';
+
+  @override
+  String get learnChildrensPrivacyQuizQuestion =>
+      'ما أفضل ما تتحقق منه أولاً عند إعداد تطبيق تعليمي لطفل؟';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceA =>
+      'ما إذا كان للتطبيق أيقونة كرتونية ملونة';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceB =>
+      'ما إذا كانت موافقة ولي الأمر والإعدادات الخاصة الافتراضية وطريقة حذف البيانات موضحة بوضوح';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceC =>
+      'ما إذا كان التطبيق مجانياً في متجر التطبيقات';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackRight =>
+      'صحيح: التحقق من موافقة ولي الأمر والإعدادات الخاصة الافتراضية وخطوات الحذف يوضح كيف يقول التطبيق إنه يتعامل مع بيانات الأطفال.';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackWrong =>
+      'ليس تماماً: الأيقونات والتنزيل المجاني لا يوضحان كيف تُعامل بيانات الطفل. تحقق بدلاً من ذلك من موافقة ولي الأمر والإعدادات الخاصة وخطوات الحذف.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Title =>
+      'السن وموافقة ولي الأمر';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Detail =>
+      'تختلف قواعد السن حسب البلد (غالباً 13 إلى 18). ابحث عن خطوات واضحة لموافقة الوالدين.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Title => 'خاص افتراضياً';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Detail =>
+      'ينبغي أن تبدأ مشاركة الموقع والملفات العامة وتتبع الإعلانات متوقفة.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Title => 'أقل قدر من البيانات';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Detail =>
+      'اطلب فقط ما يحتاجه النشاط التعليمي فعلاً.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Title => 'المراجعة والحذف';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Detail =>
+      'ينبغي أن تتوفر للوالدين طريقة واضحة لمراجعة البيانات أو إيقافها أو محوها.';
+
+  @override
+  String get learnChildrensPrivacyDiagramDisclaimer =>
+      'أسئلة تطرحها الأسر حول العالم: تختلف القواعد من بلد لآخر، وهذا ليس استشارة قانونية.';
+
+  @override
+  String get learnChildrensPrivacyDiagramSemantic =>
+      'مخطط من أربعة أركان لأسئلة الخصوصية في تطبيقات الأطفال. 1: السن وموافقة ولي الأمر، تختلف قواعد السن حسب البلد وابحث عن خطوات واضحة لموافقة الوالدين. 2: خاص افتراضياً، ينبغي أن تبدأ مشاركة الموقع والملفات العامة وتتبع الإعلانات متوقفة. 3: أقل قدر من البيانات، اطلب فقط ما يحتاجه النشاط التعليمي فعلاً. 4: المراجعة والحذف، ينبغي أن تتوفر للوالدين طريقة واضحة لمراجعة البيانات أو إيقافها أو محوها. بالأسفل يرفع Deni يده بجانب ملاحظة: أسئلة تطرحها الأسر حول العالم: تختلف القواعد من بلد لآخر، وهذا ليس استشارة قانونية.';
+
+  @override
+  String get learnSensorsLocationFolderTitle => 'الموقع والميكروفون والكاميرا';
+
+  @override
+  String get learnSensorsLocationTitle => 'الموقع والكاميرا والميكروفون';
+
+  @override
+  String get learnSensorsLocationSubtitle =>
+      'كيف تعمل مستشعرات الهاتف الحساسة وكيف تحدّ من الوصول إليها';
+
+  @override
+  String get learnSensorsLocationIntro =>
+      'يمكن لموقع هاتفك والميكروفون والكاميرا أن تكشف مكان الطفل وشكله وما يُقال في المنزل أو الصف. قد تحتاج تطبيقات التعلم أحياناً إلى أحدها لميزة حقيقية، مثل مسح الواجب أو القراءة بصوت عالٍ، لذا من المفيد مراجعة كل إذن بعناية.';
+
+  @override
+  String get learnSensorsLocationStep1 =>
+      'الموقع (تقريبي مقابل دقيق): يتيح لك Android اختيار «تقريبي» (المنطقة العامة) بدلاً من «دقيق» (المبنى بالضبط)، و«أثناء استخدام التطبيق فقط» بدلاً من «طوال الوقت».';
+
+  @override
+  String get learnSensorsLocationStep2 =>
+      'الميكروفون: قد تحتاج تطبيقات القراءة أو اللغات إلى الميكروفون أثناء التحدث، بينما لا يحتاجه اختبار صامت عادةً. انتبه للنقطة الخضراء في أعلى شاشة Android عند نشاط الميكروفون.';
+
+  @override
+  String get learnSensorsLocationStep3 =>
+      'الكاميرا والصور: قد يساعد إذن الكاميرا في مسح ورقة عمل، لكن راجع سياسة الخصوصية لمعرفة هل تبقى الصور على هاتفك أم تُرفع. قد تحمل الصور أيضاً تفاصيل موقع مخفية.';
+
+  @override
+  String get learnSensorsLocationStep4 =>
+      'راجع الاستخدام الأخير في أي وقت: افتح إعدادات Android ثم لوحة بيانات الخصوصية لترى التطبيقات التي استخدمت الموقع أو الكاميرا أو الميكروفون مؤخراً، وأوقف ما لا تحتاجه.';
+
+  @override
+  String get learnSensorsLocationStep5 =>
+      'الإذن لا يثبت الإرسال: رؤية إذن مفعّل في Enprive توضح ما يمكن للتطبيق الوصول إليه على هذا الهاتف، ولا تثبت أن التطبيق سجّل صوتاً أو التقط صوراً أو أرسل موقعك.';
+
+  @override
+  String get learnSensorsLocationQuizQuestion =>
+      'يطلب تطبيق مكتبة محلية أو طقس إذن الموقع. أي خيار يمنح عادةً أكبر قدر من الخصوصية مع استمرار عمله؟';
+
+  @override
+  String get learnSensorsLocationQuizChoiceA =>
+      'السماح طوال الوقت مع الموقع الدقيق';
+
+  @override
+  String get learnSensorsLocationQuizChoiceB =>
+      'تشغيل الكاميرا والميكروفون أيضاً احتياطاً';
+
+  @override
+  String get learnSensorsLocationQuizChoiceC =>
+      'الموقع التقريبي، ومسموح به أثناء استخدام التطبيق فقط';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackRight =>
+      'صحيح: الموقع التقريبي أثناء استخدام التطبيق يشارك منطقة عامة فقط ويتوقف عند إغلاق التطبيق.';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackWrong =>
+      'ليس تماماً: معظم التطبيقات اليومية لا تحتاج شارعك الدقيق أو التتبع في الخلفية. ابدأ بالموقع التقريبي أثناء استخدام التطبيق فقط.';
+
+  @override
+  String get learnSensorsLocationDiagramLocTitle => 'الموقع';
+
+  @override
+  String get learnSensorsLocationDiagramLocSafer =>
+      'فضّل الموقع التقريبي أثناء الاستخدام فقط';
+
+  @override
+  String get learnSensorsLocationDiagramLocWatch =>
+      'اسأل لماذا إذا طلب «طوال الوقت»';
+
+  @override
+  String get learnSensorsLocationDiagramMicTitle => 'الميكروفون';
+
+  @override
+  String get learnSensorsLocationDiagramMicSafer =>
+      'اسمح به فقط لمهام الصوت والتحدث';
+
+  @override
+  String get learnSensorsLocationDiagramMicWatch =>
+      'انتبه للنقطة الخضراء النشطة في Android';
+
+  @override
+  String get learnSensorsLocationDiagramCamTitle => 'الكاميرا';
+
+  @override
+  String get learnSensorsLocationDiagramCamSafer =>
+      'اسمح بها فقط لمهام المسح أو التصوير';
+
+  @override
+  String get learnSensorsLocationDiagramCamWatch =>
+      'تحقق هل تبقى الصور على الهاتف أم تُرفع';
+
+  @override
+  String get learnSensorsLocationDiagramHonestyNote =>
+      'الإذن المفعّل يوضح ما يمكن للتطبيق الوصول إليه، وليس دليلاً على أنه سجّل أو أرسل بيانات.';
+
+  @override
+  String get learnSensorsLocationDiagramSemantic =>
+      'دليل لثلاثة مستشعرات: الموقع والميكروفون والكاميرا. الموقع: فضّل الموقع التقريبي أثناء الاستخدام فقط، واسأل لماذا إذا طلب طوال الوقت. الميكروفون: اسمح به فقط لمهام الصوت والتحدث، وانتبه للنقطة الخضراء النشطة في Android. الكاميرا: اسمح بها فقط لمهام المسح أو التصوير، وتحقق هل تبقى الصور على الهاتف أم تُرفع. بالأسفل يشير Deni بجانب ملاحظة: الإذن المفعّل يوضح ما يمكن للتطبيق الوصول إليه، وليس دليلاً على أنه سجّل أو أرسل بيانات.';
+
+  @override
+  String get learnAskMakerFolderTitle => 'اسأل صانع التطبيق';
+
+  @override
+  String get learnAskMakerTitle => 'توجيه سؤال إلى صانع التطبيق';
+
+  @override
+  String get learnAskMakerSubtitle =>
+      'كيف تحوّل عبارة من السياسة أو إذناً إلى سؤال واضح';
+
+  @override
+  String get learnAskMakerIntro =>
+      'عندما تكون سياسة الخصوصية غامضة أو يطلب تطبيق إذناً مفاجئاً، لا تحتاج إلى التخمين. كتابة سؤال قصير ومهذب يستند إلى العبارات الدقيقة التي راجعتها هي من أفضل الطرق للحصول على إجابات واضحة قبل أن يستخدم الطفل التطبيق.';
+
+  @override
+  String get learnAskMakerStep1 =>
+      'ابدأ بدليل حقيقي: انسخ الجملة الدقيقة من سياسة الخصوصية أو اذكر اسم الإذن الذي رأيته على هذا الهاتف ليعرف صانع التطبيق ما تسأل عنه.';
+
+  @override
+  String get learnAskMakerStep2 =>
+      'اطرح أسئلة محددة: اسأل من يتلقى البيانات، ومدة الاحتفاظ بها، وكيفية حذف حساب الطفل، أو هل تعمل ميزات التعلم عند إيقاف إذن اختياري.';
+
+  @override
+  String get learnAskMakerStep3 =>
+      'لا تدرج تفاصيل خاصة: لا تكتب أبداً الاسم الكامل للطفل أو مدرسته أو تاريخ ميلاده أو عنوان منزله أو صوره عند مراسلة صانع التطبيق.';
+
+  @override
+  String get learnAskMakerStep4 =>
+      'أنت تراجع الرسالة وترسلها بنفسك: يساعدك Enprive في صياغة رسالة مهذبة من نص السياسة الذي فحصته، لكنه لا يرسل رسائل نيابةً عنك أبداً. احتفظ بأي رد بجانب إيصالك.';
+
+  @override
+  String get learnAskMakerStep5 =>
+      'افحص مجدداً إذا تغيرت السياسة: إذا ظل الرد غير واضح أو حدّث التطبيق سياسته لاحقاً، راجع النص الجديد، وشدّد أذونات الهاتف، أو أوقف استخدام التطبيق واطلب الحذف.';
+
+  @override
+  String get learnAskMakerQuizQuestion =>
+      'عند مراسلة صانع تطبيق للاستفسار عن بند خصوصية غامض، ماذا ينبغي أن تدرج في رسالتك؟';
+
+  @override
+  String get learnAskMakerQuizChoiceA =>
+      'الاسم الكامل للطفل ومدرسته وتاريخ ميلاده للبحث عن الحساب';
+
+  @override
+  String get learnAskMakerQuizChoiceB =>
+      'العبارة الدقيقة من السياسة أو الإذن مع سؤال قصير ومحدد دون تفاصيل الطفل الخاصة';
+
+  @override
+  String get learnAskMakerQuizChoiceC =>
+      'قائمة بجميع التطبيقات الأخرى المثبتة على هاتفك';
+
+  @override
+  String get learnAskMakerQuizFeedbackRight =>
+      'صحيح: اقتباس السطر الدقيق وطرح سؤال محدد يمنحانك إجابات أوضح مع الحفاظ على خصوصية بيانات الطفل.';
+
+  @override
+  String get learnAskMakerQuizFeedbackWrong =>
+      'ليس تماماً: لا تشارك أبداً التفاصيل الخاصة للطفل أو التطبيقات المثبتة الأخرى. اقتبس السطر الدقيق من السياسة أو الإذن واطرح سؤالاً واضحاً.';
+
+  @override
+  String get learnAskMakerDiagramStep1Title => 'ابدأ بدليل';
+
+  @override
+  String get learnAskMakerDiagramStep1Detail =>
+      'أشِر إلى الاقتباس الدقيق من السياسة أو إذن الهاتف الذي رأيته.';
+
+  @override
+  String get learnAskMakerDiagramStep2Title => 'اطرح سؤالاً واضحاً';
+
+  @override
+  String get learnAskMakerDiagramStep2Detail =>
+      'اسأل من يحصل على البيانات ومدة بقائها وكيفية حذفها.';
+
+  @override
+  String get learnAskMakerDiagramStep3Title => 'راجع وأرسل بنفسك';
+
+  @override
+  String get learnAskMakerDiagramStep3Detail =>
+      'يساعدك Enprive في المسودة ولا يرسلها عنك أبداً. احتفظ بالرد.';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutTitle =>
+      'اترك تفاصيل الطفل الخاصة خارج الرسالة';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutDetail =>
+      'لا تدرج الاسم الكامل للطفل أو المدرسة أو تاريخ الميلاد أو الصور في رسالتك.';
+
+  @override
+  String get learnAskMakerDiagramHonestyNote =>
+      'رد الشركة هو تصريحها، وليس دليلاً على ما يرسله التطبيق.';
+
+  @override
+  String get learnAskMakerDiagramSemantic =>
+      'دليل من ثلاث خطوات لسؤال صانع التطبيق. الخطوة 1: ابدأ بدليل، أشِر إلى الاقتباس الدقيق من السياسة أو إذن الهاتف الذي رأيته. الخطوة 2: اطرح سؤالاً واضحاً، اسأل من يحصل على البيانات ومدة بقائها وكيفية حذفها. الخطوة 3: راجع وأرسل بنفسك، يساعدك Enprive في المسودة ولا يرسلها عنك أبداً، واحتفظ بالرد. مربع تذكير متقطع يقول: اترك تفاصيل الطفل الخاصة خارج الرسالة، لا تدرج الاسم الكامل للطفل أو المدرسة أو تاريخ الميلاد أو الصور في رسالتك. بالأسفل يحمل Deni إيصالاً بجانب ملاحظة: رد الشركة هو تصريحها، وليس دليلاً على ما يرسله التطبيق.';
 }

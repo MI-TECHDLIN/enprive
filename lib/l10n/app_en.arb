@@ -3102,5 +3102,309 @@
         "type": "String"
       }
     }
+  },
+  "learnChildrensPrivacyFolderTitle": "Children's accounts",
+  "@learnChildrensPrivacyFolderTitle": {
+    "description": "Short folder title for Lesson 9 on the Learn home screen"
+  },
+  "learnChildrensPrivacyTitle": "Children's Accounts and Privacy Protections",
+  "@learnChildrensPrivacyTitle": {
+    "description": "Full lesson title for Lesson 9"
+  },
+  "learnChildrensPrivacySubtitle": "Four key questions families and teachers check for kids' apps",
+  "@learnChildrensPrivacySubtitle": {
+    "description": "Short subtitle for Lesson 9"
+  },
+  "learnChildrensPrivacyIntro": "Children deserve extra privacy care as they grow, and the job of protecting them belongs to app makers and adults, not kids tapping \"Agree.\" Age rules vary by country, so families and teachers worldwide look for four core protections in apps children use.",
+  "@learnChildrensPrivacyIntro": {
+    "description": "Plain-language introduction for Lesson 9"
+  },
+  "learnChildrensPrivacyStep1": "Age and parent permission: Check whether the app asks a parent or guardian before creating a child's account or sharing data outside the app. Age limits differ by country (often 13, 16, or 18).",
+  "@learnChildrensPrivacyStep1": {
+    "description": "Step 1 of Lesson 9"
+  },
+  "learnChildrensPrivacyStep2": "Private by default: Look for settings that start out private for children, with location sharing, public profiles, and ad profiling turned off unless an adult chooses otherwise.",
+  "@learnChildrensPrivacyStep2": {
+    "description": "Step 2 of Lesson 9"
+  },
+  "learnChildrensPrivacyStep3": "Minimal data and clear deletion: A child's learning app should ask only for what it needs to work and explain how a parent can review or delete the child's data.",
+  "@learnChildrensPrivacyStep3": {
+    "description": "Step 3 of Lesson 9"
+  },
+  "learnChildrensPrivacyStep4": "Separate child and adult profiles: When a child uses a parent's phone or account, apps may treat them like an adult. Use child accounts or supervised profiles when available.",
+  "@learnChildrensPrivacyStep4": {
+    "description": "Step 4 of Lesson 9"
+  },
+  "learnChildrensPrivacyStep5": "Informational guide only: Enprive shows what a privacy policy says and what permissions are on this phone. It is not legal advice and cannot certify that an app follows any country's law.",
+  "@learnChildrensPrivacyStep5": {
+    "description": "Step 5 of Lesson 9"
+  },
+  "learnChildrensPrivacyQuizQuestion": "What is the best thing to check first when setting up a learning app for a child?",
+  "@learnChildrensPrivacyQuizQuestion": {
+    "description": "Quick check question for Lesson 9"
+  },
+  "learnChildrensPrivacyQuizChoiceA": "Whether the app has a bright cartoon icon",
+  "@learnChildrensPrivacyQuizChoiceA": {
+    "description": "First quick check option for Lesson 9"
+  },
+  "learnChildrensPrivacyQuizChoiceB": "Whether parent permission, private defaults, and data deletion are clearly explained",
+  "@learnChildrensPrivacyQuizChoiceB": {
+    "description": "Correct second quick check option for Lesson 9"
+  },
+  "learnChildrensPrivacyQuizChoiceC": "Whether the app is free to download in the app store",
+  "@learnChildrensPrivacyQuizChoiceC": {
+    "description": "Third quick check option for Lesson 9"
+  },
+  "learnChildrensPrivacyQuizFeedbackRight": "Correct: checking parent permission, private defaults, and deletion steps shows how the app says it treats children's data.",
+  "@learnChildrensPrivacyQuizFeedbackRight": {
+    "description": "Feedback shown when the user selects the right answer in Lesson 9"
+  },
+  "learnChildrensPrivacyQuizFeedbackWrong": "Not quite: icons and free downloads do not tell you how a child's data is handled. Check parent permission, private defaults, and deletion steps instead.",
+  "@learnChildrensPrivacyQuizFeedbackWrong": {
+    "description": "Feedback shown when the user selects another option in Lesson 9"
+  },
+  "learnChildrensPrivacyDiagramPillar1Title": "Age & parent permission",
+  "@learnChildrensPrivacyDiagramPillar1Title": {
+    "description": "Pillar 1 title in the Lesson 9 Children's Privacy diagram"
+  },
+  "learnChildrensPrivacyDiagramPillar1Detail": "Age rules vary by country (often 13 to 18). Look for clear parent approval steps.",
+  "@learnChildrensPrivacyDiagramPillar1Detail": {
+    "description": "Pillar 1 detail in the Lesson 9 Children's Privacy diagram"
+  },
+  "learnChildrensPrivacyDiagramPillar2Title": "Private by default",
+  "@learnChildrensPrivacyDiagramPillar2Title": {
+    "description": "Pillar 2 title in the Lesson 9 Children's Privacy diagram"
+  },
+  "learnChildrensPrivacyDiagramPillar2Detail": "Location sharing, public profiles, and ad tracking should start turned off.",
+  "@learnChildrensPrivacyDiagramPillar2Detail": {
+    "description": "Pillar 2 detail in the Lesson 9 Children's Privacy diagram"
+  },
+  "learnChildrensPrivacyDiagramPillar3Title": "Minimal data",
+  "@learnChildrensPrivacyDiagramPillar3Title": {
+    "description": "Pillar 3 title in the Lesson 9 Children's Privacy diagram"
+  },
+  "learnChildrensPrivacyDiagramPillar3Detail": "Ask only for what the learning activity genuinely needs.",
+  "@learnChildrensPrivacyDiagramPillar3Detail": {
+    "description": "Pillar 3 detail in the Lesson 9 Children's Privacy diagram"
+  },
+  "learnChildrensPrivacyDiagramPillar4Title": "View & delete",
+  "@learnChildrensPrivacyDiagramPillar4Title": {
+    "description": "Pillar 4 title in the Lesson 9 Children's Privacy diagram"
+  },
+  "learnChildrensPrivacyDiagramPillar4Detail": "Parents should have a clear way to review, turn off, or erase data.",
+  "@learnChildrensPrivacyDiagramPillar4Detail": {
+    "description": "Pillar 4 detail in the Lesson 9 Children's Privacy diagram"
+  },
+  "learnChildrensPrivacyDiagramDisclaimer": "Questions families ask worldwide: rules vary by country, and this is not legal advice.",
+  "@learnChildrensPrivacyDiagramDisclaimer": {
+    "description": "Informational disclaimer note beside Deni in the Lesson 9 diagram"
+  },
+  "learnChildrensPrivacyDiagramSemantic": "A four-pillar diagram of privacy questions for children's apps. 1: Age and parent permission, age rules vary by country and look for clear parent approval steps. 2: Private by default, location sharing, public profiles, and ad tracking should start turned off. 3: Minimal data, ask only for what the learning activity genuinely needs. 4: View and delete, parents should have a clear way to review, turn off, or erase data. Below, Deni raises a hand beside a note: Questions families ask worldwide: rules vary by country, and this is not legal advice.",
+  "@learnChildrensPrivacyDiagramSemantic": {
+    "description": "Full TalkBack description for the Lesson 9 Children's Privacy diagram"
+  },
+  "learnSensorsLocationFolderTitle": "Location, mic & camera",
+  "@learnSensorsLocationFolderTitle": {
+    "description": "Short folder title for Lesson 10 on the Learn home screen"
+  },
+  "learnSensorsLocationTitle": "Location, Camera, and Microphone",
+  "@learnSensorsLocationTitle": {
+    "description": "Full lesson title for Lesson 10"
+  },
+  "learnSensorsLocationSubtitle": "How sensitive phone sensors work and how to keep them tight",
+  "@learnSensorsLocationSubtitle": {
+    "description": "Short subtitle for Lesson 10"
+  },
+  "learnSensorsLocationIntro": "Your phone's location, microphone, and camera can reveal where a child is, what they look like, and what is said at home or in class. Learning apps sometimes need one of these for a real feature, like scanning homework or reading aloud, so it helps to check each one carefully.",
+  "@learnSensorsLocationIntro": {
+    "description": "Plain-language introduction for Lesson 10"
+  },
+  "learnSensorsLocationStep1": "Location (approximate vs. precise): Android lets you choose \"Approximate\" (general neighborhood) instead of \"Precise\" (exact building), and \"Only while using\" instead of \"All the time.\"",
+  "@learnSensorsLocationStep1": {
+    "description": "Step 1 of Lesson 10"
+  },
+  "learnSensorsLocationStep2": "Microphone: Reading or language apps may need the mic during speaking practice, while a silent quiz usually does not. Watch for Android's green dot at the top of the screen when the mic is active.",
+  "@learnSensorsLocationStep2": {
+    "description": "Step 2 of Lesson 10"
+  },
+  "learnSensorsLocationStep3": "Camera and photos: A camera permission may help scan a worksheet, but check the policy to see whether photos stay on your phone or get uploaded. Photos can also carry hidden location details.",
+  "@learnSensorsLocationStep3": {
+    "description": "Step 3 of Lesson 10"
+  },
+  "learnSensorsLocationStep4": "Check recent use anytime: Open Android Settings and view Privacy Dashboard to see which apps used location, camera, or mic recently, and turn off any you do not need.",
+  "@learnSensorsLocationStep4": {
+    "description": "Step 4 of Lesson 10"
+  },
+  "learnSensorsLocationStep5": "Capability is not proof: Seeing a permission turned on in Enprive shows what the app can reach on this phone. It does not prove the app recorded audio, took photos, or sent your location.",
+  "@learnSensorsLocationStep5": {
+    "description": "Step 5 of Lesson 10"
+  },
+  "learnSensorsLocationQuizQuestion": "A local library or weather app asks for location. Which choice usually gives the most privacy while still working?",
+  "@learnSensorsLocationQuizQuestion": {
+    "description": "Quick check question for Lesson 10"
+  },
+  "learnSensorsLocationQuizChoiceA": "Allow all the time with precise location",
+  "@learnSensorsLocationQuizChoiceA": {
+    "description": "First quick check option for Lesson 10"
+  },
+  "learnSensorsLocationQuizChoiceB": "Turn on camera and microphone too just in case",
+  "@learnSensorsLocationQuizChoiceB": {
+    "description": "Second quick check option for Lesson 10"
+  },
+  "learnSensorsLocationQuizChoiceC": "Approximate location, allowed only while using the app",
+  "@learnSensorsLocationQuizChoiceC": {
+    "description": "Correct third quick check option for Lesson 10"
+  },
+  "learnSensorsLocationQuizFeedbackRight": "Correct: approximate location while using the app shares only a general area and stops when you close the app.",
+  "@learnSensorsLocationQuizFeedbackRight": {
+    "description": "Feedback shown when the user selects the right answer in Lesson 10"
+  },
+  "learnSensorsLocationQuizFeedbackWrong": "Not quite: most everyday apps do not need your exact street or background tracking. Start with approximate location only while using the app.",
+  "@learnSensorsLocationQuizFeedbackWrong": {
+    "description": "Feedback shown when the user selects another option in Lesson 10"
+  },
+  "learnSensorsLocationDiagramLocTitle": "Location",
+  "@learnSensorsLocationDiagramLocTitle": {
+    "description": "Location sensor card title in the Lesson 10 diagram"
+  },
+  "learnSensorsLocationDiagramLocSafer": "Prefer approximate, only while using",
+  "@learnSensorsLocationDiagramLocSafer": {
+    "description": "Location tighter choice line in the Lesson 10 diagram"
+  },
+  "learnSensorsLocationDiagramLocWatch": "Ask why if it wants \"All the time\"",
+  "@learnSensorsLocationDiagramLocWatch": {
+    "description": "Location watch-for line in the Lesson 10 diagram"
+  },
+  "learnSensorsLocationDiagramMicTitle": "Microphone",
+  "@learnSensorsLocationDiagramMicTitle": {
+    "description": "Microphone sensor card title in the Lesson 10 diagram"
+  },
+  "learnSensorsLocationDiagramMicSafer": "Allow only for voice or speaking tasks",
+  "@learnSensorsLocationDiagramMicSafer": {
+    "description": "Microphone tighter choice line in the Lesson 10 diagram"
+  },
+  "learnSensorsLocationDiagramMicWatch": "Watch for Android's green active dot",
+  "@learnSensorsLocationDiagramMicWatch": {
+    "description": "Microphone watch-for line in the Lesson 10 diagram"
+  },
+  "learnSensorsLocationDiagramCamTitle": "Camera",
+  "@learnSensorsLocationDiagramCamTitle": {
+    "description": "Camera sensor card title in the Lesson 10 diagram"
+  },
+  "learnSensorsLocationDiagramCamSafer": "Allow only for scanning or photo tasks",
+  "@learnSensorsLocationDiagramCamSafer": {
+    "description": "Camera tighter choice line in the Lesson 10 diagram"
+  },
+  "learnSensorsLocationDiagramCamWatch": "Check if photos stay on phone or upload",
+  "@learnSensorsLocationDiagramCamWatch": {
+    "description": "Camera watch-for line in the Lesson 10 diagram"
+  },
+  "learnSensorsLocationDiagramHonestyNote": "A turned-on permission shows what an app can reach, not proof that it recorded or sent data.",
+  "@learnSensorsLocationDiagramHonestyNote": {
+    "description": "Capability-is-not-proof note beside Deni in the Lesson 10 diagram"
+  },
+  "learnSensorsLocationDiagramSemantic": "A three-sensor guide for Location, Microphone, and Camera. Location: prefer approximate only while using, and ask why if it wants all the time. Microphone: allow only for voice or speaking tasks, and watch for Android's green active dot. Camera: allow only for scanning or photo tasks, and check if photos stay on phone or upload. Below, Deni points beside a note: A turned-on permission shows what an app can reach, not proof that it recorded or sent data.",
+  "@learnSensorsLocationDiagramSemantic": {
+    "description": "Full TalkBack description for the Lesson 10 Sensors and Location diagram"
+  },
+  "learnAskMakerFolderTitle": "Ask the app maker",
+  "@learnAskMakerFolderTitle": {
+    "description": "Short folder title for Lesson 11 on the Learn home screen"
+  },
+  "learnAskMakerTitle": "Asking an App Maker a Question",
+  "@learnAskMakerTitle": {
+    "description": "Full lesson title for Lesson 11"
+  },
+  "learnAskMakerSubtitle": "How to turn a policy quote or permission into a clear question",
+  "@learnAskMakerSubtitle": {
+    "description": "Short subtitle for Lesson 11"
+  },
+  "learnAskMakerIntro": "When a privacy policy is vague or an app asks for a surprising permission, you do not have to guess. Writing a short, polite question based on the exact words you checked is one of the best ways to get clear answers before a child uses an app.",
+  "@learnAskMakerIntro": {
+    "description": "Plain-language introduction for Lesson 11"
+  },
+  "learnAskMakerStep1": "Start with real evidence: Copy the exact sentence from the privacy policy or name the phone permission you saw on this device so the app maker knows what you are asking about.",
+  "@learnAskMakerStep1": {
+    "description": "Step 1 of Lesson 11"
+  },
+  "learnAskMakerStep2": "Ask specific questions: Ask who receives the data, how long it is kept, how to delete a child's account, or whether learning features still work if an optional permission is turned off.",
+  "@learnAskMakerStep2": {
+    "description": "Step 2 of Lesson 11"
+  },
+  "learnAskMakerStep3": "Leave out private details: Never include a child's full name, school, birthday, home address, or photos when emailing an app maker.",
+  "@learnAskMakerStep3": {
+    "description": "Step 3 of Lesson 11"
+  },
+  "learnAskMakerStep4": "You review and send it yourself: Enprive can help draft a polite note from the policy text you checked, but it never sends messages for you. Save any reply alongside your receipt.",
+  "@learnAskMakerStep4": {
+    "description": "Step 4 of Lesson 11"
+  },
+  "learnAskMakerStep5": "Check again if the policy changes: If the reply is still unclear or the app updates its policy later, review the new text, tighten phone permissions, or stop using the app and request deletion.",
+  "@learnAskMakerStep5": {
+    "description": "Step 5 of Lesson 11"
+  },
+  "learnAskMakerQuizQuestion": "When you email an app maker to ask about a vague privacy clause, what should you include?",
+  "@learnAskMakerQuizQuestion": {
+    "description": "Quick check question for Lesson 11"
+  },
+  "learnAskMakerQuizChoiceA": "Your child's full name, school, and birthday so they can look up the account",
+  "@learnAskMakerQuizChoiceA": {
+    "description": "First quick check option for Lesson 11"
+  },
+  "learnAskMakerQuizChoiceB": "The exact policy quote or permission and a short, specific question, without private child details",
+  "@learnAskMakerQuizChoiceB": {
+    "description": "Correct second quick check option for Lesson 11"
+  },
+  "learnAskMakerQuizChoiceC": "A list of every other app installed on your phone",
+  "@learnAskMakerQuizChoiceC": {
+    "description": "Third quick check option for Lesson 11"
+  },
+  "learnAskMakerQuizFeedbackRight": "Correct: quoting the exact line and asking a specific question gets clearer answers while keeping your child's personal details private.",
+  "@learnAskMakerQuizFeedbackRight": {
+    "description": "Feedback shown when the user selects the right answer in Lesson 11"
+  },
+  "learnAskMakerQuizFeedbackWrong": "Not quite: never share a child's private details or other installed apps. Quote the exact policy line or permission and ask one clear question.",
+  "@learnAskMakerQuizFeedbackWrong": {
+    "description": "Feedback shown when the user selects another option in Lesson 11"
+  },
+  "learnAskMakerDiagramStep1Title": "Start with evidence",
+  "@learnAskMakerDiagramStep1Title": {
+    "description": "Step 1 title in the Lesson 11 Ask the App Maker diagram"
+  },
+  "learnAskMakerDiagramStep1Detail": "Point to the exact policy quote or phone permission you saw.",
+  "@learnAskMakerDiagramStep1Detail": {
+    "description": "Step 1 detail in the Lesson 11 Ask the App Maker diagram"
+  },
+  "learnAskMakerDiagramStep2Title": "Ask a clear question",
+  "@learnAskMakerDiagramStep2Title": {
+    "description": "Step 2 title in the Lesson 11 Ask the App Maker diagram"
+  },
+  "learnAskMakerDiagramStep2Detail": "Ask who gets data, how long it stays, or how to delete it.",
+  "@learnAskMakerDiagramStep2Detail": {
+    "description": "Step 2 detail in the Lesson 11 Ask the App Maker diagram"
+  },
+  "learnAskMakerDiagramStep3Title": "Review and send yourself",
+  "@learnAskMakerDiagramStep3Title": {
+    "description": "Step 3 title in the Lesson 11 Ask the App Maker diagram"
+  },
+  "learnAskMakerDiagramStep3Detail": "Enprive helps draft it, never sends it for you. Keep the reply.",
+  "@learnAskMakerDiagramStep3Detail": {
+    "description": "Step 3 detail in the Lesson 11 Ask the App Maker diagram"
+  },
+  "learnAskMakerDiagramLeaveOutTitle": "Leave out private child details",
+  "@learnAskMakerDiagramLeaveOutTitle": {
+    "description": "Privacy reminder title in the Lesson 11 diagram"
+  },
+  "learnAskMakerDiagramLeaveOutDetail": "Do not include a child's full name, school, birthday, or photos in your message.",
+  "@learnAskMakerDiagramLeaveOutDetail": {
+    "description": "Privacy reminder body in the Lesson 11 diagram"
+  },
+  "learnAskMakerDiagramHonestyNote": "A company's reply is their statement, not proof of what the app sends.",
+  "@learnAskMakerDiagramHonestyNote": {
+    "description": "Honesty note beside Deni in the Lesson 11 diagram"
+  },
+  "learnAskMakerDiagramSemantic": "A three-step guide for asking an app maker a question. Step 1: Start with evidence, point to the exact policy quote or phone permission you saw. Step 2: Ask a clear question, ask who gets data, how long it stays, or how to delete it. Step 3: Review and send yourself, Enprive helps draft it and never sends it for you, keep the reply. A dashed reminder box says: Leave out private child details, do not include a child's full name, school, birthday, or photos in your message. Below, Deni holds a receipt beside a note: A company's reply is their statement, not proof of what the app sends.",
+  "@learnAskMakerDiagramSemantic": {
+    "description": "Full TalkBack description for the Lesson 11 Ask the App Maker diagram"
   }
 }

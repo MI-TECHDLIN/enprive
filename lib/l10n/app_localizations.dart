@@ -4884,6 +4884,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Updated saved baseline for {appName}.'**
   String whatChangedMarkedSeenSnack(String appName);
+
+  /// Short folder title for Lesson 9 on the Learn home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Children\'s accounts'**
+  String get learnChildrensPrivacyFolderTitle;
+
+  /// Full lesson title for Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'Children\'s Accounts and Privacy Protections'**
+  String get learnChildrensPrivacyTitle;
+
+  /// Short subtitle for Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'Four key questions families and teachers check for kids\' apps'**
+  String get learnChildrensPrivacySubtitle;
+
+  /// Plain-language introduction for Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'Children deserve extra privacy care as they grow, and the job of protecting them belongs to app makers and adults, not kids tapping \"Agree.\" Age rules vary by country, so families and teachers worldwide look for four core protections in apps children use.'**
+  String get learnChildrensPrivacyIntro;
+
+  /// Step 1 of Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'Age and parent permission: Check whether the app asks a parent or guardian before creating a child\'s account or sharing data outside the app. Age limits differ by country (often 13, 16, or 18).'**
+  String get learnChildrensPrivacyStep1;
+
+  /// Step 2 of Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'Private by default: Look for settings that start out private for children, with location sharing, public profiles, and ad profiling turned off unless an adult chooses otherwise.'**
+  String get learnChildrensPrivacyStep2;
+
+  /// Step 3 of Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal data and clear deletion: A child\'s learning app should ask only for what it needs to work and explain how a parent can review or delete the child\'s data.'**
+  String get learnChildrensPrivacyStep3;
+
+  /// Step 4 of Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'Separate child and adult profiles: When a child uses a parent\'s phone or account, apps may treat them like an adult. Use child accounts or supervised profiles when available.'**
+  String get learnChildrensPrivacyStep4;
+
+  /// Step 5 of Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'Informational guide only: Enprive shows what a privacy policy says and what permissions are on this phone. It is not legal advice and cannot certify that an app follows any country\'s law.'**
+  String get learnChildrensPrivacyStep5;
+
+  /// Quick check question for Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'What is the best thing to check first when setting up a learning app for a child?'**
+  String get learnChildrensPrivacyQuizQuestion;
+
+  /// First quick check option for Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'Whether the app has a bright cartoon icon'**
+  String get learnChildrensPrivacyQuizChoiceA;
+
+  /// Correct second quick check option for Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'Whether parent permission, private defaults, and data deletion are clearly explained'**
+  String get learnChildrensPrivacyQuizChoiceB;
+
+  /// Third quick check option for Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'Whether the app is free to download in the app store'**
+  String get learnChildrensPrivacyQuizChoiceC;
+
+  /// Feedback shown when the user selects the right answer in Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'Correct: checking parent permission, private defaults, and deletion steps shows how the app says it treats children\'s data.'**
+  String get learnChildrensPrivacyQuizFeedbackRight;
+
+  /// Feedback shown when the user selects another option in Lesson 9
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite: icons and free downloads do not tell you how a child\'s data is handled. Check parent permission, private defaults, and deletion steps instead.'**
+  String get learnChildrensPrivacyQuizFeedbackWrong;
+
+  /// Pillar 1 title in the Lesson 9 Children's Privacy diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Age & parent permission'**
+  String get learnChildrensPrivacyDiagramPillar1Title;
+
+  /// Pillar 1 detail in the Lesson 9 Children's Privacy diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Age rules vary by country (often 13 to 18). Look for clear parent approval steps.'**
+  String get learnChildrensPrivacyDiagramPillar1Detail;
+
+  /// Pillar 2 title in the Lesson 9 Children's Privacy diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Private by default'**
+  String get learnChildrensPrivacyDiagramPillar2Title;
+
+  /// Pillar 2 detail in the Lesson 9 Children's Privacy diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Location sharing, public profiles, and ad tracking should start turned off.'**
+  String get learnChildrensPrivacyDiagramPillar2Detail;
+
+  /// Pillar 3 title in the Lesson 9 Children's Privacy diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal data'**
+  String get learnChildrensPrivacyDiagramPillar3Title;
+
+  /// Pillar 3 detail in the Lesson 9 Children's Privacy diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Ask only for what the learning activity genuinely needs.'**
+  String get learnChildrensPrivacyDiagramPillar3Detail;
+
+  /// Pillar 4 title in the Lesson 9 Children's Privacy diagram
+  ///
+  /// In en, this message translates to:
+  /// **'View & delete'**
+  String get learnChildrensPrivacyDiagramPillar4Title;
+
+  /// Pillar 4 detail in the Lesson 9 Children's Privacy diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Parents should have a clear way to review, turn off, or erase data.'**
+  String get learnChildrensPrivacyDiagramPillar4Detail;
+
+  /// Informational disclaimer note beside Deni in the Lesson 9 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Questions families ask worldwide: rules vary by country, and this is not legal advice.'**
+  String get learnChildrensPrivacyDiagramDisclaimer;
+
+  /// Full TalkBack description for the Lesson 9 Children's Privacy diagram
+  ///
+  /// In en, this message translates to:
+  /// **'A four-pillar diagram of privacy questions for children\'s apps. 1: Age and parent permission, age rules vary by country and look for clear parent approval steps. 2: Private by default, location sharing, public profiles, and ad tracking should start turned off. 3: Minimal data, ask only for what the learning activity genuinely needs. 4: View and delete, parents should have a clear way to review, turn off, or erase data. Below, Deni raises a hand beside a note: Questions families ask worldwide: rules vary by country, and this is not legal advice.'**
+  String get learnChildrensPrivacyDiagramSemantic;
+
+  /// Short folder title for Lesson 10 on the Learn home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Location, mic & camera'**
+  String get learnSensorsLocationFolderTitle;
+
+  /// Full lesson title for Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'Location, Camera, and Microphone'**
+  String get learnSensorsLocationTitle;
+
+  /// Short subtitle for Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'How sensitive phone sensors work and how to keep them tight'**
+  String get learnSensorsLocationSubtitle;
+
+  /// Plain-language introduction for Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone\'s location, microphone, and camera can reveal where a child is, what they look like, and what is said at home or in class. Learning apps sometimes need one of these for a real feature, like scanning homework or reading aloud, so it helps to check each one carefully.'**
+  String get learnSensorsLocationIntro;
+
+  /// Step 1 of Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'Location (approximate vs. precise): Android lets you choose \"Approximate\" (general neighborhood) instead of \"Precise\" (exact building), and \"Only while using\" instead of \"All the time.\"'**
+  String get learnSensorsLocationStep1;
+
+  /// Step 2 of Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone: Reading or language apps may need the mic during speaking practice, while a silent quiz usually does not. Watch for Android\'s green dot at the top of the screen when the mic is active.'**
+  String get learnSensorsLocationStep2;
+
+  /// Step 3 of Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'Camera and photos: A camera permission may help scan a worksheet, but check the policy to see whether photos stay on your phone or get uploaded. Photos can also carry hidden location details.'**
+  String get learnSensorsLocationStep3;
+
+  /// Step 4 of Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'Check recent use anytime: Open Android Settings and view Privacy Dashboard to see which apps used location, camera, or mic recently, and turn off any you do not need.'**
+  String get learnSensorsLocationStep4;
+
+  /// Step 5 of Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'Capability is not proof: Seeing a permission turned on in Enprive shows what the app can reach on this phone. It does not prove the app recorded audio, took photos, or sent your location.'**
+  String get learnSensorsLocationStep5;
+
+  /// Quick check question for Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'A local library or weather app asks for location. Which choice usually gives the most privacy while still working?'**
+  String get learnSensorsLocationQuizQuestion;
+
+  /// First quick check option for Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'Allow all the time with precise location'**
+  String get learnSensorsLocationQuizChoiceA;
+
+  /// Second quick check option for Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on camera and microphone too just in case'**
+  String get learnSensorsLocationQuizChoiceB;
+
+  /// Correct third quick check option for Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate location, allowed only while using the app'**
+  String get learnSensorsLocationQuizChoiceC;
+
+  /// Feedback shown when the user selects the right answer in Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'Correct: approximate location while using the app shares only a general area and stops when you close the app.'**
+  String get learnSensorsLocationQuizFeedbackRight;
+
+  /// Feedback shown when the user selects another option in Lesson 10
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite: most everyday apps do not need your exact street or background tracking. Start with approximate location only while using the app.'**
+  String get learnSensorsLocationQuizFeedbackWrong;
+
+  /// Location sensor card title in the Lesson 10 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get learnSensorsLocationDiagramLocTitle;
+
+  /// Location tighter choice line in the Lesson 10 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer approximate, only while using'**
+  String get learnSensorsLocationDiagramLocSafer;
+
+  /// Location watch-for line in the Lesson 10 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Ask why if it wants \"All the time\"'**
+  String get learnSensorsLocationDiagramLocWatch;
+
+  /// Microphone sensor card title in the Lesson 10 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone'**
+  String get learnSensorsLocationDiagramMicTitle;
+
+  /// Microphone tighter choice line in the Lesson 10 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Allow only for voice or speaking tasks'**
+  String get learnSensorsLocationDiagramMicSafer;
+
+  /// Microphone watch-for line in the Lesson 10 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Watch for Android\'s green active dot'**
+  String get learnSensorsLocationDiagramMicWatch;
+
+  /// Camera sensor card title in the Lesson 10 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get learnSensorsLocationDiagramCamTitle;
+
+  /// Camera tighter choice line in the Lesson 10 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Allow only for scanning or photo tasks'**
+  String get learnSensorsLocationDiagramCamSafer;
+
+  /// Camera watch-for line in the Lesson 10 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Check if photos stay on phone or upload'**
+  String get learnSensorsLocationDiagramCamWatch;
+
+  /// Capability-is-not-proof note beside Deni in the Lesson 10 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'A turned-on permission shows what an app can reach, not proof that it recorded or sent data.'**
+  String get learnSensorsLocationDiagramHonestyNote;
+
+  /// Full TalkBack description for the Lesson 10 Sensors and Location diagram
+  ///
+  /// In en, this message translates to:
+  /// **'A three-sensor guide for Location, Microphone, and Camera. Location: prefer approximate only while using, and ask why if it wants all the time. Microphone: allow only for voice or speaking tasks, and watch for Android\'s green active dot. Camera: allow only for scanning or photo tasks, and check if photos stay on phone or upload. Below, Deni points beside a note: A turned-on permission shows what an app can reach, not proof that it recorded or sent data.'**
+  String get learnSensorsLocationDiagramSemantic;
+
+  /// Short folder title for Lesson 11 on the Learn home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the app maker'**
+  String get learnAskMakerFolderTitle;
+
+  /// Full lesson title for Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'Asking an App Maker a Question'**
+  String get learnAskMakerTitle;
+
+  /// Short subtitle for Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'How to turn a policy quote or permission into a clear question'**
+  String get learnAskMakerSubtitle;
+
+  /// Plain-language introduction for Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'When a privacy policy is vague or an app asks for a surprising permission, you do not have to guess. Writing a short, polite question based on the exact words you checked is one of the best ways to get clear answers before a child uses an app.'**
+  String get learnAskMakerIntro;
+
+  /// Step 1 of Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'Start with real evidence: Copy the exact sentence from the privacy policy or name the phone permission you saw on this device so the app maker knows what you are asking about.'**
+  String get learnAskMakerStep1;
+
+  /// Step 2 of Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'Ask specific questions: Ask who receives the data, how long it is kept, how to delete a child\'s account, or whether learning features still work if an optional permission is turned off.'**
+  String get learnAskMakerStep2;
+
+  /// Step 3 of Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out private details: Never include a child\'s full name, school, birthday, home address, or photos when emailing an app maker.'**
+  String get learnAskMakerStep3;
+
+  /// Step 4 of Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'You review and send it yourself: Enprive can help draft a polite note from the policy text you checked, but it never sends messages for you. Save any reply alongside your receipt.'**
+  String get learnAskMakerStep4;
+
+  /// Step 5 of Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'Check again if the policy changes: If the reply is still unclear or the app updates its policy later, review the new text, tighten phone permissions, or stop using the app and request deletion.'**
+  String get learnAskMakerStep5;
+
+  /// Quick check question for Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'When you email an app maker to ask about a vague privacy clause, what should you include?'**
+  String get learnAskMakerQuizQuestion;
+
+  /// First quick check option for Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'Your child\'s full name, school, and birthday so they can look up the account'**
+  String get learnAskMakerQuizChoiceA;
+
+  /// Correct second quick check option for Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'The exact policy quote or permission and a short, specific question, without private child details'**
+  String get learnAskMakerQuizChoiceB;
+
+  /// Third quick check option for Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'A list of every other app installed on your phone'**
+  String get learnAskMakerQuizChoiceC;
+
+  /// Feedback shown when the user selects the right answer in Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'Correct: quoting the exact line and asking a specific question gets clearer answers while keeping your child\'s personal details private.'**
+  String get learnAskMakerQuizFeedbackRight;
+
+  /// Feedback shown when the user selects another option in Lesson 11
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite: never share a child\'s private details or other installed apps. Quote the exact policy line or permission and ask one clear question.'**
+  String get learnAskMakerQuizFeedbackWrong;
+
+  /// Step 1 title in the Lesson 11 Ask the App Maker diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Start with evidence'**
+  String get learnAskMakerDiagramStep1Title;
+
+  /// Step 1 detail in the Lesson 11 Ask the App Maker diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Point to the exact policy quote or phone permission you saw.'**
+  String get learnAskMakerDiagramStep1Detail;
+
+  /// Step 2 title in the Lesson 11 Ask the App Maker diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a clear question'**
+  String get learnAskMakerDiagramStep2Title;
+
+  /// Step 2 detail in the Lesson 11 Ask the App Maker diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Ask who gets data, how long it stays, or how to delete it.'**
+  String get learnAskMakerDiagramStep2Detail;
+
+  /// Step 3 title in the Lesson 11 Ask the App Maker diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Review and send yourself'**
+  String get learnAskMakerDiagramStep3Title;
+
+  /// Step 3 detail in the Lesson 11 Ask the App Maker diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Enprive helps draft it, never sends it for you. Keep the reply.'**
+  String get learnAskMakerDiagramStep3Detail;
+
+  /// Privacy reminder title in the Lesson 11 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out private child details'**
+  String get learnAskMakerDiagramLeaveOutTitle;
+
+  /// Privacy reminder body in the Lesson 11 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'Do not include a child\'s full name, school, birthday, or photos in your message.'**
+  String get learnAskMakerDiagramLeaveOutDetail;
+
+  /// Honesty note beside Deni in the Lesson 11 diagram
+  ///
+  /// In en, this message translates to:
+  /// **'A company\'s reply is their statement, not proof of what the app sends.'**
+  String get learnAskMakerDiagramHonestyNote;
+
+  /// Full TalkBack description for the Lesson 11 Ask the App Maker diagram
+  ///
+  /// In en, this message translates to:
+  /// **'A three-step guide for asking an app maker a question. Step 1: Start with evidence, point to the exact policy quote or phone permission you saw. Step 2: Ask a clear question, ask who gets data, how long it stays, or how to delete it. Step 3: Review and send yourself, Enprive helps draft it and never sends it for you, keep the reply. A dashed reminder box says: Leave out private child details, do not include a child\'s full name, school, birthday, or photos in your message. Below, Deni holds a receipt beside a note: A company\'s reply is their statement, not proof of what the app sends.'**
+  String get learnAskMakerDiagramSemantic;
 }
 
 class _AppLocalizationsDelegate

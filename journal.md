@@ -2345,6 +2345,41 @@
 
 ---
 
+## Iteration 69: Learn Lessons 9 to 11 (Children's Accounts, Location/Mic/Camera, Asking an App Maker) (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-learn-more` (based on `main` `bed2f83`)
+- **Models Used**: Gemini 4 Neon
+- **Skills & References Used**: `material-3`, `mobile-app-ui-design`, `flutter-build-responsive-layout`, `flutter-setup-localization`, `flutter-add-widget-test`, `dart-run-static-analysis`, `svg-mascot-animator`
+- **What Was Built / Changed**:
+  - **Three New Illustrated Offline Lessons (`lib/domain/learn/learn_lesson.dart`)**:
+    - **Lesson 9 (`childrens_privacy`, `policies`)**: *Children's Accounts and Privacy Protections* covering four global family questions (age and parent permission, private by default, minimal data and clear deletion, separate child and adult profiles) framed strictly as an informational guide rather than legal advice or compliance certification.
+    - **Lesson 10 (`sensors_and_location`, `permissions`)**: *Location, Camera, and Microphone* covering approximate vs. precise location, "Only while using" vs. "All the time", Android's green active-sensor dot, photo location details, Privacy Dashboard review, and the calibrated limit that a granted permission shows capability rather than proof of recording or upload.
+    - **Lesson 11 (`asking_app_maker`, `evidence`)**: *Asking an App Maker a Question* covering starting from an exact policy quote or phone permission, asking specific questions, leaving out a child's private details, reviewing and sending the note yourself (never sent automatically by Enprive), and re-checking when policies change.
+    - Left `learnLessonVideos` untouched; Lessons 9 to 11 have `video: null` and render no video card.
+  - **Three Stack-Free Flutter Vector Diagrams (`lib/widgets/learn/diagrams/`)**:
+    - `childrens_privacy_diagram.dart`: Adaptive 2x2 / single-column 4-pillar tonal grid with compact circular badges (`heightFactor: 1`), distinct icons + tints, and a dashed global disclaimer footer beside `DeniAnimatedMascot(pose: DeniPose.raiseHand, holdStill: true)`.
+    - `sensors_location_diagram.dart`: Adaptive 3-column / stacked sensor matrix for Location, Microphone, and Camera pairing tighter defaults (`checkCircle2`) with watch-for cues (`eye`), plus a dashed capability-is-not-proof footer beside `DeniAnimatedMascot(pose: DeniPose.pointing, holdStill: true)`.
+    - `ask_app_maker_diagram.dart`: Start-aligned vertical 3-step icon rail with auto-stretching arrow connectors (`_VerticalArrowConnectorPainter`, mirrored automatically in Arabic RTL), dashed amber "Leave out private child details" card, and reserved footer beside `DeniAnimatedMascot(pose: DeniPose.carryReceipt, holdStill: true)`.
+  - **12-Locale Localization (`lib/l10n/app_*.arb`, regenerated `lib/l10n/app_localizations*.dart`)**:
+    - Added 76 plain-language keys across all 12 locales following `docs/l10n_glossary.md` with zero em dashes (`\u2014`), regenerated via `flutter gen-l10n`, and verified with `python3 tool/l10n_status.py --strict` (865/865 across all 11 secondary locales).
+  - **Tests (`test/learn_lessons_test.dart`, `test/learn_diagrams_batch3_test.dart`, `test/l10n_completeness_test.dart`)**:
+    - Extended `test/learn_lessons_test.dart` to verify all 11 lessons (registry order, spoken text budget, zero em dashes, no videos on L9 to L11, full-screen route push, TalkBack semantics, offline TTS Listen/Stop, quick checks, Check bridge, dark mode + 200% text scale + Arabic RTL, and filter chips across all categories).
+    - Added `test/learn_diagrams_batch3_test.dart` verifying zero overflow, bounds containment, pairwise non-overlap of every `Text` and mascot rect, `didExceedMaxLines == false`, compact badge heights, vertical rail alignment, and Arabic RTL mirroring across the 9-condition matrix.
+    - Extended `test/l10n_completeness_test.dart` to validate all 11 lessons across every secondary locale.
+- **Challenges & Root-Cause Fixes**:
+  - None; applying the Stack-free flex + `heightFactor: 1` badge patterns from Iteration 12 kept all 27 new geometric diagram tests and live emulator checks clean on the first run.
+- **Verification**:
+  - `python3 tool/l10n_status.py --strict`: **865/865 keys across all 11 secondary locales, 0 errors, 0 em dashes**.
+  - `flutter analyze --no-pub`: **0 issues found**.
+  - `flutter test --no-pub`: **479/479 tests passed**.
+  - `flutter build apk --debug --target-platform android-arm64`: **Success**.
+  - Emulator `emulator-5554` (`Pixel_9`, API 36, booted cleanly with `-no-snapshot-save` and shut down after verification): Installed `com.mitechdlin.enprive` in-place, captured and visually inspected Learn home + Lessons 9, 10, and 11 in English light mode and Arabic RTL (18 PNGs saved under `/Users/mi-tech/firstmate/data/enprive-learn-more/shots/`); verified zero overflow, clean diagrams, clean RTL rail mirroring, and zero Flutter logcat errors.
+- **Next Immediate Action**: Push `fm/enprive-learn-more` and open a ready-for-review PR against `main`.
+- **Recommended Model for Next Turn**: Gemini 4 Argon
+
+---
+
 ## Upcoming Iterations Queue (From Docs & Architecture Review)
 
 1. **D5.3 Core Flow Streamlining (D5.3-B+) & D5.4 Offline Learn MVP**

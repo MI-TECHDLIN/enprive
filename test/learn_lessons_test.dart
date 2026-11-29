@@ -6,6 +6,8 @@ import 'package:enprive/l10n/app_localizations.dart';
 import 'package:enprive/screens/learn_home_screen.dart';
 import 'package:enprive/screens/learn_lesson_screen.dart';
 import 'package:enprive/services/platform/hybrid_ai_bridge.dart';
+import 'package:enprive/widgets/learn/diagrams/ask_app_maker_diagram.dart';
+import 'package:enprive/widgets/learn/diagrams/childrens_privacy_diagram.dart';
 import 'package:enprive/widgets/learn/diagrams/data_collection_diagram.dart';
 import 'package:enprive/widgets/learn/diagrams/evidence_categories_legend.dart';
 import 'package:enprive/widgets/learn/diagrams/evidence_layers_diagram.dart';
@@ -14,6 +16,7 @@ import 'package:enprive/widgets/learn/diagrams/policy_fog_diagram.dart';
 import 'package:enprive/widgets/learn/diagrams/policy_limit_diagram.dart';
 import 'package:enprive/widgets/learn/diagrams/retention_timeline_diagram.dart';
 import 'package:enprive/widgets/learn/diagrams/safe_sharing_diagram.dart';
+import 'package:enprive/widgets/learn/diagrams/sensors_location_diagram.dart';
 import 'package:enprive/widgets/learn/diagrams/third_party_diagram.dart';
 import 'package:enprive/widgets/m3e/enprive_m3e_components.dart';
 import 'package:flutter/material.dart';
@@ -99,9 +102,9 @@ void main() {
 
   group('Learn lessons domain model guardrails', () {
     test(
-      'builds all eight lessons as data-driven entries with 4-5 steps, plain spoken text, and zero safety-certification claims',
+      'builds all eleven lessons as data-driven entries with 4-5 steps, plain spoken text, zero em dashes, and zero safety-certification claims',
       () {
-        expect(lessons, hasLength(8));
+        expect(lessons, hasLength(11));
         expect(
           lessons.map((l) => l.id).toList(),
           [
@@ -113,6 +116,9 @@ void main() {
             LearnLessonIds.retention,
             LearnLessonIds.unclearPolicies,
             LearnLessonIds.safeSharing,
+            LearnLessonIds.childrensPrivacy,
+            LearnLessonIds.sensorsAndLocation,
+            LearnLessonIds.askingAppMaker,
           ],
         );
 
@@ -134,17 +140,31 @@ void main() {
           expect(spoken, contains(lesson.quickCheck.question));
           // Spoken script stays comfortably inside DeniVoicePolicy's 3,200 char budget
           expect(spoken.length, lessThan(2200));
-          // Never includes Flutter/widget code tokens
+          // Never includes Flutter/widget code tokens or em dashes
           expect(spoken, isNot(contains('CustomPainter')));
           expect(spoken, isNot(contains('Widget')));
+          expect(spoken, isNot(contains('\u2014')));
+          expect(lesson.subtitle, isNot(contains('\u2014')));
+          expect(lesson.quickCheck.correctFeedback, isNot(contains('\u2014')));
+          expect(lesson.quickCheck.tryAgainFeedback, isNot(contains('\u2014')));
           // Never claims a binary safety certification
           expect(spoken.toLowerCase(), isNot(contains('certified safe')));
+        }
+
+        // Lessons 9-11 have no companion video link
+        for (final id in [
+          LearnLessonIds.childrensPrivacy,
+          LearnLessonIds.sensorsAndLocation,
+          LearnLessonIds.askingAppMaker,
+        ]) {
+          final lesson = lessons.firstWhere((l) => l.id == id);
+          expect(lesson.video, isNull, reason: '$id should have no video');
         }
       },
     );
   });
 
-  group('Full-screen illustrated Learn lessons widget tests (L1–L8)', () {
+  group('Full-screen illustrated Learn lessons widget tests (L1-L11)', () {
     final lessonSpecs = [
       (
         id: LearnLessonIds.privacyPolicy,
@@ -215,6 +235,30 @@ void main() {
         correctOptionIndex: 1,
         wrongOptionIndex: 0,
       ),
+      (
+        id: LearnLessonIds.childrensPrivacy,
+        number: 9,
+        diagramType: ChildrensPrivacyDiagram,
+        diagramSemantic: l10nEn.learnChildrensPrivacyDiagramSemantic,
+        correctOptionIndex: 1,
+        wrongOptionIndex: 0,
+      ),
+      (
+        id: LearnLessonIds.sensorsAndLocation,
+        number: 10,
+        diagramType: SensorsLocationDiagram,
+        diagramSemantic: l10nEn.learnSensorsLocationDiagramSemantic,
+        correctOptionIndex: 2,
+        wrongOptionIndex: 0,
+      ),
+      (
+        id: LearnLessonIds.askingAppMaker,
+        number: 11,
+        diagramType: AskAppMakerDiagram,
+        diagramSemantic: l10nEn.learnAskMakerDiagramSemantic,
+        correctOptionIndex: 1,
+        wrongOptionIndex: 0,
+      ),
     ];
 
     for (final spec in lessonSpecs) {
@@ -255,9 +299,9 @@ void main() {
           );
           expect(find.byType(BottomSheet), findsNothing);
 
-          // Progress hint "Lesson X of 8", collapsing app bar & back button (>=48dp)
+          // Progress hint "Lesson X of 11", collapsing app bar & back button (>=48dp)
           expect(
-            find.text(l10nEn.learnLessonProgress(spec.number, 8)),
+            find.text(l10nEn.learnLessonProgress(spec.number, 11)),
             findsOneWidget,
           );
           final backBtn = find.byKey(const Key('learn_lesson_back_btn'));
@@ -489,10 +533,10 @@ void main() {
         );
         await pumpRouteTransition();
 
-        // Enter Lesson 1 -> Lesson 1 of 8, Next only (no Previous)
+        // Enter Lesson 1 -> Lesson 1 of 11, Next only (no Previous)
         await tester.tap(find.byKey(const Key('learn_folder_privacy_policy')));
         await pumpRouteTransition();
-        expect(find.text('Lesson 1 of 8'), findsOneWidget);
+        expect(find.text('Lesson 1 of 11'), findsOneWidget);
 
         // Start Listen, then scroll to Next -> switches to Lesson 2 and stops TTS
         await tester.tap(find.byKey(const Key('learn_lesson_listen_btn')));
@@ -515,7 +559,7 @@ void main() {
           find.byKey(const Key('learn_lesson_screen_android_permissions')),
           findsOneWidget,
         );
-        expect(find.text('Lesson 2 of 8'), findsOneWidget);
+        expect(find.text('Lesson 2 of 11'), findsOneWidget);
 
         // Scroll to bottom of Lesson 2 -> both Previous and Next visible
         final prevBtn = find.byKey(const Key('learn_prev_lesson_btn'));
@@ -532,7 +576,7 @@ void main() {
           find.byKey(const Key('learn_lesson_screen_privacy_policy')),
           findsOneWidget,
         );
-        expect(find.text('Lesson 1 of 8'), findsOneWidget);
+        expect(find.text('Lesson 1 of 11'), findsOneWidget);
 
         // Android system Back pops cleanly back to LearnHomeScreen
         await tester.binding.handlePopRoute();
@@ -625,47 +669,49 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      Future<void> tapFilter(String label, String expectedId) async {
+      Future<void> tapFilter(String label, Set<String> expectedIds) async {
         await tester.tap(find.widgetWithText(EnpriveFilterChip, label));
         await tester.pumpAndSettle();
-        for (final id in [
-          LearnLessonIds.privacyPolicy,
-          LearnLessonIds.androidPermissions,
-          LearnLessonIds.thirdParties,
-          LearnLessonIds.evidence,
-        ]) {
+        for (final lesson in lessons) {
           expect(
-            find.byKey(Key('learn_folder_$id')),
-            id == expectedId ? findsOneWidget : findsNothing,
+            find.byKey(Key('learn_folder_${lesson.id}')),
+            expectedIds.contains(lesson.id) ? findsOneWidget : findsNothing,
+            reason: 'Filter "$label" mismatch for ${lesson.id}',
           );
         }
       }
 
-      await tapFilter(l10nEn.learnFilterPolicies, LearnLessonIds.privacyPolicy);
-      await tapFilter(
-        l10nEn.learnFilterPermissions,
+      await tapFilter(l10nEn.learnFilterPolicies, {
+        LearnLessonIds.privacyPolicy,
+        LearnLessonIds.dataCollection,
+        LearnLessonIds.unclearPolicies,
+        LearnLessonIds.childrensPrivacy,
+      });
+      await tapFilter(l10nEn.learnFilterPermissions, {
         LearnLessonIds.androidPermissions,
-      );
-      await tapFilter(l10nEn.learnFilterSharing, LearnLessonIds.thirdParties);
-      await tapFilter(l10nEn.learnFilterEvidence, LearnLessonIds.evidence);
+        LearnLessonIds.sensorsAndLocation,
+      });
+      await tapFilter(l10nEn.learnFilterSharing, {
+        LearnLessonIds.thirdParties,
+        LearnLessonIds.safeSharing,
+      });
+      await tapFilter(l10nEn.learnFilterEvidence, {
+        LearnLessonIds.evidence,
+        LearnLessonIds.retention,
+        LearnLessonIds.askingAppMaker,
+      });
 
       await tester.tap(
         find.widgetWithText(EnpriveFilterChip, l10nEn.learnFilterAll),
       );
       await tester.pumpAndSettle();
-      expect(
-        find.byKey(const Key('learn_folder_privacy_policy')),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(const Key('learn_folder_android_permissions')),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(const Key('learn_folder_third_parties')),
-        findsOneWidget,
-      );
-      expect(find.byKey(const Key('learn_folder_evidence')), findsOneWidget);
+      for (final lesson in lessons) {
+        expect(
+          find.byKey(Key('learn_folder_${lesson.id}')),
+          findsOneWidget,
+          reason: 'All topics filter missing ${lesson.id}',
+        );
+      }
     });
   });
 }
