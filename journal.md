@@ -13,6 +13,20 @@
 
 ---
 
+## Iteration 67: Add "Watch and read" Video and Article Links to README (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-readme-links` (based on `main` `b00b395`)
+- **Models Used**: Gemini 4 Neon
+- **What Was Built / Changed** (docs only, no app code):
+  - Added a short, plain-language `## Watch and read` section to `README.md` right after `## What Enprive does`, noting that the lessons also appear inside the app's Learn section as "Watch this lesson" cards.
+  - Listed the four uploaded lesson videos (L1 through L4) under `### Videos` and the first Medium article ("What a privacy policy is and what it cannot prove") under `### Articles`, structured as simple bullet lists so future articles can be added as single lines.
+- **Challenges & Root-Cause Fixes**: None.
+- **Verification**: Docs only (no Dart or Kotlin changes, so `flutter analyze`, `flutter test`, and Gradle were not run). Verified all five link labels against their target URLs and checked for zero em dashes or en dashes in the diff.
+- **Next**: Physical Gemini Nano phone run, Play Integrity on a signed release build, and adding future Medium articles to the `### Articles` list as they are published. Recommended model: Argon or Opus 5.5 for feature work.
+
+---
+
 ## Iteration 66: README App Check Evidence, Roadmap, Nano Wording, Fresh Screenshots (2026-11-29)
 
 - **Date**: 2026-11-29
