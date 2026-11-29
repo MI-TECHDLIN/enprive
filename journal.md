@@ -20,9 +20,9 @@
 - **Models Used**: Gemini 4 Neon
 - **What Was Built / Changed** (docs only, no app code):
   - Added a short, plain-language `## Watch and read` section to `README.md` right after `## What Enprive does`, noting that the lessons also appear inside the app's Learn section as "Watch this lesson" cards.
-  - Listed the four uploaded lesson videos (L1 through L4) under `### Videos` and the first two Medium articles ("What a privacy policy is and what it cannot prove" and "Android permissions explained for parents and teachers") under `### Articles`, structured as simple bullet lists so future articles can be added as single lines.
+  - Listed the four uploaded lesson videos (L1 through L4) under `### Videos` and the first three Medium articles ("What a privacy policy is and what it cannot prove", "Android permissions explained for parents and teachers", and "Who else gets data: ads, analytics and outside companies") under `### Articles`, structured as simple bullet lists so future articles can be added as single lines.
 - **Challenges & Root-Cause Fixes**: None.
-- **Verification**: Docs only (no Dart or Kotlin changes, so `flutter analyze`, `flutter test`, and Gradle were not run). Verified all six link labels against their target URLs and checked for zero em dashes or en dashes in the diff.
+- **Verification**: Docs only (no Dart or Kotlin changes, so `flutter analyze`, `flutter test`, and Gradle were not run). Verified all seven link labels against their target URLs and checked for zero em dashes or en dashes in the diff.
 - **Next**: Physical Gemini Nano phone run, Play Integrity on a signed release build, and adding future Medium articles to the `### Articles` list as they are published. Recommended model: Argon or Opus 5.5 for feature work.
 
 ---
