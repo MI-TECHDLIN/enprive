@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../services/platform/hybrid_ai_bridge.dart';
 import '../widgets/deni_animated_mascot.dart';
 import '../widgets/enprive_tactile_button.dart';
+import '../widgets/learn/learn_resource_card.dart';
 import '../widgets/learn/learn_video_card.dart';
 import '../widgets/m3e/enprive_m3e_components.dart';
 
@@ -69,6 +70,9 @@ class LearnLessonScreen extends StatefulWidget {
   /// Opens a lesson video link outside the app. Overridable in tests.
   final LearnVideoOpener videoOpener;
 
+  /// Opens a lesson article link outside the app. Overridable in tests.
+  final LearnResourceOpener articleOpener;
+
   const LearnLessonScreen({
     super.key,
     required this.lessons,
@@ -76,6 +80,7 @@ class LearnLessonScreen extends StatefulWidget {
     required this.hybridBridge,
     required this.onCheckAppRequested,
     this.videoOpener = openLearnVideoExternally,
+    this.articleOpener = openLearnResourceExternally,
   });
 
   /// Builds a route to [LearnLessonScreen], honoring platform reduced motion.
@@ -86,6 +91,7 @@ class LearnLessonScreen extends StatefulWidget {
     required HybridAiBridge hybridBridge,
     required VoidCallback onCheckAppRequested,
     LearnVideoOpener videoOpener = openLearnVideoExternally,
+    LearnResourceOpener articleOpener = openLearnResourceExternally,
   }) {
     final safeIndex = initialIndex.clamp(0, lessons.length - 1);
     final settings = RouteSettings(
@@ -102,6 +108,7 @@ class LearnLessonScreen extends StatefulWidget {
           hybridBridge: hybridBridge,
           onCheckAppRequested: onCheckAppRequested,
           videoOpener: videoOpener,
+          articleOpener: articleOpener,
         ),
       );
     }
@@ -129,6 +136,7 @@ class LearnLessonScreen extends StatefulWidget {
     required HybridAiBridge hybridBridge,
     required VoidCallback onCheckAppRequested,
     LearnVideoOpener videoOpener = openLearnVideoExternally,
+    LearnResourceOpener articleOpener = openLearnResourceExternally,
   }) {
     return Navigator.of(context).push<void>(
       route(
@@ -138,6 +146,7 @@ class LearnLessonScreen extends StatefulWidget {
         hybridBridge: hybridBridge,
         onCheckAppRequested: onCheckAppRequested,
         videoOpener: videoOpener,
+        articleOpener: articleOpener,
       ),
     );
   }
@@ -499,12 +508,13 @@ class _LearnLessonScreenState extends State<LearnLessonScreen> {
                         ),
                       ),
 
-                      if (lesson.video case final video?
-                          when video.isAvailable) ...[
+                      if (lesson.hasWatchOrReadResources) ...[
                         const SizedBox(height: 22),
-                        LearnVideoCard(
-                          video: video,
-                          opener: widget.videoOpener,
+                        LearnWatchAndReadSection(
+                          video: lesson.video,
+                          article: lesson.article,
+                          videoOpener: widget.videoOpener,
+                          articleOpener: widget.articleOpener,
                         ),
                       ],
 

@@ -3294,4 +3294,95 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get learnAskMakerDiagramSemantic =>
       'Трёхшаговая схема, как задать вопрос разработчику. Шаг 1: Начните с фактов, укажите точную цитату из политики или разрешение на телефоне. Шаг 2: Задайте чёткий вопрос о получателях, сроке хранения и удалении. Шаг 3: Проверьте и отправьте сами, Enprive помогает с черновиком и ничего не отправляет за вас, сохраните ответ. Пунктирный блок напоминает: Не включайте личные данные ребёнка, полное имя, школу, дату рождения или фото. Внизу Deni держит чек рядом с примечанием: Ответ компании это её заявление, а не доказательство того, что отправляет приложение.';
+
+  @override
+  String get learnResourceTypeVideo => 'Видео';
+
+  @override
+  String get learnResourceTypeArticle => 'Статья';
+
+  @override
+  String learnVideoDurationShort(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds сек',
+      many: '$seconds сек',
+      few: '$seconds сек',
+      one: '$seconds сек',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnArticleReadTime(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Чтение $minutes мин',
+      many: 'Чтение $minutes мин',
+      few: 'Чтение $minutes мин',
+      one: 'Чтение $minutes мин',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnSectionWatchAndRead => 'Смотреть и читать';
+
+  @override
+  String get learnSectionWatchAndReadSubtitle =>
+      'Короткие видео и статьи простым языком, которые можно открыть, если хочется разобраться глубже.';
+
+  @override
+  String get learnArticleNote =>
+      'Откроется Medium. Пока вы не нажмёте, ничего не загружается.';
+
+  @override
+  String get learnArticleButton => 'Читать статью';
+
+  @override
+  String get learnArticleOpenFailed =>
+      'Не удалось открыть статью. Проверьте, что есть браузер или приложение Medium, и попробуйте ещё раз.';
+
+  @override
+  String get learnArticlePolicyTitle =>
+      'Что такое политика конфиденциальности и чего она не может доказать';
+
+  @override
+  String get learnArticlePolicySummary =>
+      'Почему письменные обещания полезны для начала, но не доказывают, как работает приложение.';
+
+  @override
+  String get learnArticlePermissionsTitle =>
+      'Разрешения Android простыми словами для родителей и учителей';
+
+  @override
+  String get learnArticlePermissionsSummary =>
+      'Как работают замки разрешений на телефоне и когда запрос доступа подходит приложению.';
+
+  @override
+  String get learnArticleThirdPartiesTitle =>
+      'Кто ещё получает данные: реклама, аналитика и внешние компании';
+
+  @override
+  String get learnArticleThirdPartiesSummary =>
+      'Как вспомогательные сервисы, аналитика и рекламные сети подключаются к обычным приложениям.';
+
+  @override
+  String get learnArticleEvidenceTitle => 'Как читать факты Enprive';
+
+  @override
+  String get learnArticleEvidenceSummary =>
+      'Как Enprive отделяет цитаты, разрешения телефона, пояснения и то, что остаётся неизвестным.';
+
+  @override
+  String get learnSectionBehindTheApp => 'История приложения';
+
+  @override
+  String get learnArticleBehindTitle => 'Почему я создал Enprive';
+
+  @override
+  String get learnArticleBehindSummary =>
+      'История спокойного офлайн-подхода Enprive для семей и школьных классов.';
 }

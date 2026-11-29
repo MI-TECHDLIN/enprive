@@ -3254,4 +3254,98 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get learnAskMakerDiagramSemantic =>
       'دليل من ثلاث خطوات لسؤال صانع التطبيق. الخطوة 1: ابدأ بدليل، أشِر إلى الاقتباس الدقيق من السياسة أو إذن الهاتف الذي رأيته. الخطوة 2: اطرح سؤالاً واضحاً، اسأل من يحصل على البيانات ومدة بقائها وكيفية حذفها. الخطوة 3: راجع وأرسل بنفسك، يساعدك Enprive في المسودة ولا يرسلها عنك أبداً، واحتفظ بالرد. مربع تذكير متقطع يقول: اترك تفاصيل الطفل الخاصة خارج الرسالة، لا تدرج الاسم الكامل للطفل أو المدرسة أو تاريخ الميلاد أو الصور في رسالتك. بالأسفل يحمل Deni إيصالاً بجانب ملاحظة: رد الشركة هو تصريحها، وليس دليلاً على ما يرسله التطبيق.';
+
+  @override
+  String get learnResourceTypeVideo => 'فيديو';
+
+  @override
+  String get learnResourceTypeArticle => 'مقال';
+
+  @override
+  String learnVideoDurationShort(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds ثانية',
+      many: '$seconds ثانية',
+      few: '$seconds ثوانٍ',
+      two: 'ثانيتان',
+      one: 'ثانية واحدة',
+      zero: '0 ث',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnArticleReadTime(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'قراءة في $minutes دقيقة',
+      many: 'قراءة في $minutes دقيقة',
+      few: 'قراءة في $minutes دقائق',
+      two: 'قراءة في دقيقتين',
+      one: 'قراءة في دقيقة واحدة',
+      zero: 'قراءة في 0 دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnSectionWatchAndRead => 'شاهد واقرأ';
+
+  @override
+  String get learnSectionWatchAndReadSubtitle =>
+      'مقاطع فيديو قصيرة ومقالات بلغة واضحة يمكنك فتحها عندما تريد التعمق أكثر.';
+
+  @override
+  String get learnArticleNote => 'يفتح Medium. لا يتم تحميل أي شيء حتى تضغط.';
+
+  @override
+  String get learnArticleButton => 'اقرأ المقال';
+
+  @override
+  String get learnArticleOpenFailed =>
+      'تعذّر فتح المقال. تأكد من وجود متصفح أو تطبيق Medium ثم حاول مرة أخرى.';
+
+  @override
+  String get learnArticlePolicyTitle =>
+      'ما هي سياسة الخصوصية وما لا تستطيع إثباته';
+
+  @override
+  String get learnArticlePolicySummary =>
+      'لماذا تعدّ الوعود المكتوبة نقطة بداية مفيدة وليست دليلاً على ما يفعله التطبيق.';
+
+  @override
+  String get learnArticlePermissionsTitle =>
+      'شرح أذونات Android للآباء والمعلمين';
+
+  @override
+  String get learnArticlePermissionsSummary =>
+      'كيف تعمل أقفال أذونات الهاتف ومتى يتناسب طلب الوصول مع وظيفة التطبيق.';
+
+  @override
+  String get learnArticleThirdPartiesTitle =>
+      'من يحصل أيضاً على البيانات: الإعلانات والتحليلات والشركات الخارجية';
+
+  @override
+  String get learnArticleThirdPartiesSummary =>
+      'كيف تتصل الخدمات المساعدة وأدوات التحليل وشبكات الإعلانات بالتطبيقات اليومية.';
+
+  @override
+  String get learnArticleEvidenceTitle => 'كيف تقرأ أدلة Enprive';
+
+  @override
+  String get learnArticleEvidenceSummary =>
+      'كيف يفصل Enprive بين الاقتباسات وأذونات الهاتف والشرح وما لا يزال مجهولاً.';
+
+  @override
+  String get learnSectionBehindTheApp => 'قصة التطبيق';
+
+  @override
+  String get learnArticleBehindTitle => 'لماذا أنشأت Enprive';
+
+  @override
+  String get learnArticleBehindSummary =>
+      'القصة وراء نهج Enprive الهادئ الذي يعمل دون إنترنت أولاً للأسر والفصول الدراسية.';
 }

@@ -3065,4 +3065,85 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get learnAskMakerDiagramSemantic =>
       'アプリ提供元に質問するための3ステップ図です。ステップ1、根拠から始める、確認したポリシーの引用や権限を示します。ステップ2、明確に質問する、提供先や保存期間や削除方法を尋ねます。ステップ3、自分で確認して送信、Enpriveは下書きを手伝うだけで送信はしません、返信を保管します。破線枠には「子どもの個人情報は書かない、本名、学校名、生年月日、写真は入れないでください。」とあります。下ではDeniがレシートを持ち、「企業からの返信は企業の説明であり、アプリが実際に送信する内容の証明ではありません。」と添えています。';
+
+  @override
+  String get learnResourceTypeVideo => '動画';
+
+  @override
+  String get learnResourceTypeArticle => '記事';
+
+  @override
+  String learnVideoDurationShort(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds秒',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnArticleReadTime(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '読了目安 $minutes分',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnSectionWatchAndRead => '見る・読む';
+
+  @override
+  String get learnSectionWatchAndReadSubtitle =>
+      'さらに詳しく知りたいときに開ける短い動画とわかりやすい記事です。';
+
+  @override
+  String get learnArticleNote => 'Mediumが開きます。タップするまで何も読み込まれません。';
+
+  @override
+  String get learnArticleButton => '記事を読む';
+
+  @override
+  String get learnArticleOpenFailed =>
+      '記事を開けませんでした。ブラウザまたはMediumアプリがあるか確認して、もう一度お試しください。';
+
+  @override
+  String get learnArticlePolicyTitle => 'プライバシーポリシーとは何か、証明できないこと';
+
+  @override
+  String get learnArticlePolicySummary =>
+      '書かれた約束は出発点として役立ちますが、アプリの実際の動作までは証明できません。';
+
+  @override
+  String get learnArticlePermissionsTitle => '保護者と先生のためのAndroid権限ガイド';
+
+  @override
+  String get learnArticlePermissionsSummary =>
+      '端末の権限ロックの仕組みと、アプリの目的に合う権限要求の見分け方。';
+
+  @override
+  String get learnArticleThirdPartiesTitle => 'ほかに誰がデータを受け取るのか：広告、分析、外部企業';
+
+  @override
+  String get learnArticleThirdPartiesSummary =>
+      '支援サービス、分析ツール、広告ネットワークが普段のアプリにどう組み込まれるか。';
+
+  @override
+  String get learnArticleEvidenceTitle => 'Enpriveの根拠の読み方';
+
+  @override
+  String get learnArticleEvidenceSummary =>
+      '引用、端末の権限、説明、不明な点をEnpriveがどう分けて示すかを解説します。';
+
+  @override
+  String get learnSectionBehindTheApp => 'アプリ開発の背景';
+
+  @override
+  String get learnArticleBehindTitle => 'なぜEnpriveを作ったのか';
+
+  @override
+  String get learnArticleBehindSummary =>
+      '家庭と教室のために、落ち着いたオフライン優先の設計を選んだ背景を紹介します。';
 }

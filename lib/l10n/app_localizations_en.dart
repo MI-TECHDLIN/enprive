@@ -3215,4 +3215,90 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get learnAskMakerDiagramSemantic =>
       'A three-step guide for asking an app maker a question. Step 1: Start with evidence, point to the exact policy quote or phone permission you saw. Step 2: Ask a clear question, ask who gets data, how long it stays, or how to delete it. Step 3: Review and send yourself, Enprive helps draft it and never sends it for you, keep the reply. A dashed reminder box says: Leave out private child details, do not include a child\'s full name, school, birthday, or photos in your message. Below, Deni holds a receipt beside a note: A company\'s reply is their statement, not proof of what the app sends.';
+
+  @override
+  String get learnResourceTypeVideo => 'Video';
+
+  @override
+  String get learnResourceTypeArticle => 'Article';
+
+  @override
+  String learnVideoDurationShort(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds sec',
+      one: '1 sec',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnArticleReadTime(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes min read',
+      one: '1 min read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnSectionWatchAndRead => 'Watch and read';
+
+  @override
+  String get learnSectionWatchAndReadSubtitle =>
+      'Short videos and plain-language articles you can open when you want to go deeper.';
+
+  @override
+  String get learnArticleNote => 'Opens Medium. Nothing loads until you tap.';
+
+  @override
+  String get learnArticleButton => 'Read the article';
+
+  @override
+  String get learnArticleOpenFailed =>
+      'Could not open the article. Check that you have a browser or the Medium app, then try again.';
+
+  @override
+  String get learnArticlePolicyTitle =>
+      'What a privacy policy is and what it cannot prove';
+
+  @override
+  String get learnArticlePolicySummary =>
+      'Why written promises are a useful starting point, not proof of what an app does.';
+
+  @override
+  String get learnArticlePermissionsTitle =>
+      'Android permissions explained for parents and teachers';
+
+  @override
+  String get learnArticlePermissionsSummary =>
+      'How phone permission locks work and when an access request fits the app.';
+
+  @override
+  String get learnArticleThirdPartiesTitle =>
+      'Who else gets data: ads, analytics and outside companies';
+
+  @override
+  String get learnArticleThirdPartiesSummary =>
+      'How helpers, analytics tools and ad networks plug into everyday apps.';
+
+  @override
+  String get learnArticleEvidenceTitle => 'How to read Enprive\'s evidence';
+
+  @override
+  String get learnArticleEvidenceSummary =>
+      'How Enprive keeps quotes, phone permissions, explanations and unknowns apart.';
+
+  @override
+  String get learnSectionBehindTheApp => 'Behind the app';
+
+  @override
+  String get learnArticleBehindTitle => 'Why I built Enprive';
+
+  @override
+  String get learnArticleBehindSummary =>
+      'The story behind Enprive\'s calm, offline-first approach for families and classrooms.';
 }

@@ -6,6 +6,8 @@ import '../l10n/app_localizations.dart';
 import '../services/platform/hybrid_ai_bridge.dart';
 import '../widgets/deni_animated_mascot.dart';
 import '../widgets/enprive_tactile_button.dart';
+import '../widgets/learn/learn_resource_card.dart';
+import '../widgets/learn/learn_video_card.dart';
 import '../widgets/m3e/enprive_m3e_components.dart';
 import '../widgets/navigation/enprive_navigation_shell.dart';
 import 'learn_lesson_screen.dart';
@@ -23,6 +25,8 @@ class LearnHomeScreen extends StatefulWidget {
   final VoidCallback? onOpenSettings;
   final bool isActiveTab;
   final HybridAiBridge? hybridBridge;
+  final LearnVideoOpener videoOpener;
+  final LearnResourceOpener articleOpener;
 
   const LearnHomeScreen({
     super.key,
@@ -31,6 +35,8 @@ class LearnHomeScreen extends StatefulWidget {
     this.onOpenSettings,
     this.isActiveTab = false,
     this.hybridBridge,
+    this.videoOpener = openLearnVideoExternally,
+    this.articleOpener = openLearnResourceExternally,
   });
 
   @override
@@ -181,6 +187,8 @@ class _LearnHomeScreenState extends State<LearnHomeScreen> {
                                 initialIndex: lessonIndex < 0 ? 0 : lessonIndex,
                                 hybridBridge: _effectiveBridge,
                                 onCheckAppRequested: widget.onCheckAppRequested,
+                                videoOpener: widget.videoOpener,
+                                articleOpener: widget.articleOpener,
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -316,6 +324,38 @@ class _LearnHomeScreenState extends State<LearnHomeScreen> {
                               onPressed: widget.onCheckAppRequested,
                             ),
                           ],
+                        ),
+                      ),
+
+                      const SizedBox(height: 28),
+
+                      // "Behind the app" editorial article card
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          l10n.learnSectionBehindTheApp,
+                          key: const Key('learn_behind_the_app_heading'),
+                          style: m3e.typography.emphasized.titleMedium.copyWith(
+                            color: scheme.onSurface,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      LearnArticleCard(
+                        article: buildBehindTheAppArticle(l10n),
+                        opener: widget.articleOpener,
+                        cardKey: const Key('learn_behind_article_card'),
+                        previewKey: const Key('learn_behind_article_preview'),
+                        kindChipKey: const Key('learn_behind_article_kind_chip'),
+                        metaChipKey: const Key(
+                          'learn_behind_article_read_time_chip',
+                        ),
+                        titleKey: const Key('learn_behind_article_title'),
+                        summaryKey: const Key('learn_behind_article_summary'),
+                        noteKey: const Key('learn_behind_article_note'),
+                        buttonKey: const Key('learn_behind_article_read_btn'),
+                        errorSnackBarKey: const Key(
+                          'learn_behind_article_error_snackbar',
                         ),
                       ),
                     ],
