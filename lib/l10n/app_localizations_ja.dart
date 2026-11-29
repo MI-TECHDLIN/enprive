@@ -2480,4 +2480,152 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get quoteCollapsibleDefaultHeader => 'ポリシーの原文の抜粋';
+
+  @override
+  String get askMakerCardTitle => 'アプリ開発者に質問する';
+
+  @override
+  String get askMakerCardSubtitle =>
+      'Enpriveが見つけたポリシーの正確な引用を使って、丁寧な質問文を下書きします。';
+
+  @override
+  String get askMakerBtnOpen => 'メッセージを書く';
+
+  @override
+  String get askMakerSingleFindingBtn => 'この引用について開発者に質問する';
+
+  @override
+  String get askMakerSheetTitle => 'アプリ開発者に質問する';
+
+  @override
+  String askMakerQuotesUsedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '確認済みの引用 $count 件に基づく',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get askMakerEmailFieldLabel => '開発者のメールアドレス（任意）';
+
+  @override
+  String get askMakerEmailFoundHint => 'プライバシーポリシー本文から見つかりました';
+
+  @override
+  String get askMakerEmailEmptyHint => 'メールアドレスを入力するか、空欄のままメールアプリで指定してください';
+
+  @override
+  String get askMakerSubjectFieldLabel => '件名';
+
+  @override
+  String askMakerDefaultSubject(String appName) {
+    return '$appName のプライバシーに関するご質問';
+  }
+
+  @override
+  String get askMakerBodyFieldLabel => 'メッセージ（どの部分も編集できます）';
+
+  @override
+  String get askMakerResetDraftBtn => '下書きをリセット';
+
+  @override
+  String get askMakerPolishWithCloudBtn => 'クラウドAIで質問を整える';
+
+  @override
+  String get askMakerPolishingStatus => '質問を整えています...';
+
+  @override
+  String get askMakerConsentTitle => 'クラウドAIで質問を整えますか？';
+
+  @override
+  String get askMakerConsentDisclosure =>
+      'クラウドで質問を整えるため、Enpriveはこの1回のリクエストに限り、上に表示された確認済みの引用のみ（個人情報は隠した状態）を送信します。編集内容、メールアドレス、アプリ一覧、端末の権限は送信されません。';
+
+  @override
+  String get askMakerSelfSendNotice =>
+      'Enpriveが代わりにメッセージを送信することはありません。ご自身で確認して送信してください。';
+
+  @override
+  String get askMakerBtnCopy => 'コピー';
+
+  @override
+  String get askMakerBtnShare => '共有';
+
+  @override
+  String get askMakerBtnEmail => 'メールアプリで開く';
+
+  @override
+  String get askMakerCopiedSnack => 'メッセージをクリップボードにコピーしました。';
+
+  @override
+  String get askMakerNoEmailAppSnack =>
+      'この端末にメールアプリが見つかりませんでした。代わりにクリップボードへコピーしました。';
+
+  @override
+  String get askMakerShareUnavailableSnack =>
+      'この端末で共有シートを開けませんでした。代わりにクリップボードへコピーしました。';
+
+  @override
+  String get askMakerCloudFallbackSnack =>
+      'クラウドでの調整を利用できませんでした。オフラインの下書きを保持します。';
+
+  @override
+  String get askMakerReplaceEditsTitle => '編集内容を置き換えますか？';
+
+  @override
+  String get askMakerReplaceEditsBody =>
+      'このメッセージは編集されています。クラウドAIで整えると、正確な引用はそのままに質問文が更新されます。';
+
+  @override
+  String get askMakerReplaceEditsConfirm => '下書きを更新';
+
+  @override
+  String askMakerTemplateGreeting(String appName) {
+    return '$appName ご担当者様';
+  }
+
+  @override
+  String get askMakerTemplateIntro =>
+      '子ども向けに貴社のアプリを確認しており、プライバシーポリシーについていくつか質問がございます。';
+
+  @override
+  String get askMakerTemplateQuotePrefix => 'ポリシーの記載:';
+
+  @override
+  String get askMakerTemplateQuestionPrefix => '質問:';
+
+  @override
+  String get askMakerTemplateClosing =>
+      '保護者や教員が子どものデータの扱いを理解できるよう、ご回答いただけますと幸いです。';
+
+  @override
+  String get askMakerQuestionSharing =>
+      '具体的にどの第三者パートナーがこのデータを受け取りますか？また、子どものアカウントで外部共有や広告識別子をオフにできますか？';
+
+  @override
+  String get askMakerQuestionTracking =>
+      '位置情報へのアクセスをオフにしても子どもはアプリを使えますか？また、位置情報の記録はどのくらいの期間保管されますか？';
+
+  @override
+  String get askMakerQuestionRetention =>
+      '子どもの録音データの保管やモデル学習への利用を拒否できますか？また、保護者や教員が完全な削除を求める方法を教えてください。';
+
+  @override
+  String get askMakerQuestionDataCollection =>
+      'アプリのどの機能にこの情報が必要ですか？また、複数回の利用にわたって子どものプロフィールに紐づけられますか？';
+
+  @override
+  String get askMakerQuestionParentalConsent =>
+      '任意の権限をオフにした場合、主な学習機能や子ども向け機能のうちどれが引き続き利用できますか？';
+
+  @override
+  String get askMakerPhonePermSectionTitle =>
+      '端末の権限に関する質問（この端末で確認、ポリシー本文には記載なし）';
+
+  @override
+  String askMakerPhonePermQuestion(String permissions) {
+    return 'このAndroid端末ではアプリが $permissions を求めていますが、プライバシーポリシーに説明が見当たりませんでした。なぜこの権限が必要ですか？許可しなくても子どもはアプリを使えますか？';
+  }
 }

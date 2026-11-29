@@ -2493,4 +2493,151 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get quoteCollapsibleDefaultHeader => '방침 원문 발췌';
+
+  @override
+  String get askMakerCardTitle => '앱 개발자에게 물어보기';
+
+  @override
+  String get askMakerCardSubtitle =>
+      'Enprive가 찾은 정확한 방침 인용문으로 정중한 문의 메시지를 작성해 드립니다.';
+
+  @override
+  String get askMakerBtnOpen => '메시지 작성';
+
+  @override
+  String get askMakerSingleFindingBtn => '이 인용문에 대해 개발자에게 묻기';
+
+  @override
+  String get askMakerSheetTitle => '앱 개발자에게 물어보기';
+
+  @override
+  String askMakerQuotesUsedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '확인된 인용문 $count개 기준',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get askMakerEmailFieldLabel => '개발자 이메일 (선택)';
+
+  @override
+  String get askMakerEmailFoundHint => '개인정보 처리방침에서 찾음';
+
+  @override
+  String get askMakerEmailEmptyHint => '이메일 주소를 입력하거나 비워 두고 이메일 앱에서 선택하세요';
+
+  @override
+  String get askMakerSubjectFieldLabel => '제목';
+
+  @override
+  String askMakerDefaultSubject(String appName) {
+    return '$appName 개인정보 처리방침 문의';
+  }
+
+  @override
+  String get askMakerBodyFieldLabel => '메시지 (어느 부분이든 수정할 수 있습니다)';
+
+  @override
+  String get askMakerResetDraftBtn => '초안 초기화';
+
+  @override
+  String get askMakerPolishWithCloudBtn => '클라우드 AI로 질문 다듬기';
+
+  @override
+  String get askMakerPolishingStatus => '질문을 다듬는 중...';
+
+  @override
+  String get askMakerConsentTitle => '클라우드 AI로 질문을 다듬을까요?';
+
+  @override
+  String get askMakerConsentDisclosure =>
+      '클라우드에서 질문을 다듬기 위해 Enprive는 이번 한 번의 요청에만 위에 표시된 확인된 방침 인용문(개인정보 가림 처리)만 전송합니다. 수정한 내용, 이메일 주소, 앱 목록, 휴대폰 권한은 절대 전송되지 않습니다.';
+
+  @override
+  String get askMakerSelfSendNotice =>
+      'Enprive는 대신 메시지를 보내지 않습니다. 직접 확인한 뒤 보내세요.';
+
+  @override
+  String get askMakerBtnCopy => '복사';
+
+  @override
+  String get askMakerBtnShare => '공유';
+
+  @override
+  String get askMakerBtnEmail => '이메일 앱에서 열기';
+
+  @override
+  String get askMakerCopiedSnack => '메시지를 클립보드에 복사했습니다.';
+
+  @override
+  String get askMakerNoEmailAppSnack =>
+      '이 휴대폰에서 이메일 앱을 찾지 못했습니다. 대신 메시지를 클립보드에 복사했습니다.';
+
+  @override
+  String get askMakerShareUnavailableSnack =>
+      '이 휴대폰에서 공유 창을 열지 못했습니다. 대신 메시지를 클립보드에 복사했습니다.';
+
+  @override
+  String get askMakerCloudFallbackSnack => '클라우드 다듬기를 사용할 수 없어 오프라인 초안을 유지합니다.';
+
+  @override
+  String get askMakerReplaceEditsTitle => '수정한 내용을 바꿀까요?';
+
+  @override
+  String get askMakerReplaceEditsBody =>
+      '메시지를 직접 수정하셨습니다. 클라우드 AI로 다듬으면 정확한 방침 인용문은 유지한 채 질문 문장만 업데이트됩니다.';
+
+  @override
+  String get askMakerReplaceEditsConfirm => '초안 업데이트';
+
+  @override
+  String askMakerTemplateGreeting(String appName) {
+    return '$appName 팀 안녕하세요,';
+  }
+
+  @override
+  String get askMakerTemplateIntro =>
+      '아이를 위해 귀사의 앱을 검토하고 있으며 개인정보 처리방침에 대해 몇 가지 문의드립니다.';
+
+  @override
+  String get askMakerTemplateQuotePrefix => '방침 내용:';
+
+  @override
+  String get askMakerTemplateQuestionPrefix => '질문:';
+
+  @override
+  String get askMakerTemplateClosing =>
+      '부모와 교사가 아동의 데이터 처리 방식을 이해할 수 있도록 도와주셔서 감사합니다.';
+
+  @override
+  String get askMakerQuestionSharing =>
+      '구체적으로 어떤 제3자 파트너가 이 데이터를 받으며, 아동 계정에서 외부 공유나 광고 식별자를 끌 수 있나요?';
+
+  @override
+  String get askMakerQuestionTracking =>
+      '위치 권한을 꺼도 아이가 앱을 사용할 수 있나요? 그리고 위치 기록은 얼마나 오래 보관되나요?';
+
+  @override
+  String get askMakerQuestionRetention =>
+      '아이의 녹음 내용이 보관되거나 모델 학습에 사용되지 않도록 거부할 수 있나요? 부모나 교사가 완전 삭제를 요청하는 방법도 알려주세요.';
+
+  @override
+  String get askMakerQuestionDataCollection =>
+      '앱의 어떤 기능에 이 정보가 필요하며, 여러 세션에 걸쳐 아이의 프로필과 연결되나요?';
+
+  @override
+  String get askMakerQuestionParentalConsent =>
+      '선택 권한을 끄면 핵심 학습 기능이나 아동용 기능 중 어떤 기능이 계속 작동하나요?';
+
+  @override
+  String get askMakerPhonePermSectionTitle =>
+      '휴대폰 권한 문의 (이 휴대폰에서 확인됨, 방침 본문에 없음)';
+
+  @override
+  String askMakerPhonePermQuestion(String permissions) {
+    return '이 Android 휴대폰에서 앱이 $permissions 권한을 요청하지만 개인정보 처리방침에서는 설명을 찾지 못했습니다. 이 권한을 요청하는 이유가 무엇이며, 허용하지 않아도 아이가 앱을 사용할 수 있나요?';
+  }
 }

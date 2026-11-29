@@ -27,6 +27,7 @@ import '../widgets/enprive_tactile_button.dart';
 import '../widgets/installed_app_picker_sheet.dart';
 import '../widgets/intake/unified_policy_intake_sheet.dart';
 import '../widgets/m3e/enprive_m3e_components.dart';
+import '../widgets/review/ask_app_maker_sheet.dart';
 import '../widgets/review/enprive_finding_row.dart';
 import '../widgets/review/enprive_linked_app_section.dart';
 import '../widgets/review/evidence_category_style.dart';
@@ -801,7 +802,24 @@ class _ReviewResultScreenState extends State<ReviewResultScreen> {
               : null,
           snapshotDigest: receipt.snapshotDigest,
           onAskDeni: () => _openFindingDetails(finding),
+          onAskAppMaker: finding.isSourceMatched
+              ? () => _openAskAppMakerSheet(receipt, focusFinding: finding)
+              : null,
         ),
+      ),
+    );
+  }
+
+  void _openAskAppMakerSheet(
+    PolicyReviewReceipt receipt, {
+    VerifiedFinding? focusFinding,
+  }) {
+    unawaited(
+      AskAppMakerSheet.show(
+        context,
+        receipt: receipt,
+        coordinator: widget.coordinator,
+        focusFinding: focusFinding,
       ),
     );
   }
@@ -2008,6 +2026,15 @@ class _ReviewResultScreenState extends State<ReviewResultScreen> {
                                   unawaited(_enhanceSummaryWithCloud(l10n)),
                               onOpenFinding: _openFindingById,
                             ),
+                            if (receipt.sourceMatchedCount > 0) ...[
+                              const SizedBox(height: 16),
+                              AskAppMakerActionCard(
+                                key: const Key('review_result_ask_maker_card'),
+                                verifiedQuoteCount: receipt.sourceMatchedCount,
+                                onPressed: () =>
+                                    _openAskAppMakerSheet(receipt),
+                              ),
+                            ],
                             const SizedBox(height: 22),
 
                             if (_isAttachingPolicy) ...[
