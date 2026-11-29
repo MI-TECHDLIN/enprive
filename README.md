@@ -59,6 +59,9 @@ Enprive keeps four kinds of information apart so you can always see where a stat
 - **Link an app and a policy from either direction.** Enprive looks for name or App ID clues and warns you when a policy may belong to a different app. Text and web links never prove who owns a policy.
 - **Ask Deni and listen aloud.** Read on screen, listen offline with your phone's voice, or choose an expressive cloud voice for a single check after giving consent.
 - **Save receipts only when you choose.** Saved reviews live in a local SQLite database on your phone (`enprive_receipts.db`).
+- **Something changed? Enprive tells you.** Apps change quietly with updates, and privacy problems usually arrive that way, not on install day. Once you save a check for an app on your phone, Enprive keeps watch about once a day and whenever you open it. If an update asks for something new like Location, Camera, or Microphone, you hear about it in plain words the day it appears, with a before and now view and one tap to check the app again. It all stays on your phone, with no account and nothing sent anywhere.
+
+  <img src="docs/images/enprive-change-alerts.webp" alt="Enprive asks: Get a quiet alert if this app changes?" width="280">
 - **Learn offline with 8 illustrated lessons**: privacy policies, Android permissions, ads and third parties, reading Enprive's evidence, data collection, retention and deletion, unclear policies, and safe-sharing habits for kids.
 - **Quick Settings Companion.** Add the **Enprive Check** tile to Android Quick Settings to check the app on screen when a permission prompt appears.
 
