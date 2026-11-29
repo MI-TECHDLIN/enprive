@@ -260,6 +260,12 @@ object AppPackageInspector {
     private val specByPermission: Map<String, SensitivePermissionSpec> =
         SENSITIVE_PERMISSION_SPECS.associateBy { it.permission }
 
+    fun specForPermission(permission: String): SensitivePermissionSpec? =
+        specByPermission[permission]
+
+    fun isSensitivePermission(permission: String): Boolean =
+        specByPermission.containsKey(permission)
+
     fun listLaunchableApps(context: Context): List<Map<String, Any>> {
         val pm = context.packageManager
         val mainIntent = Intent(Intent.ACTION_MAIN, null).apply {
@@ -336,7 +342,7 @@ object AppPackageInspector {
     fun inspectRawPermissionSnapshot(
         packageManager: PackageManager,
         packageName: String,
-    ): Map<String, Any>? {
+    ): Map<String, Any?>? {
         if (!CompanionContract.isValidAndroidPackageName(packageName)) return null
         val pkgInfo = getPackageInfoWithPermissions(packageManager, packageName) ?: return null
         val appName = pkgInfo.applicationInfo?.loadLabel(packageManager)?.toString() ?: packageName
@@ -350,9 +356,18 @@ object AppPackageInspector {
             }
         }
 
+        val versionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            pkgInfo.longVersionCode
+        } else {
+            @Suppress("DEPRECATION")
+            pkgInfo.versionCode.toLong()
+        }
+
         return mapOf(
             "packageName" to packageName,
             "appName" to appName,
+            "versionName" to pkgInfo.versionName,
+            "versionCode" to versionCode,
             "requestedPermissions" to requested,
             "grantedPermissions" to granted,
         )

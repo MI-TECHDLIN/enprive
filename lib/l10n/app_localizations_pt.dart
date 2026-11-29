@@ -2816,4 +2816,158 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get learnVideoOpenFailed =>
       'Não foi possível abrir o vídeo. Verifique se você tem um navegador ou o app do YouTube e tente de novo.';
+
+  @override
+  String get watchAppsSettingTitle =>
+      'Observar mudanças nos apps que verifiquei';
+
+  @override
+  String get watchAppsSettingSubtitle =>
+      'Verifica os apps salvos neste telefone cerca de uma vez por dia e ao abrir o Enprive, avisando quando uma atualização pedir novas permissões.';
+
+  @override
+  String get watchAppsNotifPrimeTitle =>
+      'Receber um aviso tranquilo se este app mudar?';
+
+  @override
+  String get watchAppsNotifPrimeBody =>
+      'O Enprive pode verificar seus apps salvos neste telefone cerca de uma vez por dia e avisar se uma atualização pedir uma nova permissão como Localização, Câmera ou Microfone. Nada sai do seu telefone.';
+
+  @override
+  String get watchAppsNotifPrimeAllowBtn => 'Ativar avisos';
+
+  @override
+  String get watchAppsNotifPrimeSkipBtn => 'Manter só avisos no app';
+
+  @override
+  String get changeAlertNotifChannelName => 'Mudanças de permissões de apps';
+
+  @override
+  String get changeAlertNotifChannelDesc =>
+      'Avisos quando um app salvo neste telefone pede uma nova permissão sensível';
+
+  @override
+  String changeAlertNotifTitle(String appName) {
+    return 'Permissões de $appName mudaram';
+  }
+
+  @override
+  String changeAlertNotifSingleAskedBody(
+    String appName,
+    String permissionName,
+  ) {
+    return '$appName agora pede $permissionName. Analisar?';
+  }
+
+  @override
+  String changeAlertNotifSingleAllowedBody(
+    String permissionName,
+    String appName,
+  ) {
+    return '$permissionName agora está permitido para $appName. Analisar?';
+  }
+
+  @override
+  String changeAlertNotifMultipleBody(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return '$appName agora pede $count novas permissões, incluindo $permissionName. Analisar?';
+  }
+
+  @override
+  String changeAlertBannerTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count apps verificados mudaram neste telefone',
+      one: '1 app verificado mudou neste telefone',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String changeAlertBannerSingleAsked(String appName, String permissionName) {
+    return '$appName agora pede $permissionName.';
+  }
+
+  @override
+  String changeAlertBannerSingleAllowed(String permissionName, String appName) {
+    return '$permissionName agora está permitido para $appName.';
+  }
+
+  @override
+  String changeAlertBannerMultiple(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return '$appName tem $count mudanças de permissão, incluindo $permissionName.';
+  }
+
+  @override
+  String get changeAlertCardChip => 'Permissões mudaram';
+
+  @override
+  String get changeAlertBtnViewChanges => 'O que mudou';
+
+  @override
+  String whatChangedSheetTitle(String appName) {
+    return 'O que mudou em $appName';
+  }
+
+  @override
+  String whatChangedVersionLine(String oldVersion, String newVersion) {
+    return 'Atualizado de $oldVersion para $newVersion';
+  }
+
+  @override
+  String get whatChangedBeforeLabel => 'Quando você salvou esta verificação';
+
+  @override
+  String get whatChangedNowLabel => 'Agora neste telefone';
+
+  @override
+  String get whatChangedStateNotRequested => 'Não pedido pelo app';
+
+  @override
+  String get whatChangedStateRequestedNotAllowed =>
+      'Pedido pelo app (atualmente não permitido)';
+
+  @override
+  String get whatChangedStateAllowed => 'Permitido neste telefone';
+
+  @override
+  String get whatChangedWhatItAllowsLabel => 'O que esta permissão permite';
+
+  @override
+  String whatChangedNewPermissionHeader(String permissionName) {
+    return 'Nova permissão: $permissionName';
+  }
+
+  @override
+  String whatChangedNewlyAllowedHeader(String permissionName) {
+    return 'Permitida agora: $permissionName';
+  }
+
+  @override
+  String whatChangedRemovedNote(String permissions) {
+    return 'Não é mais pedido por este app: $permissions';
+  }
+
+  @override
+  String get whatChangedCalibratedNotice =>
+      'Seu telefone mostra se esta permissão foi pedida ou permitida. Isso não prova se o app realmente acessou ou enviou dados.';
+
+  @override
+  String get whatChangedBtnReviewApp => 'Analisar este app';
+
+  @override
+  String get whatChangedBtnMarkSeen => 'Marcar como visto';
+
+  @override
+  String whatChangedMarkedSeenSnack(String appName) {
+    return 'Referência salva atualizada para $appName.';
+  }
 }

@@ -2660,4 +2660,153 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get learnVideoOpenFailed =>
       '동영상을 열 수 없습니다. 브라우저나 YouTube 앱이 있는지 확인하고 다시 시도하세요.';
+
+  @override
+  String get watchAppsSettingTitle => '확인한 앱의 변경 사항 지켜보기';
+
+  @override
+  String get watchAppsSettingSubtitle =>
+      '저장한 앱을 하루에 한 번 정도와 Enprive를 열 때 이 휴대폰에서 확인해, 업데이트로 새 권한이 추가되면 알려 드립니다.';
+
+  @override
+  String get watchAppsNotifPrimeTitle => '이 앱이 바뀌면 조용히 알려 드릴까요?';
+
+  @override
+  String get watchAppsNotifPrimeBody =>
+      'Enprive가 이 휴대폰에 저장한 앱을 하루에 한 번 정도 확인하고, 업데이트로 위치, 카메라, 마이크 같은 새 권한을 요청하면 알려 드립니다. 어떤 정보도 휴대폰 밖으로 나가지 않습니다.';
+
+  @override
+  String get watchAppsNotifPrimeAllowBtn => '알림 켜기';
+
+  @override
+  String get watchAppsNotifPrimeSkipBtn => '앱 안 알림만 받기';
+
+  @override
+  String get changeAlertNotifChannelName => '앱 권한 변경';
+
+  @override
+  String get changeAlertNotifChannelDesc => '이 휴대폰에 저장된 앱이 새 민감 권한을 요청할 때 알림';
+
+  @override
+  String changeAlertNotifTitle(String appName) {
+    return '$appName 권한이 바뀌었어요';
+  }
+
+  @override
+  String changeAlertNotifSingleAskedBody(
+    String appName,
+    String permissionName,
+  ) {
+    return '$appName이(가) 이제 $permissionName 권한을 요청해요. 검토할까요?';
+  }
+
+  @override
+  String changeAlertNotifSingleAllowedBody(
+    String permissionName,
+    String appName,
+  ) {
+    return '$appName에 $permissionName 권한이 허용되었어요. 검토할까요?';
+  }
+
+  @override
+  String changeAlertNotifMultipleBody(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return '$appName이(가) $permissionName을(를) 포함해 새 권한 $count개를 요청해요. 검토할까요?';
+  }
+
+  @override
+  String changeAlertBannerTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '이 휴대폰에서 확인한 앱 $count개가 바뀌었어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String changeAlertBannerSingleAsked(String appName, String permissionName) {
+    return '$appName이(가) 이제 $permissionName 권한을 요청해요.';
+  }
+
+  @override
+  String changeAlertBannerSingleAllowed(String permissionName, String appName) {
+    return '$appName에 $permissionName 권한이 허용되었어요.';
+  }
+
+  @override
+  String changeAlertBannerMultiple(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return '$appName에 $permissionName을(를) 포함해 권한 변경 $count건이 있어요.';
+  }
+
+  @override
+  String get changeAlertCardChip => '권한 변경됨';
+
+  @override
+  String get changeAlertBtnViewChanges => '무엇이 바뀌었나요';
+
+  @override
+  String whatChangedSheetTitle(String appName) {
+    return '$appName에서 바뀐 내용';
+  }
+
+  @override
+  String whatChangedVersionLine(String oldVersion, String newVersion) {
+    return '$oldVersion에서 $newVersion(으)로 업데이트됨';
+  }
+
+  @override
+  String get whatChangedBeforeLabel => '이 확인을 저장했을 때';
+
+  @override
+  String get whatChangedNowLabel => '지금 이 휴대폰에서';
+
+  @override
+  String get whatChangedStateNotRequested => '앱이 요청하지 않음';
+
+  @override
+  String get whatChangedStateRequestedNotAllowed => '앱이 요청함 (현재 허용되지 않음)';
+
+  @override
+  String get whatChangedStateAllowed => '이 휴대폰에서 허용됨';
+
+  @override
+  String get whatChangedWhatItAllowsLabel => '이 권한이 허용하는 기능';
+
+  @override
+  String whatChangedNewPermissionHeader(String permissionName) {
+    return '새 권한: $permissionName';
+  }
+
+  @override
+  String whatChangedNewlyAllowedHeader(String permissionName) {
+    return '새로 허용됨: $permissionName';
+  }
+
+  @override
+  String whatChangedRemovedNote(String permissions) {
+    return '이 앱이 더 이상 요청하지 않는 권한: $permissions';
+  }
+
+  @override
+  String get whatChangedCalibratedNotice =>
+      '휴대폰은 이 권한이 요청되거나 허용되었는지만 보여 줍니다. 앱이 실제로 데이터를 읽거나 보냈다는 증거는 아닙니다.';
+
+  @override
+  String get whatChangedBtnReviewApp => '이 앱 검토하기';
+
+  @override
+  String get whatChangedBtnMarkSeen => '확인함으로 표시';
+
+  @override
+  String whatChangedMarkedSeenSnack(String appName) {
+    return '$appName의 저장된 기준을 업데이트했어요.';
+  }
 }

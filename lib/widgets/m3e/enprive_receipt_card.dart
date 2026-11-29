@@ -31,6 +31,8 @@ class EnpriveReceiptCard extends StatelessWidget {
   final String? verifiedLabel;
   final String? deviceObservedLabel;
   final BorderRadius borderRadius;
+  final bool hasPermissionChange;
+  final String? permissionChangeBadgeLabel;
 
   const EnpriveReceiptCard({
     super.key,
@@ -45,6 +47,8 @@ class EnpriveReceiptCard extends StatelessWidget {
     this.verifiedLabel,
     this.deviceObservedLabel,
     this.borderRadius = const BorderRadius.all(Radius.circular(24)),
+    this.hasPermissionChange = false,
+    this.permissionChangeBadgeLabel,
   });
 
   /// Key of the overflow menu button.
@@ -122,10 +126,23 @@ class EnpriveReceiptCard extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: 10),
-                EnpriveStateChip(
-                  state: receipt.overallState,
-                  label: stateBadgeLabel,
-                  dense: true,
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    EnpriveStateChip(
+                      state: receipt.overallState,
+                      label: stateBadgeLabel,
+                      dense: true,
+                    ),
+                    if (hasPermissionChange)
+                      _PermissionChangeChip(
+                        label:
+                            permissionChangeBadgeLabel ??
+                            l10n.changeAlertCardChip,
+                      ),
+                  ],
                 ),
               ],
             ),
@@ -189,6 +206,44 @@ class EnpriveReceiptCard extends StatelessWidget {
           ? null
           : {CustomSemanticsAction(label: deleteTooltip): onDelete!},
       child: card,
+    );
+  }
+}
+
+class _PermissionChangeChip extends StatelessWidget {
+  final String label;
+
+  const _PermissionChangeChip({required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    final m3e = EnpriveM3ETheme.of(context);
+    final amber = context.enpriveSemantics.reviewRecommended;
+
+    return Container(
+      key: const Key('receipt_card_permission_change_chip'),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: amber.background,
+        borderRadius: BorderRadius.circular(EnpriveRadii.chip),
+        border: Border.all(color: amber.foreground.withValues(alpha: 0.25)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(LucideIcons.triangleAlert, size: 13, color: amber.foreground),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              label,
+              style: m3e.typeScale.labelSmall.copyWith(
+                color: amber.foreground,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

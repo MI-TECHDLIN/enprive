@@ -2847,4 +2847,160 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get learnVideoOpenFailed =>
       'Не удалось открыть видео. Проверьте, что есть браузер или приложение YouTube, и попробуйте ещё раз.';
+
+  @override
+  String get watchAppsSettingTitle =>
+      'Следить за изменениями проверенных приложений';
+
+  @override
+  String get watchAppsSettingSubtitle =>
+      'Проверять сохранённые приложения на этом телефоне примерно раз в день и при открытии Enprive, и сообщать, если обновление запросит новые разрешения.';
+
+  @override
+  String get watchAppsNotifPrimeTitle =>
+      'Получать тихое уведомление, если это приложение изменится?';
+
+  @override
+  String get watchAppsNotifPrimeBody =>
+      'Enprive может проверять сохранённые приложения на этом телефоне примерно раз в день и сообщать, если обновление запросит новое разрешение, например геолокацию, камеру или микрофон. Ничего не покидает ваш телефон.';
+
+  @override
+  String get watchAppsNotifPrimeAllowBtn => 'Включить уведомления';
+
+  @override
+  String get watchAppsNotifPrimeSkipBtn => 'Только уведомления в приложении';
+
+  @override
+  String get changeAlertNotifChannelName => 'Изменения разрешений приложений';
+
+  @override
+  String get changeAlertNotifChannelDesc =>
+      'Уведомления, когда сохранённое приложение на этом телефоне запрашивает новое важное разрешение';
+
+  @override
+  String changeAlertNotifTitle(String appName) {
+    return 'Разрешения $appName изменились';
+  }
+
+  @override
+  String changeAlertNotifSingleAskedBody(
+    String appName,
+    String permissionName,
+  ) {
+    return '$appName теперь запрашивает: $permissionName. Проверить?';
+  }
+
+  @override
+  String changeAlertNotifSingleAllowedBody(
+    String permissionName,
+    String appName,
+  ) {
+    return 'Для $appName теперь разрешено: $permissionName. Проверить?';
+  }
+
+  @override
+  String changeAlertNotifMultipleBody(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return '$appName теперь запрашивает $count новых разрешений, включая $permissionName. Проверить?';
+  }
+
+  @override
+  String changeAlertBannerTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Изменились $count проверенных приложений на этом телефоне',
+      many: 'Изменились $count проверенных приложений на этом телефоне',
+      few: 'Изменились $count проверенных приложения на этом телефоне',
+      one: 'Изменилось $count проверенное приложение на этом телефоне',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String changeAlertBannerSingleAsked(String appName, String permissionName) {
+    return '$appName теперь запрашивает: $permissionName.';
+  }
+
+  @override
+  String changeAlertBannerSingleAllowed(String permissionName, String appName) {
+    return 'Для $appName теперь разрешено: $permissionName.';
+  }
+
+  @override
+  String changeAlertBannerMultiple(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return 'У $appName $count изменений разрешений, включая $permissionName.';
+  }
+
+  @override
+  String get changeAlertCardChip => 'Разрешения изменились';
+
+  @override
+  String get changeAlertBtnViewChanges => 'Что изменилось';
+
+  @override
+  String whatChangedSheetTitle(String appName) {
+    return 'Что изменилось в $appName';
+  }
+
+  @override
+  String whatChangedVersionLine(String oldVersion, String newVersion) {
+    return 'Обновлено с $oldVersion до $newVersion';
+  }
+
+  @override
+  String get whatChangedBeforeLabel => 'Когда вы сохранили проверку';
+
+  @override
+  String get whatChangedNowLabel => 'Сейчас на этом телефоне';
+
+  @override
+  String get whatChangedStateNotRequested => 'Приложение не запрашивало';
+
+  @override
+  String get whatChangedStateRequestedNotAllowed =>
+      'Запрашивается приложением (сейчас запрещено)';
+
+  @override
+  String get whatChangedStateAllowed => 'Разрешено на этом телефоне';
+
+  @override
+  String get whatChangedWhatItAllowsLabel => 'Что даёт это разрешение';
+
+  @override
+  String whatChangedNewPermissionHeader(String permissionName) {
+    return 'Новое разрешение: $permissionName';
+  }
+
+  @override
+  String whatChangedNewlyAllowedHeader(String permissionName) {
+    return 'Теперь разрешено: $permissionName';
+  }
+
+  @override
+  String whatChangedRemovedNote(String permissions) {
+    return 'Больше не запрашивается этим приложением: $permissions';
+  }
+
+  @override
+  String get whatChangedCalibratedNotice =>
+      'Телефон показывает, запрошено ли это разрешение или выдано. Это не доказывает, что приложение действительно читало или отправляло данные.';
+
+  @override
+  String get whatChangedBtnReviewApp => 'Проверить это приложение';
+
+  @override
+  String get whatChangedBtnMarkSeen => 'Отметить просмотренным';
+
+  @override
+  String whatChangedMarkedSeenSnack(String appName) {
+    return 'Сохранённое состояние для $appName обновлено.';
+  }
 }

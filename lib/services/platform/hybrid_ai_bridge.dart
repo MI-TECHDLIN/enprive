@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
+
 import 'package:flutter/services.dart';
 
 /// Raised when an AI generation or platform call is cancelled (user action,
@@ -22,13 +23,7 @@ class HybridOperationCancelledException implements Exception {
       'HybridOperationCancelledException($requestId, timeout=$isTimeout): $message';
 }
 
-enum HybridStatus {
-  success,
-  unavailable,
-  unsupported,
-  busy,
-  failed,
-}
+enum HybridStatus { success, unavailable, unsupported, busy, failed }
 
 enum ModelDownloadStatus {
   unavailable,
@@ -147,10 +142,12 @@ class HybridAnalysisResult {
       requestId: map['requestId'] as String? ?? '',
       status: _parseStatus(map['status'] as String?),
       inferenceSource: map['inferenceSource'] as String? ?? 'UNKNOWN',
-      structuredOutput: (map['structuredOutput'] as Map?)?.cast<String, dynamic>(),
+      structuredOutput: (map['structuredOutput'] as Map?)
+          ?.cast<String, dynamic>(),
       thoughtSummary: rawThought?.isNotEmpty == true ? rawThought : null,
       thoughtSignature: rawSignature?.isNotEmpty == true ? rawSignature : null,
-      thoughtSignatures: (map['thoughtSignatures'] as List?)
+      thoughtSignatures:
+          (map['thoughtSignatures'] as List?)
               ?.map((e) => e.toString().trim())
               .where((e) => e.isNotEmpty)
               .toList(growable: false) ??
@@ -314,6 +311,8 @@ class HybridAiBridge {
   static final Set<StreamController<IncomingIntentPayload>>
   _incomingIntentListeners = {};
   static final Set<StreamController<VoicePlaybackEvent>> _voiceListeners = {};
+  static final Set<StreamController<String>> _changeAlertOpenListeners = {};
+  static final Set<StreamController<String>> _watchedAppChangedListeners = {};
   static bool _handlerBound = false;
 
   final LinkedHashMap<String, Uint8List?> _appIconCache =
@@ -326,6 +325,10 @@ class HybridAiBridge {
       StreamController<IncomingIntentPayload>.broadcast();
   final StreamController<VoicePlaybackEvent> _voiceEventsController =
       StreamController<VoicePlaybackEvent>.broadcast();
+  final StreamController<String> _changeAlertOpensController =
+      StreamController<String>.broadcast();
+  final StreamController<String> _watchedAppChangedController =
+      StreamController<String>.broadcast();
 
   Stream<AnalysisStreamEvent> get analysisEvents {
     _nativeListeners.add(_analysisEventsController);
@@ -343,6 +346,18 @@ class HybridAiBridge {
     _voiceListeners.add(_voiceEventsController);
     _ensureHandlerBound();
     return _voiceEventsController.stream;
+  }
+
+  Stream<String> get changeAlertOpens {
+    _changeAlertOpenListeners.add(_changeAlertOpensController);
+    _ensureHandlerBound();
+    return _changeAlertOpensController.stream;
+  }
+
+  Stream<String> get watchedAppChanges {
+    _watchedAppChangedListeners.add(_watchedAppChangedController);
+    _ensureHandlerBound();
+    return _watchedAppChangedController.stream;
   }
 
   void emitProcessEvent(AnalysisStreamEvent event) {
@@ -388,6 +403,30 @@ class HybridAiBridge {
             for (final controller in List.of(_voiceListeners)) {
               if (!controller.isClosed) {
                 controller.add(event);
+              }
+            }
+          }
+        } else if (call.method == 'onOpenChangeAlert') {
+          final args = call.arguments;
+          final pkg = args is Map
+              ? (args['packageName'] as String?)?.trim()
+              : null;
+          if (pkg != null && pkg.isNotEmpty) {
+            for (final controller in List.of(_changeAlertOpenListeners)) {
+              if (!controller.isClosed) {
+                controller.add(pkg);
+              }
+            }
+          }
+        } else if (call.method == 'onWatchedAppChanged') {
+          final args = call.arguments;
+          final pkg = args is Map
+              ? (args['packageName'] as String?)?.trim()
+              : null;
+          if (pkg != null && pkg.isNotEmpty) {
+            for (final controller in List.of(_watchedAppChangedListeners)) {
+              if (!controller.isClosed) {
+                controller.add(pkg);
               }
             }
           }
@@ -876,6 +915,29 @@ class HybridAiBridge {
     return AppPermissionSnapshot.fromMap(map);
   }
 
+  /// Syncs locally watched app baselines, enabled toggle, and localized
+  /// notification copy to the native Kotlin monitor and JobScheduler (`JOB_ID = 49102`).
+  /// Privacy guardrail: stays 100% on-device.
+  Future<bool> syncWatchedApps({
+    required bool enabled,
+    required List<Map<String, dynamic>> baselines,
+    Map<String, String>? templates,
+  }) async {
+    _ensureHandlerBound();
+    try {
+      final res = await _channel.invokeMethod<bool>('syncWatchedApps', {
+        'enabled': enabled,
+        'baselines': baselines,
+        'templates': ?templates,
+      });
+      return res ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
   /// Opens Android's native share chooser (`ACTION_SEND`, `text/plain`) with
   /// [subject] and [text]. Never sends anything automatically.
   Future<bool> sharePlainText({
@@ -898,6 +960,82 @@ class HybridAiBridge {
       return false;
     } on MissingPluginException {
       return false;
+    }
+  }
+
+  /// Cancels any active permission-change notification for [packageName] (or
+  /// all notifications when [packageName] is null) and clears its dedup state.
+  Future<bool> cancelWatchedAppNotification({String? packageName}) async {
+    try {
+      final res = await _channel.invokeMethod<bool>(
+        'cancelWatchedAppNotification',
+        {'packageName': ?packageName},
+      );
+      return res ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
+  /// Checks whether Android notifications are currently allowed for Enprive.
+  Future<NotificationPermissionStatus> getNotificationPermissionStatus() async {
+    try {
+      final res = await _channel.invokeMethod<Map>(
+        'getNotificationPermissionStatus',
+      );
+      if (res == null) {
+        return const NotificationPermissionStatus(
+          granted: false,
+          requiresRuntimePermission: false,
+          canPost: false,
+        );
+      }
+      return NotificationPermissionStatus.fromMap(res);
+    } on PlatformException {
+      return const NotificationPermissionStatus(
+        granted: false,
+        requiresRuntimePermission: false,
+        canPost: false,
+      );
+    } on MissingPluginException {
+      return const NotificationPermissionStatus(
+        granted: false,
+        requiresRuntimePermission: false,
+        canPost: false,
+      );
+    }
+  }
+
+  /// Requests Android 13+ `POST_NOTIFICATIONS` runtime permission.
+  Future<bool> requestNotificationPermission() async {
+    try {
+      final res = await _channel.invokeMethod<bool>(
+        'requestNotificationPermission',
+      );
+      return res ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
+  /// Retrieves any pending package name from a tapped permission-change
+  /// notification that launched or resumed Enprive.
+  Future<String?> getInitialChangeAlertPackage() async {
+    _ensureHandlerBound();
+    try {
+      final res = await _channel.invokeMethod<String>(
+        'getInitialChangeAlertPackage',
+      );
+      if (res == null || res.trim().isEmpty) return null;
+      return res.trim();
+    } on PlatformException {
+      return null;
+    } on MissingPluginException {
+      return null;
     }
   }
 
@@ -929,11 +1067,28 @@ class HybridAiBridge {
   }
 }
 
-enum EmailComposeOutcome {
-  launched,
-  noEmailApp,
-  failed,
+class NotificationPermissionStatus {
+  final bool granted;
+  final bool requiresRuntimePermission;
+  final bool canPost;
+
+  const NotificationPermissionStatus({
+    required this.granted,
+    required this.requiresRuntimePermission,
+    required this.canPost,
+  });
+
+  factory NotificationPermissionStatus.fromMap(Map<dynamic, dynamic> map) {
+    return NotificationPermissionStatus(
+      granted: map['granted'] as bool? ?? false,
+      requiresRuntimePermission:
+          map['requiresRuntimePermission'] as bool? ?? false,
+      canPost: map['canPost'] as bool? ?? false,
+    );
+  }
 }
+
+enum EmailComposeOutcome { launched, noEmailApp, failed }
 
 class InstalledAppEntry {
   final String packageName;
@@ -964,26 +1119,37 @@ class AppPermissionSnapshot {
   final String appName;
   final List<String> requestedPermissions;
   final List<String> grantedPermissions;
+  final String? versionName;
+  final int? versionCode;
 
   const AppPermissionSnapshot({
     required this.packageName,
     required this.appName,
     required this.requestedPermissions,
     required this.grantedPermissions,
+    this.versionName,
+    this.versionCode,
   });
 
   factory AppPermissionSnapshot.fromMap(Map<dynamic, dynamic> map) {
+    final rawVersionName = (map['versionName'] as String?)?.trim();
     return AppPermissionSnapshot(
       packageName: map['packageName'] as String? ?? '',
       appName: map['appName'] as String? ?? '',
-      requestedPermissions: (map['requestedPermissions'] as List?)
+      requestedPermissions:
+          (map['requestedPermissions'] as List?)
               ?.map((e) => e.toString())
               .toList(growable: false) ??
           const [],
-      grantedPermissions: (map['grantedPermissions'] as List?)
+      grantedPermissions:
+          (map['grantedPermissions'] as List?)
               ?.map((e) => e.toString())
               .toList(growable: false) ??
           const [],
+      versionName: (rawVersionName != null && rawVersionName.isNotEmpty)
+          ? rawVersionName
+          : null,
+      versionCode: (map['versionCode'] as num?)?.toInt(),
     );
   }
 
@@ -992,11 +1158,13 @@ class AppPermissionSnapshot {
       requestedPermissions.contains(permission);
 
   Map<String, dynamic> toJson() => {
-        'packageName': packageName,
-        'appName': appName,
-        'requestedPermissions': requestedPermissions,
-        'grantedPermissions': grantedPermissions,
-      };
+    'packageName': packageName,
+    'appName': appName,
+    'requestedPermissions': requestedPermissions,
+    'grantedPermissions': grantedPermissions,
+    if (versionName != null) 'versionName': versionName,
+    if (versionCode != null) 'versionCode': versionCode,
+  };
 }
 
 class DocumentExtractionOutcome {

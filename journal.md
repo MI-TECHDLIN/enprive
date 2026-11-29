@@ -2280,6 +2280,34 @@
 
 ---
 
+## Iteration 67: "Something changed" permission alerts for saved apps (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-change-alerts` (`20883d6`, `a8841a6`, plus the docs commit on top), merged with `main` `90491cd` (PRs 41 and 42)
+- **Models Used**: Gemini 4 Neon (native monitor, detector, UI), Claude Opus 5.5 (verification, README, journal, PR)
+- **Skills & References Used**: `flutter-setup-localization`, `dart-add-unit-test`, `flutter-add-widget-test`, `dart-run-static-analysis`, `material-3`, `android-design`; binding design from the features audit (`enprive-features-audit/report.md`)
+- **What Was Built / Changed**:
+  - **Baseline on save**: saving a receipt for an installed app stores its permission snapshot (requested and granted sensitive permissions, version code and name) in the local sqflite database (schema v2, `lib/services/storage/receipt_repository.dart`).
+  - **Native on-device monitor** (`android/.../WatchedAppsMonitor.kt`): a periodic `JobService` (about every 24 hours, no network required), a check when the app resumes, and a runtime `PACKAGE_REPLACED` receiver. It diffs only the 26 sensitive permissions in `AppPackageInspector.SENSITIVE_PERMISSION_SPECS` and posts a plain-words local notification. No WorkManager or other new plugins, no network, no accounts.
+  - **Dart side**: `lib/domain/permissions/watched_app_change_detector.dart` (diff logic), `lib/widgets/permissions/what_changed_sheet.dart` (before and now, one line per permission, "Review this app" and "Mark as seen"), `permission_change_banner.dart` on Receipts, a receipt card badge, and a Settings switch "Watch my checked apps for changes" (on only after the first saved receipt).
+  - **Notification permission**: Android 13+ permission is asked after the first receipt save through a short opt-in dialog, never on first launch.
+  - **Copy**: all new strings in `app_en.arb` with AI-translated drafts in the 11 other locales; l10n regenerated.
+  - **README**: new "Something changed? Enprive tells you." entry with `docs/images/enprive-change-alerts.webp`.
+- **Challenges & Fixes**:
+  - *Challenge*: the gradle `--tests` filter failed on plugin modules (`:sqflite_android` has no matching tests).
+    - *Fix*: run the Kotlin diff tests as `:app:testDebugUnitTest --tests '*WatchedAppsDiffEngineTest*'`.
+- **Verification**:
+  - `flutter analyze`: **0 issues found**.
+  - `flutter test`: **443/443 tests passed** (after merging `origin/main`) (includes `test/watched_app_change_alerts_test.dart`: added, removed, unchanged, version-only diffs and Mark as seen baseline update).
+  - `:app:testDebugUnitTest` (`WatchedAppsDiffEngineTest`): **passed**.
+  - `python3 tool/l10n_status.py --strict`: **exit 0**, all 12 locales 745/745.
+  - No debug trigger exists in the app code (no `BuildConfig.DEBUG` or `kDebugMode` paths added).
+  - Emulator: the earlier session captured save, CalmMath v1 result and the opt-in dialog in `/Users/mi-tech/firstmate/data/enprive-change-alerts/shots/`. The v1 to v2 notification and What changed screen were **not** captured on an emulator in this iteration (no emulator was running at relaunch, and starting one was out of scope for the final pass).
+- **Next Immediate Action**: Capture the v1 to v2 test APK notification and What changed screen on an emulator after merge.
+- **Recommended Model for Next Turn**: Claude Opus 5.5
+
+---
+
 ## Upcoming Iterations Queue (From Docs & Architecture Review)
 
 1. **D5.3 Core Flow Streamlining (D5.3-B+) & D5.4 Offline Learn MVP**

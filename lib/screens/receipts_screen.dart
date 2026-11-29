@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
 
 import '../core/theme/enprive_theme.dart';
+import '../domain/permissions/watched_app_change_detector.dart';
 import '../domain/review/review_coordinator.dart';
 import '../domain/review/review_models.dart';
 import '../l10n/app_localizations.dart';
@@ -17,6 +18,7 @@ import '../widgets/deni_animated_mascot.dart';
 import '../widgets/enprive_tactile_button.dart';
 import '../widgets/m3e/enprive_m3e_components.dart';
 import '../widgets/navigation/enprive_navigation_shell.dart';
+import '../widgets/permissions/permission_change_banner.dart';
 import 'review_result_screen.dart';
 
 enum _ReceiptFilter {
@@ -53,6 +55,9 @@ class ReceiptsScreen extends StatefulWidget {
   final PolicyIntakeCoordinator? intakeCoordinator;
   final CompanionBridge? companionBridge;
   final ReviewExitGuardController? reviewExitGuard;
+  final List<WatchedAppChangeAlert> changeAlerts;
+  final ValueChanged<WatchedAppChangeAlert>? onViewChangeAlert;
+  final ValueChanged<WatchedAppChangeAlert>? onMarkChangeAlertSeen;
 
   const ReceiptsScreen({
     super.key,
@@ -70,6 +75,9 @@ class ReceiptsScreen extends StatefulWidget {
     this.intakeCoordinator,
     this.companionBridge,
     this.reviewExitGuard,
+    this.changeAlerts = const [],
+    this.onViewChangeAlert,
+    this.onMarkChangeAlertSeen,
   });
 
   @override
@@ -248,6 +256,16 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                           );
                         }).toList(),
                       ),
+                      if (widget.changeAlerts.isNotEmpty &&
+                          widget.onViewChangeAlert != null &&
+                          widget.onMarkChangeAlertSeen != null) ...[
+                        const SizedBox(height: 16),
+                        PermissionChangeBanner(
+                          alerts: widget.changeAlerts,
+                          onViewChanges: widget.onViewChangeAlert!,
+                          onMarkAsSeen: widget.onMarkChangeAlertSeen!,
+                        ),
+                      ],
                       const SizedBox(height: 20),
 
                       Expanded(
@@ -261,6 +279,16 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                     const SizedBox(height: 8),
                                 itemBuilder: (context, index) {
                                   final receipt = filtered[index];
+                                  final pkg =
+                                      receipt.permissionReport?.snapshot
+                                          .packageName
+                                          .trim() ??
+                                      '';
+                                  final hasChange =
+                                      pkg.isNotEmpty &&
+                                      widget.changeAlerts.any(
+                                        (a) => a.packageName == pkg,
+                                      );
                                   return Dismissible(
                                     key: ValueKey<String>(
                                       'receipt_dismissible_${receipt.id}',
@@ -274,6 +302,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                     child: _M3EReceiptCard(
                                     receipt: receipt,
                                     l10n: l10n,
+                                    hasPermissionChange: hasChange,
                                     onOpen: () {
                                       Navigator.of(context).push(
                                         MaterialPageRoute<void>(
@@ -382,12 +411,14 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
 class _M3EReceiptCard extends StatelessWidget {
   final PolicyReviewReceipt receipt;
   final AppLocalizations l10n;
+  final bool hasPermissionChange;
   final VoidCallback onOpen;
   final VoidCallback onDelete;
 
   const _M3EReceiptCard({
     required this.receipt,
     required this.l10n,
+    this.hasPermissionChange = false,
     required this.onOpen,
     required this.onDelete,
   });
@@ -414,6 +445,8 @@ class _M3EReceiptCard extends StatelessWidget {
       findingsLabel: l10n.statFindings,
       verifiedLabel: l10n.statVerified,
       deviceObservedLabel: l10n.statusDeviceObserved,
+      hasPermissionChange: hasPermissionChange,
+      permissionChangeBadgeLabel: l10n.changeAlertCardChip,
       onOpen: onOpen,
       onDelete: onDelete,
     );

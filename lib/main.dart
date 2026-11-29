@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart' as modern;
 
 import 'core/theme/enprive_theme.dart';
 import 'domain/intake/policy_intake_models.dart';
+import 'domain/permissions/watched_app_change_detector.dart';
 import 'domain/review/app_policy_association.dart';
 import 'domain/review/review_coordinator.dart';
 import 'domain/review/review_models.dart';
@@ -32,6 +33,8 @@ import 'widgets/installed_app_picker_sheet.dart';
 import 'widgets/intake/unified_policy_intake_sheet.dart';
 import 'widgets/m3e/enprive_m3e_components.dart';
 import 'widgets/navigation/enprive_navigation_shell.dart';
+import 'widgets/permissions/permission_change_banner.dart';
+import 'widgets/permissions/what_changed_sheet.dart';
 import 'widgets/review_progress_sheet.dart';
 
 void main() {
@@ -47,6 +50,7 @@ class EnpriveApp extends StatefulWidget {
   final PolicyUrlRetriever? urlRetriever;
   final PolicyIntakeCoordinator? intakeCoordinator;
   final ReceiptRepository? receiptRepository;
+  final HybridAiBridge? hybridBridge;
 
   const EnpriveApp({
     super.key,
@@ -55,6 +59,7 @@ class EnpriveApp extends StatefulWidget {
     this.urlRetriever,
     this.intakeCoordinator,
     this.receiptRepository,
+    this.hybridBridge,
   });
 
   @override
@@ -134,6 +139,7 @@ class _EnpriveAppState extends State<EnpriveApp> with WidgetsBindingObserver {
         urlRetriever: widget.urlRetriever,
         intakeCoordinator: widget.intakeCoordinator,
         receiptRepository: widget.receiptRepository,
+        hybridBridge: widget.hybridBridge,
       ),
     );
   }
@@ -149,6 +155,7 @@ class HomeScreen extends StatefulWidget {
   final PolicyUrlRetriever? urlRetriever;
   final PolicyIntakeCoordinator? intakeCoordinator;
   final ReceiptRepository? receiptRepository;
+  final HybridAiBridge? hybridBridge;
 
   const HomeScreen({
     super.key,
@@ -161,6 +168,7 @@ class HomeScreen extends StatefulWidget {
     this.urlRetriever,
     this.intakeCoordinator,
     this.receiptRepository,
+    this.hybridBridge,
   });
 
   @override
@@ -168,7 +176,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
-  final HybridAiBridge _bridge = HybridAiBridge();
+  late final HybridAiBridge _bridge = widget.hybridBridge ?? HybridAiBridge();
   final CompanionBridge _companionBridge = CompanionBridge();
   late final PolicyUrlRetriever _urlRetriever =
       widget.urlRetriever ?? PolicyUrlRetriever();
@@ -202,6 +210,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   int _selectedTabIndex = 0;
   ExplanationDepth _explanationDepth = ExplanationDepth.balanced;
   final List<PolicyReviewReceipt> _savedReceipts = [];
+  final List<WatchedAppBaseline> _watchedBaselines = [];
+  final List<WatchedAppChangeAlert> _changeAlerts = [];
+  bool? _watchCheckedAppsPref;
+  bool _hasPromptedNotificationPermission = false;
+  bool _isRefreshingWatchedApps = false;
+  bool _isWhatChangedSheetOpen = false;
+  String? _pendingChangeAlertPackage;
+  StreamSubscription<String>? _changeAlertOpenSub;
+  StreamSubscription<String>? _watchedAppChangedSub;
   late bool _isSplashVisible = widget.showSplashOnLaunch;
   bool _pendingFirstRunOnboarding = false;
   IncomingIntentPayload? _pendingIncomingPayload;
@@ -214,6 +231,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   final ScrollController _receiptsScrollController = ScrollController();
   final ScrollController _learnScrollController = ScrollController();
   final ValueNotifier<int> _settingsRouteRevision = ValueNotifier<int>(0);
+
+  bool get _effectiveWatchCheckedAppsEnabled =>
+      _watchCheckedAppsPref ?? _savedReceipts.isNotEmpty;
 
   void _notifySettingsRoute() {
     _settingsRouteRevision.value++;
@@ -229,12 +249,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _companionInvocationSub = _companionBridge.invocations.listen(
       _handleCompanionInvocation,
     );
+    _changeAlertOpenSub = _bridge.changeAlertOpens.listen(
+      _handleOpenChangeAlertPackage,
+    );
+    _watchedAppChangedSub = _bridge.watchedAppChanges.listen((_) {
+      unawaited(_refreshWatchedApps());
+    });
     _initializeDeviceAndIntent();
   }
 
   @override
   void didUpdateWidget(covariant HomeScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.currentLocale != widget.currentLocale) {
+      unawaited(_syncWatchedAppsToNative());
+    }
     if (oldWidget.currentLocale != widget.currentLocale ||
         oldWidget.currentThemeMode != widget.currentThemeMode) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -254,6 +283,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (companionSub != null) {
       unawaited(companionSub.cancel());
     }
+    final changeOpenSub = _changeAlertOpenSub;
+    if (changeOpenSub != null) {
+      unawaited(changeOpenSub.cancel());
+    }
+    final watchedChangedSub = _watchedAppChangedSub;
+    if (watchedChangedSub != null) {
+      unawaited(watchedChangedSub.cancel());
+    }
     _checkScrollController.dispose();
     _receiptsScrollController.dispose();
     _learnScrollController.dispose();
@@ -267,6 +304,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed) {
       _checkIncomingTextIntent();
       unawaited(_checkCompanionInvocation());
+      unawaited(_checkPendingChangeAlert());
+      unawaited(_refreshWatchedApps());
     }
   }
 
@@ -280,6 +319,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         unawaited(_handleCompanionInvocation(inv));
+      });
+      return;
+    }
+
+    if (_pendingChangeAlertPackage != null) {
+      final pkg = _pendingChangeAlertPackage!;
+      _pendingChangeAlertPackage = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        unawaited(_handleOpenChangeAlertPackage(pkg));
       });
       return;
     }
@@ -306,13 +355,36 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   Future<void> _initializeDeviceAndIntent() async {
     final storedReceipts = await _receiptRepo.loadReceipts();
+    final storedBaselines = await _receiptRepo.loadWatchedBaselines();
     final prefs = await _prefsRepo.load();
+
+    // Backfill local baselines for any previously saved watchable app receipts
+    // that were stored before schema v2.
+    final baselineByPkg = <String, WatchedAppBaseline>{
+      for (final b in storedBaselines) b.packageName: b,
+    };
+    for (final receipt in storedReceipts) {
+      final candidate = WatchedAppBaseline.fromReceipt(receipt);
+      if (candidate != null && !baselineByPkg.containsKey(candidate.packageName)) {
+        baselineByPkg[candidate.packageName] = candidate;
+        await _receiptRepo.saveWatchedBaseline(candidate);
+      }
+    }
+    final syncedBaselines = baselineByPkg.values.toList()
+      ..sort((a, b) => b.baselineCapturedAtMs.compareTo(a.baselineCapturedAtMs));
+
     if (mounted) {
       setState(() {
         _savedReceipts
           ..clear()
           ..addAll(storedReceipts);
+        _watchedBaselines
+          ..clear()
+          ..addAll(syncedBaselines);
         _explanationDepth = prefs.explanationDepth;
+        _watchCheckedAppsPref = prefs.watchCheckedAppsEnabled;
+        _hasPromptedNotificationPermission =
+            prefs.hasPromptedNotificationPermission;
       });
       final savedLocale = enpriveLanguageByCode(prefs.languageCode).locale;
       if (savedLocale.languageCode != widget.currentLocale.languageCode) {
@@ -323,8 +395,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       }
     }
 
+    unawaited(_syncWatchedAppsToNative());
+    await _refreshWatchedApps();
+
     // Prioritize Quick Settings companion invocation immediately before device model polling.
     await _checkCompanionInvocation();
+    await _checkPendingChangeAlert();
     await _checkIncomingTextIntent();
 
     final cap = await _bridge.getDeviceCapability();
@@ -341,6 +417,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         !prefs.hasCompletedOnboarding &&
         !_isCompanionRouteOpen &&
         _pendingCompanionInvocation == null &&
+        _pendingChangeAlertPackage == null &&
         _pendingIncomingPayload == null) {
       if (_isSplashVisible) {
         _pendingFirstRunOnboarding = true;
@@ -388,32 +465,374 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _savedReceipts.any((r) => r.id == id) ||
       _receiptRepo.containsReceiptSync(id);
 
+  Map<String, String> _buildWatchNotificationTemplates() {
+    final l10n = lookupAppLocalizations(widget.currentLocale);
+    const countSentinel = 99991;
+    return <String, String>{
+      'channelName': l10n.changeAlertNotifChannelName,
+      'channelDesc': l10n.changeAlertNotifChannelDesc,
+      'titleTemplate': l10n.changeAlertNotifTitle('{appName}'),
+      'singleAskedBodyTemplate': l10n.changeAlertNotifSingleAskedBody(
+        '{appName}',
+        '{permissionName}',
+      ),
+      'singleAllowedBodyTemplate': l10n.changeAlertNotifSingleAllowedBody(
+        '{permissionName}',
+        '{appName}',
+      ),
+      'multipleBodyTemplate': l10n
+          .changeAlertNotifMultipleBody(
+            '{appName}',
+            countSentinel,
+            '{permissionName}',
+          )
+          .replaceAll('$countSentinel', '{count}'),
+    };
+  }
+
+  Future<void> _syncWatchedAppsToNative() async {
+    await _bridge.syncWatchedApps(
+      enabled: _effectiveWatchCheckedAppsEnabled,
+      baselines: _watchedBaselines.map((b) => b.toJson()).toList(growable: false),
+      templates: _buildWatchNotificationTemplates(),
+    );
+  }
+
+  Future<void> _maybePromptForNotificationPermission({
+    BuildContext? dialogContext,
+    bool forceWhenNotGranted = false,
+  }) async {
+    if (!mounted) return;
+    if (!forceWhenNotGranted && _hasPromptedNotificationPermission) return;
+
+    final status = await _bridge.getNotificationPermissionStatus();
+    if (!mounted || !status.requiresRuntimePermission || status.granted) return;
+
+    _hasPromptedNotificationPermission = true;
+    await _prefsRepo.update(hasPromptedNotificationPermission: true);
+    if (!mounted) return;
+
+    final hostContext =
+        (dialogContext != null && dialogContext.mounted) ? dialogContext : context;
+    if (!hostContext.mounted) return;
+    final allow = await WhatChangedSheet.showNotificationPrimeDialog(
+      hostContext,
+    );
+    if (allow == true) {
+      await _bridge.requestNotificationPermission();
+    }
+  }
+
+  Future<void> _refreshWatchedApps({String? targetPackage}) async {
+    if (_isRefreshingWatchedApps) return;
+    if (!_effectiveWatchCheckedAppsEnabled || _watchedBaselines.isEmpty) {
+      if (mounted && _changeAlerts.isNotEmpty) {
+        setState(() => _changeAlerts.clear());
+      }
+      return;
+    }
+
+    _isRefreshingWatchedApps = true;
+    try {
+      final baselinesSnapshot = List<WatchedAppBaseline>.of(_watchedBaselines);
+      final alerts = <WatchedAppChangeAlert>[];
+      var updatedAnyVersionOnly = false;
+
+      for (final baseline in baselinesSnapshot) {
+        final current = await _bridge.inspectAppSnapshot(baseline.packageName);
+        if (current == null) continue;
+        final diff = WatchedAppChangeDetector.evaluate(
+          baseline: baseline,
+          currentSnapshot: current,
+        );
+        if (diff.versionChangedOnly) {
+          final updated = baseline.withUpdatedVersionOnly(
+            versionName: current.versionName,
+            versionCode: current.versionCode,
+            appName: current.appName,
+          );
+          await _receiptRepo.saveWatchedBaseline(updated);
+          final idx = _watchedBaselines.indexWhere(
+            (b) => b.packageName == baseline.packageName,
+          );
+          if (idx >= 0) {
+            _watchedBaselines[idx] = updated;
+          }
+          updatedAnyVersionOnly = true;
+          continue;
+        }
+        if (diff.hasReportableChange) {
+          alerts.add(diff);
+        }
+      }
+
+      if (updatedAnyVersionOnly) {
+        unawaited(_syncWatchedAppsToNative());
+      }
+
+      if (mounted) {
+        setState(() {
+          _changeAlerts
+            ..clear()
+            ..addAll(alerts);
+        });
+      }
+    } finally {
+      _isRefreshingWatchedApps = false;
+    }
+  }
+
+  Future<void> _checkPendingChangeAlert() async {
+    final pkg = await _bridge.getInitialChangeAlertPackage();
+    if (!mounted || pkg == null || pkg.isEmpty) return;
+    await _handleOpenChangeAlertPackage(pkg);
+  }
+
+  Future<void> _handleOpenChangeAlertPackage(String packageName) async {
+    final pkg = packageName.trim();
+    if (!mounted || pkg.isEmpty) return;
+    if (_isSplashVisible) {
+      _pendingChangeAlertPackage = pkg;
+      _completeSplash();
+      return;
+    }
+    if (_isWhatChangedSheetOpen) return;
+
+    await _refreshWatchedApps(targetPackage: pkg);
+    if (!mounted) return;
+
+    WatchedAppChangeAlert? match;
+    for (final alert in _changeAlerts) {
+      if (alert.packageName == pkg) {
+        match = alert;
+        break;
+      }
+    }
+    if (match == null) return;
+    await _openWhatChangedSheet(match);
+  }
+
+  Future<void> _openWhatChangedSheet(WatchedAppChangeAlert alert) async {
+    if (!mounted || _isWhatChangedSheetOpen) return;
+    _isWhatChangedSheetOpen = true;
+    WhatChangedAction? action;
+    try {
+      action = await WhatChangedSheet.show(
+        context,
+        alert: alert,
+        bridge: _bridge,
+      );
+    } finally {
+      _isWhatChangedSheetOpen = false;
+    }
+    if (!mounted || action == null) return;
+
+    switch (action) {
+      case WhatChangedAction.markSeen:
+        await _markChangeAlertSeen(alert);
+      case WhatChangedAction.reviewApp:
+        await _reviewAppFromChangeAlert(alert);
+    }
+  }
+
+  Future<void> _markChangeAlertSeen(WatchedAppChangeAlert alert) async {
+    final updatedBaseline = alert.baseline.withUpdatedSnapshot(
+      alert.currentSnapshot,
+    );
+    await _receiptRepo.saveWatchedBaseline(updatedBaseline);
+    await _bridge.cancelWatchedAppNotification(packageName: alert.packageName);
+
+    if (mounted) {
+      setState(() {
+        final idx = _watchedBaselines.indexWhere(
+          (b) => b.packageName == updatedBaseline.packageName,
+        );
+        if (idx >= 0) {
+          _watchedBaselines[idx] = updatedBaseline;
+        } else {
+          _watchedBaselines.insert(0, updatedBaseline);
+        }
+        _changeAlerts.removeWhere((a) => a.packageName == alert.packageName);
+      });
+    }
+    unawaited(_syncWatchedAppsToNative());
+
+    if (mounted) {
+      final l10n = AppLocalizations.of(context);
+      if (l10n != null) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(l10n.whatChangedMarkedSeenSnack(alert.appName)),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+      }
+    }
+  }
+
+  Future<void> _reviewAppFromChangeAlert(WatchedAppChangeAlert alert) async {
+    if (!mounted) return;
+    PolicyReviewReceipt? baseReceipt;
+    for (final r in _savedReceipts) {
+      if (r.id == alert.baseline.receiptId) {
+        baseReceipt = r;
+        break;
+      }
+    }
+    baseReceipt ??= _savedReceipts.cast<PolicyReviewReceipt?>().firstWhere(
+      (r) =>
+          r?.permissionReport?.snapshot.packageName.trim() == alert.packageName,
+      orElse: () => null,
+    );
+
+    if (baseReceipt != null && baseReceipt.snapshotText.trim().isNotEmpty) {
+      final linked = _coordinator.linkInstalledAppToReceipt(
+        receipt: baseReceipt,
+        appPermissions: alert.currentSnapshot,
+        draftId: 'rev_${DateTime.now().millisecondsSinceEpoch}',
+        createdAt: DateTime.now(),
+        supersedesReceiptId: baseReceipt.id,
+      );
+      await _openReviewResult(
+        linked.receipt,
+        associationReport: linked.associationReport,
+      );
+      return;
+    }
+
+    final permReceipt = _coordinator.buildDevicePermissionInspectionReceipt(
+      subjectTitle: alert.appName,
+      sourceLabel: baseReceipt?.sourceLabel ?? 'Installed app on this phone',
+      appPermissions: alert.currentSnapshot,
+      languageCode: widget.currentLocale.languageCode,
+    );
+    await _openReviewResult(permReceipt);
+  }
+
+  Future<void> _handleWatchCheckedAppsToggle(
+    bool enabled, {
+    BuildContext? dialogContext,
+  }) async {
+    setState(() {
+      _watchCheckedAppsPref = enabled;
+      if (!enabled) {
+        _changeAlerts.clear();
+      }
+    });
+    _notifySettingsRoute();
+    await _prefsRepo.update(watchCheckedAppsEnabled: enabled);
+    await _syncWatchedAppsToNative();
+
+    if (enabled) {
+      await _refreshWatchedApps();
+      if (!mounted) return;
+      await _maybePromptForNotificationPermission(
+        dialogContext:
+            (dialogContext != null && dialogContext.mounted)
+                ? dialogContext
+                : null,
+        forceWhenNotGranted: true,
+      );
+    }
+  }
+
   Future<void> _saveReceipt(PolicyReviewReceipt saved) async {
     await _receiptRepo.saveReceipt(saved);
+    final newBaseline = WatchedAppBaseline.fromReceipt(saved);
+    if (newBaseline != null) {
+      await _receiptRepo.saveWatchedBaseline(newBaseline);
+      await _bridge.cancelWatchedAppNotification(
+        packageName: newBaseline.packageName,
+      );
+    }
     if (!mounted) return;
     setState(() {
       _savedReceipts.removeWhere((r) => r.id == saved.id);
       _savedReceipts.insert(0, saved);
+      if (newBaseline != null) {
+        _watchedBaselines.removeWhere(
+          (b) => b.packageName == newBaseline.packageName,
+        );
+        _watchedBaselines.insert(0, newBaseline);
+        _changeAlerts.removeWhere(
+          (a) => a.packageName == newBaseline.packageName,
+        );
+      }
     });
     _notifySettingsRoute();
+    unawaited(_syncWatchedAppsToNative());
+
+    if (newBaseline != null && _effectiveWatchCheckedAppsEnabled) {
+      unawaited(_maybePromptForNotificationPermission());
+    }
   }
 
   Future<void> _deleteReceipt(String id) async {
+    PolicyReviewReceipt? removed;
+    for (final r in _savedReceipts) {
+      if (r.id == id) {
+        removed = r;
+        break;
+      }
+    }
     await _receiptRepo.deleteReceipt(id);
+    final removedPkg = removed?.permissionReport?.snapshot.packageName.trim();
     if (!mounted) return;
     setState(() {
       _savedReceipts.removeWhere((r) => r.id == id);
     });
+
+    if (removedPkg != null && removedPkg.isNotEmpty) {
+      final remainingForPkg = _savedReceipts
+          .where(
+            (r) =>
+                r.permissionReport?.snapshot.packageName.trim() == removedPkg,
+          )
+          .toList(growable: false);
+      if (remainingForPkg.isEmpty) {
+        await _receiptRepo.deleteWatchedBaseline(removedPkg);
+        await _bridge.cancelWatchedAppNotification(packageName: removedPkg);
+        if (mounted) {
+          setState(() {
+            _watchedBaselines.removeWhere((b) => b.packageName == removedPkg);
+            _changeAlerts.removeWhere((a) => a.packageName == removedPkg);
+          });
+        }
+      } else {
+        final idx = _watchedBaselines.indexWhere(
+          (b) => b.packageName == removedPkg,
+        );
+        if (idx >= 0 && _watchedBaselines[idx].receiptId == id) {
+          final updated = _watchedBaselines[idx].copyWith(
+            receiptId: remainingForPkg.first.id,
+          );
+          await _receiptRepo.saveWatchedBaseline(updated);
+          if (mounted) {
+            setState(() {
+              _watchedBaselines[idx] = updated;
+            });
+          }
+        }
+      }
+    }
+
     _notifySettingsRoute();
+    unawaited(_syncWatchedAppsToNative());
   }
 
   Future<void> _clearAllReceipts() async {
     await _receiptRepo.clearAllReceipts();
+    await _bridge.cancelWatchedAppNotification();
     if (!mounted) return;
     setState(() {
       _savedReceipts.clear();
+      _watchedBaselines.clear();
+      _changeAlerts.clear();
     });
     _notifySettingsRoute();
+    unawaited(_syncWatchedAppsToNative());
   }
 
   void _scrollActiveDestinationToTop(int index) {
@@ -475,6 +894,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               onClearAllReceipts: _clearAllReceipts,
               onReplayOnboarding: _openOnboardingFlow,
               onOpenCompanion: () => _openCompanionScreen(null),
+              watchCheckedAppsEnabled: _effectiveWatchCheckedAppsEnabled,
+              onWatchCheckedAppsChanged: (enabled) {
+                unawaited(
+                  _handleWatchCheckedAppsToggle(
+                    enabled,
+                    dialogContext: routeContext,
+                  ),
+                );
+              },
             );
           },
         ),
@@ -1039,6 +1467,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               isReceiptSaved: _isReceiptPersisted,
               onOpenSettings: isCompactLayout ? _openSettingsScreen : null,
               isActiveTab: _selectedTabIndex == 1,
+              changeAlerts: List<WatchedAppChangeAlert>.unmodifiable(
+                _changeAlerts,
+              ),
+              onViewChangeAlert: (alert) =>
+                  unawaited(_openWhatChangedSheet(alert)),
+              onMarkChangeAlertSeen: (alert) =>
+                  unawaited(_markChangeAlertSeen(alert)),
               onStartReviewRequested: () {
                 setState(() => _selectedTabIndex = 0);
               },
@@ -1236,6 +1671,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         ],
                       ),
                     ),
+                    if (_changeAlerts.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      PermissionChangeBanner(
+                        alerts: List<WatchedAppChangeAlert>.unmodifiable(
+                          _changeAlerts,
+                        ),
+                        onViewChanges: (alert) =>
+                            unawaited(_openWhatChangedSheet(alert)),
+                        onMarkAsSeen: (alert) =>
+                            unawaited(_markChangeAlertSeen(alert)),
+                      ),
+                    ],
                   ],
 
                   const SizedBox(height: 24),
@@ -1281,6 +1728,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       final idx = e.key;
                       final receipt = e.value;
                       final count = _savedReceipts.take(2).length;
+                      final receiptPkg =
+                          receipt.permissionReport?.snapshot.packageName
+                              .trim() ??
+                          '';
+                      final hasChange =
+                          receiptPkg.isNotEmpty &&
+                          _changeAlerts.any((a) => a.packageName == receiptPkg);
                       return Padding(
                         padding: EdgeInsets.only(top: idx > 0 ? 2 : 0),
                         child: EnpriveReceiptCard(
@@ -1296,6 +1750,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           metaLine: receipt.sourceLabel,
                           openLabel: l10n.btnOpenReceipt,
                           deleteTooltip: l10n.btnDelete,
+                          hasPermissionChange: hasChange,
+                          permissionChangeBadgeLabel: l10n.changeAlertCardChip,
                           onDelete: null,
                           borderRadius: EnpriveRadii.groupedCardRadius(
                             index: idx,

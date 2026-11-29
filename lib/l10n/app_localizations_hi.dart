@@ -2789,4 +2789,156 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get learnVideoOpenFailed =>
       'वीडियो नहीं खुल सका। जाँचें कि आपके पास ब्राउज़र या YouTube ऐप है, फिर दोबारा कोशिश करें।';
+
+  @override
+  String get watchAppsSettingTitle => 'जाँचे गए ऐप्स में बदलावों पर नज़र रखें';
+
+  @override
+  String get watchAppsSettingSubtitle =>
+      'इस फ़ोन पर सहेजे गए ऐप्स को लगभग दिन में एक बार और Enprive खोलने पर जाँचें, और अपडेट में नई अनुमति माँगने पर सूचना दें।';
+
+  @override
+  String get watchAppsNotifPrimeTitle => 'यदि यह ऐप बदले तो शांत सूचना पाएं?';
+
+  @override
+  String get watchAppsNotifPrimeBody =>
+      'Enprive इस फ़ोन पर आपके सहेजे गए ऐप्स को दिन में लगभग एक बार जाँच सकता है और बता सकता है कि क्या किसी अपडेट ने स्थान, कैमरा या माइक्रोफ़ोन जैसी नई अनुमति माँगी है। कुछ भी आपके फ़ोन से बाहर नहीं जाता।';
+
+  @override
+  String get watchAppsNotifPrimeAllowBtn => 'सूचनाएँ चालू करें';
+
+  @override
+  String get watchAppsNotifPrimeSkipBtn => 'केवल ऐप के अंदर सूचनाएँ रखें';
+
+  @override
+  String get changeAlertNotifChannelName => 'ऐप अनुमति बदलाव';
+
+  @override
+  String get changeAlertNotifChannelDesc =>
+      'जब इस फ़ोन पर कोई सहेजा गया ऐप नई संवेदनशील अनुमति माँगे तो सूचना दें';
+
+  @override
+  String changeAlertNotifTitle(String appName) {
+    return '$appName की अनुमतियाँ बदलीं';
+  }
+
+  @override
+  String changeAlertNotifSingleAskedBody(
+    String appName,
+    String permissionName,
+  ) {
+    return '$appName अब $permissionName माँग रहा है। समीक्षा करें?';
+  }
+
+  @override
+  String changeAlertNotifSingleAllowedBody(
+    String permissionName,
+    String appName,
+  ) {
+    return '$appName के लिए अब $permissionName की अनुमति है। समीक्षा करें?';
+  }
+
+  @override
+  String changeAlertNotifMultipleBody(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return '$appName अब $count नई अनुमतियाँ माँग रहा है, जिनमें $permissionName शामिल है। समीक्षा करें?';
+  }
+
+  @override
+  String changeAlertBannerTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'इस फ़ोन पर $count जाँचे गए ऐप्स बदले',
+      one: 'इस फ़ोन पर 1 जाँचा गया ऐप बदला',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String changeAlertBannerSingleAsked(String appName, String permissionName) {
+    return '$appName अब $permissionName माँग रहा है।';
+  }
+
+  @override
+  String changeAlertBannerSingleAllowed(String permissionName, String appName) {
+    return '$appName के लिए अब $permissionName की अनुमति है।';
+  }
+
+  @override
+  String changeAlertBannerMultiple(
+    String appName,
+    int count,
+    String permissionName,
+  ) {
+    return '$appName में $count अनुमति बदलाव हैं, जिनमें $permissionName शामिल है।';
+  }
+
+  @override
+  String get changeAlertCardChip => 'अनुमतियाँ बदलीं';
+
+  @override
+  String get changeAlertBtnViewChanges => 'क्या बदला';
+
+  @override
+  String whatChangedSheetTitle(String appName) {
+    return '$appName में क्या बदला';
+  }
+
+  @override
+  String whatChangedVersionLine(String oldVersion, String newVersion) {
+    return '$oldVersion से $newVersion पर अपडेट हुआ';
+  }
+
+  @override
+  String get whatChangedBeforeLabel => 'जब आपने यह जाँच सहेजी थी';
+
+  @override
+  String get whatChangedNowLabel => 'अब इस फ़ोन पर';
+
+  @override
+  String get whatChangedStateNotRequested => 'ऐप द्वारा नहीं माँगी गई';
+
+  @override
+  String get whatChangedStateRequestedNotAllowed =>
+      'ऐप द्वारा माँगी गई (अभी अनुमति नहीं है)';
+
+  @override
+  String get whatChangedStateAllowed => 'इस फ़ोन पर अनुमति है';
+
+  @override
+  String get whatChangedWhatItAllowsLabel => 'यह अनुमति क्या करने देती है';
+
+  @override
+  String whatChangedNewPermissionHeader(String permissionName) {
+    return 'नई अनुमति: $permissionName';
+  }
+
+  @override
+  String whatChangedNewlyAllowedHeader(String permissionName) {
+    return 'नई मिली अनुमति: $permissionName';
+  }
+
+  @override
+  String whatChangedRemovedNote(String permissions) {
+    return 'यह ऐप अब नहीं माँगता: $permissions';
+  }
+
+  @override
+  String get whatChangedCalibratedNotice =>
+      'आपका फ़ोन दिखाता है कि यह अनुमति माँगी गई है या दी गई है। यह साबित नहीं करता कि ऐप ने वास्तव में डेटा पढ़ा या भेजा है।';
+
+  @override
+  String get whatChangedBtnReviewApp => 'इस ऐप की समीक्षा करें';
+
+  @override
+  String get whatChangedBtnMarkSeen => 'देखा हुआ मानें';
+
+  @override
+  String whatChangedMarkedSeenSnack(String appName) {
+    return '$appName के लिए सहेजा गया आधार अपडेट किया गया।';
+  }
 }
