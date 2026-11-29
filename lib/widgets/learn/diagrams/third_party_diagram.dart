@@ -182,6 +182,9 @@ class _ThirdPartyFlowContent extends StatelessWidget {
           decoration: BoxDecoration(
             color: scheme.surfaceContainerLow,
             borderRadius: BorderRadius.circular(EnpriveRadii.card),
+            border: Theme.of(context).brightness == Brightness.dark
+                ? null
+                : Border.all(color: scheme.outlineVariant),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
           child: SizedBox(

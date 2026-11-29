@@ -159,6 +159,9 @@ class SafeSharingDiagram extends StatelessWidget {
               decoration: BoxDecoration(
                 color: scheme.surfaceContainerLow,
                 borderRadius: BorderRadius.circular(EnpriveRadii.card),
+                border: Theme.of(context).brightness == Brightness.dark
+                    ? null
+                    : Border.all(color: scheme.outlineVariant),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

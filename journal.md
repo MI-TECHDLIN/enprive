@@ -2170,6 +2170,50 @@
 
 ---
 
+## Iteration 64: Soft Paper-White Light Theme & Material 3 Bottom Navigation Bar Polish (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-paper-white` (rebased onto `main` `7176899`)
+- **Models Used**: Gemini 4 Neon
+- **Skills & References Used**: `material-3`, `android-design`, `flutter-apply-architecture-best-practices`, `flutter-add-widget-test`, `dart-run-static-analysis`
+- **What Was Built / Changed**:
+  - **Soft Paper-White Light Theme (light mode only; dark mode unchanged)**:
+    - Updated standard light-mode surface tokens in `lib/core/theme/enprive_m3e_theme.dart` and `lib/core/theme/enprive_colors.dart` (mirrored via `lib/core/theme/enprive_theme.dart` and `EnpriveSurfaceTokens`):
+      - Page/scaffold `surface` (`EnpriveColors.paper`): `#FBFBF8` (soft eye-care paper white with low glare).
+      - Card/container surfaces (`surfaceContainerLowest`, `surfaceContainerLow`, `surfaceContainer`, `surfaceBright`): `#FFFFFF`.
+      - Deeper container & navigation surface (`surfaceContainerHigh`, `surfaceStrong`, `quoteSurface`): `#F2F1EC`.
+      - Neutral highest container (`surfaceContainerHighest`): `#EAE8E1`; `surfaceDim`: `#E4E2DC`.
+      - Soft card outline (`outlineVariant`, `lightHairline`): `#E2E0D8`.
+    - Added a crisp 1px `outlineVariant` outline on white cards in light mode (dark mode untouched) across `EnpriveTheme.cardTheme`, `EnpriveMaterialCardSurface`, `EnpriveReviewHeroCard`, `EnpriveLinkedAppSection`, `LearnLessonScreen` (header, quick check, nav tiles, and `#F2F1EC` pinned Listen bar), and all 9 Learn diagram outer cards (`lib/widgets/learn/diagrams/*.dart`).
+    - Kept all teal brand colours, Deni mascot, hero gradient card, category colours, text inks, and dark-mode surfaces unchanged.
+  - **Material 3 Bottom Navigation Bar Polish (`lib/core/theme/enprive_m3e_theme.dart`, `lib/core/theme/enprive_theme.dart`, `lib/widgets/navigation/enprive_navigation_shell.dart`)**:
+    - **(a) Filled vs. Outlined Icons**: Selected destinations render filled Material icons (`Icons.shield`, `Icons.receipt_long`, `Icons.auto_stories`) while unselected destinations stay outlined (`Icons.shield_outlined`, `Icons.receipt_long_outlined`, `Icons.auto_stories_outlined`) across both `M3ENavigationBar` and `M3ENavigationRail`.
+    - **(b) Distinct Surface Tone**: Light-mode `M3ENavigationBar` uses `surfaceContainerHigh` (`#F2F1EC`), one clear tonal step deeper than `#FBFBF8`, while dark mode retains `surfaceContainer` (`#221F1C`).
+    - **(c) Selected Label Accent & Weight**: Introduced `EnpriveM3ENavigationBarTheme` (`activeLabelWeight: FontWeight.w600`, `inactiveLabelWeight: FontWeight.w500`, `activeLabelColor: scheme.primary`) and mirrored it in framework `NavigationBarThemeData`.
+  - **Tests & Goldens**:
+    - Updated `test/theme_and_deni_lod_test.dart`, `test/m3e_custom_cards_test.dart`, `test/d5_navigation_shell_test.dart`, and the 18 light-mode Deni golden PNGs (`test/goldens/deni_*_light*.png`) for the new light surface tokens, card outlines, and NavigationBar specs.
+  - **WCAG 2.1 Contrast Verification (all pairs pass AA; most exceed AAA)**:
+    - `onSurface` (`#1E1B18`) on `#FBFBF8`: **16.53:1** | on `#FFFFFF`: **17.14:1** | on `#EAE8E1`: **13.98:1**
+    - `onSurfaceVariant` (`#4C463E`) on `#FBFBF8`: **8.99:1** | on `#FFFFFF`: **9.32:1** | on `#F2F1EC` (inactive nav): **8.24:1**
+    - `primary` (`#006A60`) on `#FBFBF8`: **6.27:1** | on `#FFFFFF`: **6.50:1** | on `#F2F1EC` (active nav label): **5.75:1**
+    - `onSecondaryContainer` (`#364B47`) on `secondaryContainer` (`#D0E7E2`, active nav icon): **7.19:1**
+    - `onPrimary` (`#FFFFFF`) on `primary` (`#006A60`): **6.50:1** | `error` (`#BA1A1A`) on `#FFFFFF`: **6.46:1** | `outline` (`#7E766D`) on `#FBFBF8`: **4.31:1**
+    - Dark mode active nav label `primary` (`#75D7C8`) on `#221F1C`: **9.61:1** (unchanged dark surfaces: `onSurface` `#E8E1DC` on `#151310` = **14.34:1**).
+- **Challenges & Root-Cause Fixes**:
+  - *Challenge 1*: First emulator inspection revealed a double concentric border around `EnpriveMaterialCardSurface` cards (Check's Quick Settings Companion card and Settings preference tiles) because both `AnimatedContainer` and its inner `M3ECard` painted a 1px border.
+    - *Fix*: Removed `border:` from the inner `M3ECard` so `AnimatedContainer` owns the single crisp 1px `outlineVariant` outline.
+  - *Challenge 2*: `Icons.menu_book_outlined` and `Icons.menu_book` looked nearly identical in the bottom bar, and Learn diagram outer cards (`surfaceContainerLow` = `#FFFFFF`) blended into `#FBFBF8` without an outline.
+    - *Fix*: Switched Learn's icon pair to `Icons.auto_stories_outlined` / `Icons.auto_stories` (clear hollow-vs-filled distinction) and added light-mode `outlineVariant` borders to the 9 Learn diagram wrappers plus `#F2F1EC` surface tone to the pinned Listen bar.
+- **Verification**:
+  - `flutter analyze`: **0 issues found**.
+  - `flutter test`: **393/393 tests passed**.
+  - `flutter build apk --debug --target-platform android-arm64`: **Success**.
+  - Emulator `emulator-5556` (`Pixel_9_Design`, dedicated port 5556, killed cleanly after capture; `emulator-5554` untouched): Captured and visually inspected all 7 before/after pairs in `/Users/mi-tech/firstmate/data/enprive-paper-white/shots/` (`Check` light & dark, `Receipts`, `Learn` list & Lesson 1, `Settings`, and `Result` screen), with zero visual defects.
+- **Next Immediate Action**: Push `fm/enprive-paper-white` and open ready-for-review PR against `main`.
+- **Recommended Model for Next Turn**: Gemini 4 Argon
+
+---
+
 ## Upcoming Iterations Queue (From Docs & Architecture Review)
 
 1. **D5.3 Core Flow Streamlining (D5.3-B+) & D5.4 Offline Learn MVP**

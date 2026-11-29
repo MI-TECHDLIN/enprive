@@ -54,6 +54,8 @@ class EnpriveLinkedAppSection extends StatelessWidget {
 
     final m3e = EnpriveM3ETheme.of(context);
     final scheme = m3e.colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final cardBorder = isDark ? null : Border.all(color: scheme.outlineVariant);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final snapshot = report.snapshot;
     final displayAppName = snapshot.appName.trim().isNotEmpty
@@ -71,6 +73,7 @@ class EnpriveLinkedAppSection extends StatelessWidget {
           decoration: BoxDecoration(
             color: scheme.surfaceContainer,
             borderRadius: BorderRadius.circular(EnpriveRadii.card),
+            border: cardBorder,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -202,6 +205,7 @@ class EnpriveLinkedAppSection extends StatelessWidget {
             decoration: BoxDecoration(
               color: scheme.surfaceContainer,
               borderRadius: BorderRadius.circular(EnpriveRadii.card),
+              border: cardBorder,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -257,6 +261,7 @@ class EnpriveLinkedAppSection extends StatelessWidget {
             decoration: BoxDecoration(
               color: scheme.surfaceContainerLow,
               borderRadius: BorderRadius.circular(EnpriveRadii.lg),
+              border: cardBorder,
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -302,6 +307,7 @@ class _UnlinkedAppCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final m3e = EnpriveM3ETheme.of(context);
     final scheme = m3e.colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
       key: const Key('review_result_link_app_card'),
@@ -309,6 +315,7 @@ class _UnlinkedAppCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: scheme.surfaceContainer,
         borderRadius: BorderRadius.circular(EnpriveRadii.card),
+        border: isDark ? null : Border.all(color: scheme.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -592,6 +599,7 @@ class EnprivePermissionComparisonList extends StatelessWidget {
                         ? l10n.permissionAllowedOnPhone
                         : l10n.permissionNotAllowedOnPhone);
 
+              final isDark = Theme.of(context).brightness == Brightness.dark;
               return Container(
                 padding: const EdgeInsetsDirectional.fromSTEB(12, 14, 16, 14),
                 decoration: BoxDecoration(
@@ -600,6 +608,8 @@ class EnprivePermissionComparisonList extends StatelessWidget {
                     index: idx,
                     count: report.items.length,
                   ),
+                  border:
+                      isDark ? null : Border.all(color: scheme.outlineVariant),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,

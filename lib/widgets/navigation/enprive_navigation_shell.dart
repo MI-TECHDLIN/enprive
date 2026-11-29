@@ -110,6 +110,10 @@ class EnpriveNavigationShell extends StatelessWidget {
           final isCompact = width < EnpriveBreakpoints.medium;
 
           if (isCompact) {
+            final isDark = Theme.of(context).brightness == Brightness.dark;
+            final navBarSurfaceColor = isDark
+                ? scheme.surfaceContainer
+                : scheme.surfaceContainerHigh;
             final barTheme = textScale > 1.25
                 ? m3e.copyWith(
                     badgeTheme: m3e.badgeTheme.copyWith(
@@ -122,7 +126,7 @@ class EnpriveNavigationShell extends StatelessWidget {
               extendBody: false,
               body: bodyBuilder(context, true),
               bottomNavigationBar: ColoredBox(
-                color: scheme.surfaceContainer,
+                color: navBarSurfaceColor,
                 child: Padding(
                   padding: EdgeInsets.only(top: textScale > 1.3 ? 6.0 : 0.0),
                   child: M3ETheme(
@@ -136,29 +140,29 @@ class EnpriveNavigationShell extends StatelessWidget {
                       size: M3ENavBarSize.small,
                       labelBehavior: M3ENavBarLabelBehavior.alwaysShow,
                       indicatorStyle: M3ENavBarIndicatorStyle.pill,
-                      backgroundColor: scheme.surfaceContainer,
+                      backgroundColor: navBarSurfaceColor,
                       indicatorColor: scheme.secondaryContainer,
                       elevation: 0,
                       safeArea: true,
                       semanticLabel: l10n.semanticsPrimaryNavigation,
                       destinations: [
                         M3ENavigationBarDestination(
-                          icon: const Icon(LucideIcons.shield),
-                          selectedIcon: const Icon(LucideIcons.shieldCheck),
+                          icon: const Icon(Icons.shield_outlined),
+                          selectedIcon: const Icon(Icons.shield),
                           label: l10n.navCheck,
                           semanticLabel: l10n.navCheck,
                         ),
                         M3ENavigationBarDestination(
-                          icon: const Icon(LucideIcons.receiptText),
-                          selectedIcon: const Icon(LucideIcons.receiptText),
+                          icon: const Icon(Icons.receipt_long_outlined),
+                          selectedIcon: const Icon(Icons.receipt_long),
                           label: l10n.navReceipts,
                           semanticLabel: receiptsCount > 0
                               ? '${l10n.navReceipts} ($receiptsCount)'
                               : l10n.navReceipts,
                         ),
                         M3ENavigationBarDestination(
-                          icon: const Icon(LucideIcons.bookOpen),
-                          selectedIcon: const Icon(LucideIcons.bookOpenCheck),
+                          icon: const Icon(Icons.auto_stories_outlined),
+                          selectedIcon: const Icon(Icons.auto_stories),
                           label: l10n.navLearn,
                           semanticLabel: l10n.navLearn,
                         ),
@@ -191,22 +195,22 @@ class EnpriveNavigationShell extends StatelessWidget {
                     M3ENavigationRailSection(
                       destinations: [
                         M3ENavigationRailDestination(
-                          icon: const Icon(LucideIcons.shield),
-                          selectedIcon: const Icon(LucideIcons.shieldCheck),
+                          icon: const Icon(Icons.shield_outlined),
+                          selectedIcon: const Icon(Icons.shield),
                           label: l10n.navCheck,
                           semanticLabel: l10n.navCheck,
                         ),
                         M3ENavigationRailDestination(
-                          icon: const Icon(LucideIcons.receiptText),
-                          selectedIcon: const Icon(LucideIcons.receiptText),
+                          icon: const Icon(Icons.receipt_long_outlined),
+                          selectedIcon: const Icon(Icons.receipt_long),
                           label: l10n.navReceipts,
                           semanticLabel: receiptsCount > 0
                               ? '${l10n.navReceipts} ($receiptsCount)'
                               : l10n.navReceipts,
                         ),
                         M3ENavigationRailDestination(
-                          icon: const Icon(LucideIcons.bookOpen),
-                          selectedIcon: const Icon(LucideIcons.bookOpenCheck),
+                          icon: const Icon(Icons.auto_stories_outlined),
+                          selectedIcon: const Icon(Icons.auto_stories),
                           label: l10n.navLearn,
                           semanticLabel: l10n.navLearn,
                         ),

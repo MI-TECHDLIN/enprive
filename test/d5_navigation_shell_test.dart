@@ -113,6 +113,40 @@ void main() {
         expect(find.text('Learn'), findsOneWidget);
         expect(find.byKey(const Key('nav_settings_btn')), findsOneWidget);
 
+        final navBar = tester.widget<M3ENavigationBar>(
+          find.byKey(const Key('enprive_m3e_nav_bar')),
+        );
+        expect(
+          navBar.backgroundColor,
+          const Color(0xFFF2F1EC),
+          reason:
+              'Light mode NavigationBar uses surfaceContainerHigh so it sits a step deeper than #FBFBF8 page background',
+        );
+        expect(
+          (navBar.destinations[0].icon as Icon).icon,
+          Icons.shield_outlined,
+        );
+        expect(
+          (navBar.destinations[0].selectedIcon as Icon).icon,
+          Icons.shield,
+        );
+        expect(
+          (navBar.destinations[1].icon as Icon).icon,
+          Icons.receipt_long_outlined,
+        );
+        expect(
+          (navBar.destinations[1].selectedIcon as Icon).icon,
+          Icons.receipt_long,
+        );
+        expect(
+          (navBar.destinations[2].icon as Icon).icon,
+          Icons.auto_stories_outlined,
+        );
+        expect(
+          (navBar.destinations[2].selectedIcon as Icon).icon,
+          Icons.auto_stories,
+        );
+
         // Switch to Learn tab -> single header, sculpted 2x2 folder cards, interactive guide sheet
         await tester.tap(find.text('Learn'));
         await tester.pump();

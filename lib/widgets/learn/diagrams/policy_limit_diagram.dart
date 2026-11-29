@@ -65,6 +65,9 @@ class PolicyLimitDiagram extends StatelessWidget {
           decoration: BoxDecoration(
             color: scheme.surfaceContainerLow,
             borderRadius: BorderRadius.circular(EnpriveRadii.card),
+            border: Theme.of(context).brightness == Brightness.dark
+                ? null
+                : Border.all(color: scheme.outlineVariant),
           ),
           child: LayoutBuilder(
             builder: (context, constraints) {
