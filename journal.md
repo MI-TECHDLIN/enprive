@@ -13,6 +13,19 @@
 
 ---
 
+## Iteration 68: Add Fourth and Fifth Medium Articles to README (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-readme-links-2` (based on `main` `ace7be4`)
+- **Models Used**: Gemini 4 Neon
+- **What Was Built / Changed** (docs only, no app code):
+  - Added the fourth and fifth Medium articles ("How to read Enprive's evidence" and "Why I built Enprive") to the `### Articles` list under `## Watch and read` in `README.md`, keeping lessons 1 through 4 in order with "Why I built Enprive" at the end.
+- **Challenges & Root-Cause Fixes**: None.
+- **Verification**: Docs only (no Dart or Kotlin changes, so `flutter analyze`, `flutter test`, and Gradle were not run). Verified both link labels and URLs and checked for zero em dashes or en dashes in the diff.
+- **Next**: Physical Gemini Nano phone run, Play Integrity on a signed release build, and adding future Medium articles to the `### Articles` list as they are published. Recommended model: Argon or Opus 5.5 for feature work.
+
+---
+
 ## Iteration 67: Add "Watch and read" Video and Article Links to README (2026-11-29)
 
 - **Date**: 2026-11-29
