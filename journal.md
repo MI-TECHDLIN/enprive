@@ -13,6 +13,24 @@
 
 ---
 
+## Iteration 66: README App Check Evidence, Roadmap, Nano Wording, Fresh Screenshots (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-readme-appcheck` (based on `main` `bed2f83`)
+- **Models Used**: Claude Sonnet 5.5
+- **What Was Built / Changed** (docs only, no app code):
+  - Added `docs/images/enprive-app-check-metrics.png` (Firebase console: Basic enforced, Replay off, 30 of 35 requests verified over 7 days; checked, no ids, keys, or emails) with alt text and caption in the README.
+  - Rewrote the App Check row in "Where things stand" and the Gemini Nano wording ("Honest limits today", status table, roadmap) as plain statements of behaviour, without claiming a physical Nano test.
+  - Replaced sample app references with a synthetic paste based example policy in "See it" and "For hackathon judges".
+  - Added an "After the hackathon" section listing three planned, not built features.
+  - Recaptured `enprive-home.webp`, `enprive-result.webp`, `enprive-ar-home.webp` (540x1212) from current `main` on the `Pixel_9_Design` emulator (port 5556) using a pasted example policy.
+  - Outside the repo: applied the same corrections to the Devpost draft.
+- **Challenges & Root-Cause Fixes**: The first emulator boot repeatedly showed "System UI isn't responding" because the host was short on memory; a clean wipe-data boot fixed it.
+- **Verification**: Docs and images only. No Dart or Kotlin changes, so `flutter analyze` and `flutter test` were not re-run. Screenshots viewed by hand.
+- **Next**: Physical Gemini Nano phone run, Play Integrity on a signed release build. Recommended model: Argon or Opus 5.5 for feature work.
+
+---
+
 ## Iteration 65: "Ask the App Maker" Quote-Locked Inquiry Letter (2026-11-29)
 
 - **Date**: 2026-11-29
