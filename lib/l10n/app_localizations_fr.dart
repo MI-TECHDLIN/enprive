@@ -2669,4 +2669,157 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quoteCollapsibleDefaultHeader => 'Extrait exact de la politique';
+
+  @override
+  String get askMakerCardTitle => 'Demander au créateur de l\'app';
+
+  @override
+  String get askMakerCardSubtitle =>
+      'Préparez un message poli avec les citations exactes trouvées par Enprive dans la politique.';
+
+  @override
+  String get askMakerBtnOpen => 'Écrire un message';
+
+  @override
+  String get askMakerSingleFindingBtn =>
+      'Interroger le créateur sur cette citation';
+
+  @override
+  String get askMakerSheetTitle => 'Demander au créateur de l\'app';
+
+  @override
+  String askMakerQuotesUsedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Basé sur $count citations vérifiées',
+      one: 'Basé sur 1 citation vérifiée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get askMakerEmailFieldLabel => 'E-mail du développeur (facultatif)';
+
+  @override
+  String get askMakerEmailFoundHint => 'Trouvé dans le texte de la politique';
+
+  @override
+  String get askMakerEmailEmptyHint =>
+      'Ajoutez une adresse e-mail ou laissez vide pour la choisir dans votre app de messagerie';
+
+  @override
+  String get askMakerSubjectFieldLabel => 'Objet';
+
+  @override
+  String askMakerDefaultSubject(String appName) {
+    return 'Questions de confidentialité concernant $appName';
+  }
+
+  @override
+  String get askMakerBodyFieldLabel =>
+      'Votre message (vous pouvez tout modifier)';
+
+  @override
+  String get askMakerResetDraftBtn => 'Réinitialiser le brouillon';
+
+  @override
+  String get askMakerPolishWithCloudBtn =>
+      'Affiner les questions avec l\'IA cloud';
+
+  @override
+  String get askMakerPolishingStatus => 'Affinage des questions...';
+
+  @override
+  String get askMakerConsentTitle => 'Affiner les questions avec l\'IA cloud ?';
+
+  @override
+  String get askMakerConsentDisclosure =>
+      'Pour affiner ces questions dans le cloud, Enprive n\'enverra que les citations vérifiées affichées ci-dessus (avec les données personnelles masquées) pour cette seule demande. Vos modifications, adresses e-mail, apps et autorisations du téléphone ne sont jamais envoyées.';
+
+  @override
+  String get askMakerSelfSendNotice =>
+      'Enprive n\'envoie jamais de message à votre place. Vous relisez et envoyez vous-même.';
+
+  @override
+  String get askMakerBtnCopy => 'Copier';
+
+  @override
+  String get askMakerBtnShare => 'Partager';
+
+  @override
+  String get askMakerBtnEmail => 'Ouvrir dans l\'app e-mail';
+
+  @override
+  String get askMakerCopiedSnack => 'Message copié dans le presse-papiers.';
+
+  @override
+  String get askMakerNoEmailAppSnack =>
+      'Aucune app de messagerie n\'a été trouvée sur ce téléphone. Votre message a été copié dans le presse-papiers.';
+
+  @override
+  String get askMakerShareUnavailableSnack =>
+      'Impossible d\'ouvrir le menu de partage sur ce téléphone. Votre message a été copié dans le presse-papiers.';
+
+  @override
+  String get askMakerCloudFallbackSnack =>
+      'L\'affinage dans le cloud est indisponible. Votre brouillon hors ligne est conservé.';
+
+  @override
+  String get askMakerReplaceEditsTitle => 'Remplacer vos modifications ?';
+
+  @override
+  String get askMakerReplaceEditsBody =>
+      'Vous avez modifié ce message. L\'affinage avec l\'IA cloud mettra à jour les questions tout en gardant les citations exactes de la politique.';
+
+  @override
+  String get askMakerReplaceEditsConfirm => 'Mettre à jour';
+
+  @override
+  String askMakerTemplateGreeting(String appName) {
+    return 'Bonjour l\'équipe de $appName,';
+  }
+
+  @override
+  String get askMakerTemplateIntro =>
+      'J\'examine votre application pour un enfant et j\'ai quelques questions sur votre politique de confidentialité :';
+
+  @override
+  String get askMakerTemplateQuotePrefix => 'Votre politique indique :';
+
+  @override
+  String get askMakerTemplateQuestionPrefix => 'Question :';
+
+  @override
+  String get askMakerTemplateClosing =>
+      'Merci d\'aider les parents et les enseignants à comprendre comment votre application traite les données des enfants.';
+
+  @override
+  String get askMakerQuestionSharing =>
+      'Quels partenaires tiers précis reçoivent ces données, et puis-je désactiver le partage externe ou les identifiants publicitaires pour le compte d\'un enfant ?';
+
+  @override
+  String get askMakerQuestionTracking =>
+      'L\'application fonctionne-t-elle pour un enfant si l\'accès à la localisation est désactivé, et combien de temps les données de localisation sont-elles conservées ?';
+
+  @override
+  String get askMakerQuestionRetention =>
+      'Pouvons-nous refuser que les enregistrements d\'un enfant soient conservés ou utilisés pour entraîner des modèles, et comment un parent ou un enseignant peut-il demander leur suppression complète ?';
+
+  @override
+  String get askMakerQuestionDataCollection =>
+      'Quelles fonctionnalités de l\'application ont besoin de ces informations, et sont-elles associées au profil d\'un enfant entre plusieurs sessions ?';
+
+  @override
+  String get askMakerQuestionParentalConsent =>
+      'Quelles fonctions essentielles d\'apprentissage ou pour enfants restent accessibles lorsque les autorisations facultatives sont désactivées ?';
+
+  @override
+  String get askMakerPhonePermSectionTitle =>
+      'Question sur les autorisations du téléphone (observé sur ce téléphone, absent du texte de la politique)';
+
+  @override
+  String askMakerPhonePermQuestion(String permissions) {
+    return 'Sur ce téléphone Android, l\'application demande $permissions, ce que je n\'ai pas vu expliqué dans votre politique de confidentialité. Pourquoi l\'application le demande-t-elle, et un enfant peut-il l\'utiliser sans l\'autoriser ?';
+  }
 }

@@ -23,6 +23,7 @@ class FindingDetailScreen extends StatelessWidget {
   final String? reviewChipLabel;
   final String snapshotDigest;
   final VoidCallback onAskDeni;
+  final VoidCallback? onAskAppMaker;
 
   const FindingDetailScreen({
     super.key,
@@ -32,6 +33,7 @@ class FindingDetailScreen extends StatelessWidget {
     required this.proofLabel,
     required this.snapshotDigest,
     required this.onAskDeni,
+    this.onAskAppMaker,
     this.reviewChipLabel,
   });
 
@@ -298,10 +300,26 @@ class FindingDetailScreen extends StatelessWidget {
             heightFactor: 1,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 560),
-              child: EnpriveTactileButton(
-                key: const Key('finding_detail_ask_deni_btn'),
-                label: l10n.askDeniAboutThis,
-                onPressed: onAskDeni,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (onAskAppMaker != null && finding.isSourceMatched) ...[
+                    EnpriveTactileButton(
+                      key: const Key('finding_detail_ask_maker_btn'),
+                      label: l10n.askMakerSingleFindingBtn,
+                      variant: EnpriveButtonVariant.tonal,
+                      leading: const Icon(LucideIcons.mailQuestion, size: 18),
+                      onPressed: onAskAppMaker,
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                  EnpriveTactileButton(
+                    key: const Key('finding_detail_ask_deni_btn'),
+                    label: l10n.askDeniAboutThis,
+                    onPressed: onAskDeni,
+                  ),
+                ],
               ),
             ),
           ),

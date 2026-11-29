@@ -2648,4 +2648,156 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get quoteCollapsibleDefaultHeader =>
       'Genauer Auszug aus der Datenschutzerklärung';
+
+  @override
+  String get askMakerCardTitle => 'App-Anbieter fragen';
+
+  @override
+  String get askMakerCardSubtitle =>
+      'Entwerfen Sie eine höfliche Nachricht mit den genauen Zitaten aus der Erklärung, die Enprive gefunden hat.';
+
+  @override
+  String get askMakerBtnOpen => 'Nachricht schreiben';
+
+  @override
+  String get askMakerSingleFindingBtn => 'Anbieter zu diesem Zitat fragen';
+
+  @override
+  String get askMakerSheetTitle => 'App-Anbieter fragen';
+
+  @override
+  String askMakerQuotesUsedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Auf Basis von $count geprüften Zitaten',
+      one: 'Auf Basis von 1 geprüften Zitat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get askMakerEmailFieldLabel => 'E-Mail des Anbieters (optional)';
+
+  @override
+  String get askMakerEmailFoundHint =>
+      'Im Text der Datenschutzerklärung gefunden';
+
+  @override
+  String get askMakerEmailEmptyHint =>
+      'E-Mail-Adresse eingeben oder leer lassen, um sie in Ihrer Mail-App zu wählen';
+
+  @override
+  String get askMakerSubjectFieldLabel => 'Betreff';
+
+  @override
+  String askMakerDefaultSubject(String appName) {
+    return 'Datenschutzfragen zu $appName';
+  }
+
+  @override
+  String get askMakerBodyFieldLabel =>
+      'Ihre Nachricht (jeder Teil ist bearbeitbar)';
+
+  @override
+  String get askMakerResetDraftBtn => 'Entwurf zurücksetzen';
+
+  @override
+  String get askMakerPolishWithCloudBtn => 'Fragen mit Cloud-KI verfeinern';
+
+  @override
+  String get askMakerPolishingStatus => 'Fragen werden verfeinert...';
+
+  @override
+  String get askMakerConsentTitle => 'Fragen mit Cloud-KI verfeinern?';
+
+  @override
+  String get askMakerConsentDisclosure =>
+      'Um diese Fragen in der Cloud zu verfeinern, sendet Enprive für diese eine Anfrage nur die oben gezeigten geprüften Zitate (mit ausgeblendeten persönlichen Angaben). Ihre Änderungen, E-Mail-Adressen, Apps und Geräteberechtigungen werden niemals gesendet.';
+
+  @override
+  String get askMakerSelfSendNotice =>
+      'Enprive sendet niemals Nachrichten für Sie. Sie prüfen und versenden alles selbst.';
+
+  @override
+  String get askMakerBtnCopy => 'Kopieren';
+
+  @override
+  String get askMakerBtnShare => 'Teilen';
+
+  @override
+  String get askMakerBtnEmail => 'In Mail-App öffnen';
+
+  @override
+  String get askMakerCopiedSnack => 'Nachricht in die Zwischenablage kopiert.';
+
+  @override
+  String get askMakerNoEmailAppSnack =>
+      'Auf diesem Gerät wurde keine Mail-App gefunden. Ihre Nachricht wurde stattdessen in die Zwischenablage kopiert.';
+
+  @override
+  String get askMakerShareUnavailableSnack =>
+      'Das Teilen-Menü konnte auf diesem Gerät nicht geöffnet werden. Ihre Nachricht wurde stattdessen in die Zwischenablage kopiert.';
+
+  @override
+  String get askMakerCloudFallbackSnack =>
+      'Cloud-Verfeinerung war nicht verfügbar. Ihr Offline-Entwurf bleibt erhalten.';
+
+  @override
+  String get askMakerReplaceEditsTitle => 'Ihre Änderungen ersetzen?';
+
+  @override
+  String get askMakerReplaceEditsBody =>
+      'Sie haben diese Nachricht bearbeitet. Die Cloud-KI aktualisiert die Fragen und behält die genauen Zitate bei.';
+
+  @override
+  String get askMakerReplaceEditsConfirm => 'Entwurf aktualisieren';
+
+  @override
+  String askMakerTemplateGreeting(String appName) {
+    return 'Hallo Team von $appName,';
+  }
+
+  @override
+  String get askMakerTemplateIntro =>
+      'ich prüfe Ihre App für ein Kind und habe ein paar Fragen zu Ihrer Datenschutzerklärung:';
+
+  @override
+  String get askMakerTemplateQuotePrefix => 'In Ihrer Erklärung steht:';
+
+  @override
+  String get askMakerTemplateQuestionPrefix => 'Frage:';
+
+  @override
+  String get askMakerTemplateClosing =>
+      'Vielen Dank, dass Sie Eltern und Lehrkräften helfen zu verstehen, wie Ihre App mit Kinderdaten umgeht.';
+
+  @override
+  String get askMakerQuestionSharing =>
+      'Welche konkreten Drittanbieter erhalten diese Daten, und kann ich die Weitergabe nach außen oder Werbe-IDs für ein Kinderkonto abschalten?';
+
+  @override
+  String get askMakerQuestionTracking =>
+      'Funktioniert die App für ein Kind auch ohne Standortzugriff, und wie lange werden Standortdaten gespeichert?';
+
+  @override
+  String get askMakerQuestionRetention =>
+      'Können wir verhindern, dass Aufnahmen eines Kindes gespeichert oder für Modelltraining genutzt werden, und wie können Eltern oder Lehrkräfte die vollständige Löschung anfordern?';
+
+  @override
+  String get askMakerQuestionDataCollection =>
+      'Welche App-Funktionen benötigen diese Angaben, und werden sie über mehrere Sitzungen mit einem Kinderprofil verknüpft?';
+
+  @override
+  String get askMakerQuestionParentalConsent =>
+      'Welche wichtigen Lern- oder Kinderfunktionen bleiben nutzbar, wenn optionale Berechtigungen ausgeschaltet sind?';
+
+  @override
+  String get askMakerPhonePermSectionTitle =>
+      'Frage zu Geräteberechtigungen (auf diesem Gerät gesehen, nicht im Text der Erklärung)';
+
+  @override
+  String askMakerPhonePermQuestion(String permissions) {
+    return 'Auf diesem Android-Gerät fordert die App $permissions an, was ich in Ihrer Datenschutzerklärung nicht erklärt gefunden habe. Warum fragt die App danach, und kann ein Kind die App auch ohne Erlaubnis nutzen?';
+  }
 }

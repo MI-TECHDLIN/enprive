@@ -875,6 +875,64 @@ class HybridAiBridge {
     if (map.isEmpty || map.containsKey('error')) return null;
     return AppPermissionSnapshot.fromMap(map);
   }
+
+  /// Opens Android's native share chooser (`ACTION_SEND`, `text/plain`) with
+  /// [subject] and [text]. Never sends anything automatically.
+  Future<bool> sharePlainText({
+    required String text,
+    String? subject,
+    String? chooserTitle,
+  }) async {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return false;
+    try {
+      final res = await _channel.invokeMethod<bool>('sharePlainText', {
+        'text': trimmed,
+        if (subject != null && subject.trim().isNotEmpty)
+          'subject': subject.trim(),
+        if (chooserTitle != null && chooserTitle.trim().isNotEmpty)
+          'chooserTitle': chooserTitle.trim(),
+      });
+      return res ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
+  /// Opens the user's installed Android email app in compose mode via
+  /// `ACTION_SENDTO` (`mailto:`). Never sends email automatically.
+  Future<EmailComposeOutcome> composeEmail({
+    String? to,
+    required String subject,
+    required String body,
+  }) async {
+    final trimmedBody = body.trim();
+    if (trimmedBody.isEmpty) return EmailComposeOutcome.failed;
+    try {
+      final res = await _channel.invokeMethod<String>('composeEmail', {
+        if (to != null && to.trim().isNotEmpty) 'to': to.trim(),
+        'subject': subject.trim(),
+        'body': trimmedBody,
+      });
+      return switch (res?.trim().toLowerCase()) {
+        'launched' => EmailComposeOutcome.launched,
+        'no_email_app' => EmailComposeOutcome.noEmailApp,
+        _ => EmailComposeOutcome.failed,
+      };
+    } on PlatformException {
+      return EmailComposeOutcome.failed;
+    } on MissingPluginException {
+      return EmailComposeOutcome.noEmailApp;
+    }
+  }
+}
+
+enum EmailComposeOutcome {
+  launched,
+  noEmailApp,
+  failed,
 }
 
 class InstalledAppEntry {

@@ -13,6 +13,46 @@
 
 ---
 
+## Iteration 14 — "Ask the App Maker" Quote-Locked Inquiry Letter
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-ask-maker` (based on `main` `7176899`)
+- **Models Used**: Gemini 4 Neon
+- **Skills & References Used**: `flutter-apply-architecture-best-practices`, `mobile-app-ui-design`, `material-3`, `flutter-setup-localization`, `flutter-build-responsive-layout`, `dart-add-unit-test`, `flutter-add-widget-test`, `dart-run-static-analysis`
+- **What Was Built / Changed**:
+  - **Quote-Locked Inquiry Domain Layer (`lib/domain/review/developer_letter_builder.dart`, `lib/domain/review/review_coordinator.dart`)**:
+    - Built `DeveloperContactExtractor` running strictly on-device against `receipt.snapshotText` to detect developer contact emails (filtering RFC 2606 example/reserved domains and ranking `privacy@`/`dpo@`/`support@` addresses first) without ever sending contact emails to cloud prompts.
+    - Built `DeveloperLetterBuilder` generating polite, plain-language letters (greeting, intro, 2 to 4 severity-ordered questions citing only `EvidenceStatus.sourceMatched` verbatim quotes, and closing) with offline deterministic defaults across all 12 locales.
+    - Enforced locked Option A audit rules: unverified and `deviceObserved` findings are never quoted as policy text; when an installed app is linked and has undisclosed Android permissions, a clearly separated local *"Phone permission question (seen on this phone, not in the policy text)"* note is appended strictly on-device and excluded from every AI prompt and cloud payload.
+    - Added `ReviewCoordinator.generateDeveloperLetter` following Enprive's 3-tier hybrid contract: instant offline deterministic draft -> automatic `ONLY_ON_DEVICE` Gemini Nano question polish (`task: "draft_developer_questions"`) when available -> optional per-request `ONLY_IN_CLOUD` polish behind `CloudConsentSheet` with local `PiiRedactor` scrubbing and 0 automatic retries. Dart stitches immutable `finding.exactExcerpt` quotes back onto validated model question sentences and drops invented finding IDs or certification claims.
+  - **Native Android Intents & Prompt (`android/app/src/main/kotlin/com/example/enprive/DeveloperMessageIntents.kt`, `MainActivity.kt`, `AndroidManifest.xml`, `lib/services/platform/hybrid_ai_bridge.dart`)**:
+    - Added `"draft_developer_questions"` structured JSON prompt case in `MainActivity.kt`.
+    - Added native Kotlin `"sharePlainText"` (`Intent.ACTION_SEND` chooser) and `"composeEmail"` (`Intent.ACTION_SENDTO` `mailto:` prefilled with recipient, subject, and body) handlers on `com.enprive/hybrid_ai` with zero new Flutter plugins (`url_launcher`/`share_plus` avoided per audit), plus `<queries>` `mailto` declaration in `AndroidManifest.xml`.
+  - **Material 3 Expressive UI (`lib/widgets/review/ask_app_maker_sheet.dart`, `lib/screens/review_result_screen.dart`, `lib/screens/finding_detail_screen.dart`)**:
+    - Added `AskAppMakerActionCard` on `ReviewResultScreen` (shared automatically by fresh checks and opened saved receipts whenever `receipt.sourceMatchedCount > 0`) and a secondary `"Ask the app maker about this quote"` tonal button on `FindingDetailScreen` for `sourceMatched` findings.
+    - Built `AskAppMakerSheet` with editable developer email, subject, and message body fields, `Reset draft`, optional consented cloud polish with edit-replacement guard dialog, clear self-send reassurance (*"Enprive never sends messages for you. You review and send this yourself."*), and adaptive `Copy` / `Share` / `Open in email app` actions with clipboard fallback when no email app is installed.
+  - **12-Locale Localization (`lib/l10n/app_*.arb`, regenerated `lib/l10n/app_localizations*.dart`)**:
+    - Added 40 `askMaker*` keys across all 12 locales following `docs/l10n_glossary.md` (zero em dashes, full CLDR plurals for Arabic and Russian), regenerated via `flutter gen-l10n`, and verified with `python3 tool/l10n_status.py --strict` (752/752 keys across all 11 secondary locales).
+  - **Tests & Documentation**:
+    - Added `test/developer_letter_builder_test.dart`, `test/ask_app_maker_sheet_test.dart`, and `android/app/src/test/kotlin/com/example/enprive/DeveloperMessageIntentsTest.kt`.
+    - Added humane, plain-language feature highlight and 43 KB WebP screenshot (`docs/images/enprive-ask-maker.webp`) to `README.md` and updated Devpost submission copy.
+- **Challenges & Root-Cause Fixes**:
+  - *Challenge 1*: At 200% text scale on a 320dp viewport, pinning both a multi-row header (with provenance and cloud polish pills) and a 3-button stacked footer caused a 265px vertical `RenderFlex` overflow in `AskAppMakerSheet`.
+  - *Fix*: Moved provenance and cloud polish chips inside the scrollable sheet body and adapted the bottom action bar to scroll with the sheet when `textScale >= 1.35`, height `< 560dp`, or the soft keyboard is open, while keeping it pinned with the self-send notice at standard scales.
+  - *Challenge 2*: Live emulator screenshot review showed `FilledButton.tonalIcon` with `FilledButton.styleFrom` rendering dark-teal primary color alongside the primary `Open in email app` button, and `Data Collection` voice-input findings receiving the same retention question template as `Retention & Voice` findings.
+  - *Fix*: Explicitly bound `backgroundColor: scheme.secondaryContainer` and `foregroundColor: scheme.onSecondaryContainer` on the tonal button for clear 3-tier M3E button hierarchy, and scoped `askMakerQuestionRetention` to retention/training/indefinite clauses so `Data Collection` findings produce distinct questions.
+- **Verification**:
+  - `flutter analyze --no-pub`: **0 issues found**.
+  - `flutter test --no-pub`: **407/407 tests passed** (14 new unit & widget tests covering offline drafts, quote immutability, PII/permission exclusion, hybrid fallback, copy/share/email actions, 200% text scale, dark mode, and Arabic RTL).
+  - `( cd android && ./gradlew :app:testDebugUnitTest --console=plain )`: **BUILD SUCCESSFUL** (including `DeveloperMessageIntentsTest`).
+  - `python3 tool/l10n_status.py --strict`: **752/752 keys across all 11 secondary locales, 0 errors**.
+  - `flutter build apk --debug --target-platform android-arm64`: **Success**.
+  - Emulator `emulator-5556` (`Pixel_9_Design`, started and stopped cleanly): Verified end-to-end with synthetic kids-app policy (`SunnyKids Reading`), captured and visually inspected `01_ask_maker_action.png`, `02_ask_maker_draft_sheet.png`, `03_ask_maker_draft_body.png`, and `04_ask_maker_share_sheet.png` in `/Users/mi-tech/firstmate/data/enprive-ask-maker/shots/`.
+- **Next Immediate Action**: Rebase on `origin/main` if needed, push `fm/enprive-ask-maker`, and open a ready-for-review PR against `main`.
+- **Recommended Model for Next Turn**: Gemini 4 Argon
+
+---
+
 ## Iteration 13 — Remove Built-In Sample Apps (EduTrack Classroom & CalmMath Kids) for Release Prep
 
 - **Date**: 2026-11-28
