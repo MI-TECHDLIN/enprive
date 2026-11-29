@@ -76,6 +76,25 @@ Instead of guessing what a vague policy really means for your child or classroom
 
 ---
 
+## Watch and read
+
+Short videos and plain-language articles on how privacy policies and phone permissions work for families and classrooms. These lessons also appear inside the app's Learn section as "Watch this lesson" cards.
+
+### Videos
+
+- [Lesson 1: What a privacy policy is](https://youtu.be/IRBUYB0n4-w)
+- [Lesson 2: Android permissions explained](https://www.youtube.com/watch?v=M_fX4B4PPks)
+- [Lesson 3: Who else gets your child's app data](https://youtu.be/yl2288TkOLE)
+- [Lesson 4: How to read Enprive's four layers of evidence](https://www.youtube.com/watch?v=bisugChbCbM)
+
+### Articles
+
+- [What a privacy policy is and what it cannot prove](https://medium.com/@ezechukwumiracle52/what-a-privacy-policy-is-and-what-it-cannot-prove-143e055bad27)
+- [Android permissions explained for parents and teachers](https://medium.com/@ezechukwumiracle52/android-permissions-explained-for-parents-and-teachers-29296eac7b23)
+- [Who else gets data: ads, analytics and outside companies](https://medium.com/@ezechukwumiracle52/who-else-gets-data-ads-analytics-and-outside-companies-42d76ca1fe9c)
+
+---
+
 ## Our privacy promises
 
 - **Your phone first.** App lists, permission snapshots, document parsing, and saved receipts stay on your phone.
