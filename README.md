@@ -14,13 +14,13 @@ Enprive is a calm Android privacy companion built for **Google #BuildHybridAI 20
 
 ## See it
 
-All screenshots come from the Android emulator and use the built-in **sample apps** (EduTrack Classroom and CalmMath Kids). No real apps or personal data are shown.
+All screenshots come from the Android emulator and use a made-up example policy that was pasted in. No real apps or personal data are shown.
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="docs/images/enprive-home.webp" alt="Enprive home screen with a Check an app button, a Paste terms or URL button, and two sample apps" width="240"><br><b>1. Start a check</b><br>Pick an app or paste a policy.</td>
+    <td align="center" width="33%"><img src="docs/images/enprive-home.webp" alt="Enprive home screen with a Check an app button and a Paste terms or URL button" width="240"><br><b>1. Start a check</b><br>Pick an app or paste a policy.</td>
     <td align="center" width="33%"><img src="docs/images/enprive-consent.webp" alt="Consent sheet listing exactly what would be sent, one hidden email address, with Review on this phone and Use cloud for this check buttons" width="240"><br><b>2. You choose how</b><br>Stay on your phone, or allow the cloud for this one check.</td>
-    <td align="center" width="33%"><img src="docs/images/enprive-result.webp" alt="Review result for the sample EduTrack Classroom app showing seven findings in five categories and a plain-language summary from Deni" width="240"><br><b>3. See the result</b><br>Findings by topic, and Deni's summary.</td>
+    <td align="center" width="33%"><img src="docs/images/enprive-result.webp" alt="Review result for a pasted example policy showing one third-party sharing finding with its exact quote and a plain-language summary from Deni" width="240"><br><b>3. See the result</b><br>Findings by topic, and Deni's summary.</td>
   </tr>
   <tr>
     <td align="center" width="33%"><img src="docs/images/enprive-evidence.webp" alt="List of findings where one finding is expanded to show the exact quote from the policy" width="240"><br><b>4. Check the evidence</b><br>Every finding can show the exact quote.</td>
@@ -94,7 +94,7 @@ Instead of guessing what a vague policy really means for your child or classroom
 ## Honest limits today
 
 - **Cloud checks depend on quota.** Cloud summaries and expressive voice run on a free tier. When the service is busy, Enprive falls back honestly to the offline scan and your phone's own voice.
-- **On-device Gemini Nano needs a supported phone**, such as a Pixel 10 or Galaxy S25 and newer. On other phones, Enprive uses the offline scanner or a consented cloud check. The Gemini Nano path is wired up but not yet proven on physical Gemini Nano hardware.
+- **On-device AI depends on your phone.** On phones that support Gemini Nano, such as Pixel 10 and Galaxy S25 and newer, Enprive uses on device AI. On other phones it uses the offline scanner, or a cloud check only with your yes.
 - **Translations are AI-drafted.** All 12 languages are complete, and Settings shows a notice while native speakers review them.
 - **Real-phone accessibility checks are pending** (TalkBack, Switch Access).
 
@@ -168,16 +168,32 @@ Enprive also calculates a document fingerprint (FNV-1a 64-bit and SHA-256, visib
 
 ## Where things stand
 
-Enprive is currently **paused while waiting for a real Gemini Nano phone** for physical-device testing.
+Enprive is currently **paused for physical-device testing** on a signed release build.
 
 | Area | Current status |
 | --- | --- |
 | Core app, intake, two-way linking, Deni, 8 Learn lessons, Quick Settings Companion, SQLite receipts | Built and merged on `main`; checked by automated suites (`flutter test` 392 tests, Kotlin JVM tests, `flutter analyze` 0 issues) and live walkthroughs on the Android 16 emulator (`Pixel_9` AVD). |
-| Firebase App Check | Debug limited-use token minting verified on the emulator. Production Play Integrity on a signed release build still needs a physical device. |
-| On-device Gemini Nano | Wired through Firebase AI Logic `ONLY_ON_DEVICE`, **not yet proven on physical Gemini Nano hardware**. |
+| Firebase App Check | Enforcement is **on** for Firebase AI Logic (replay protection is off). In the last 7 days, 30 of 35 requests (86%) were verified. The rest came from debug and test runs before their tokens were registered, and were rejected. Production Play Integrity on a signed release build on a physical device is still to be verified. See the [screenshot below](#firebase-app-check-in-the-console). |
+| On-device AI | On phones that support Gemini Nano, such as Pixel 10 and Galaxy S25 and newer, Enprive uses on device AI. On other phones it uses the offline scanner, or a cloud check only with your yes. |
 | Cloud summary and expressive voice | Consent gating, local redaction, single-attempt enforcement, and offline fallback are verified. Free-tier capacity limits sometimes force the fallback. |
 | Accessibility on a real phone | Pending (TalkBack, Switch Access, audio playback). |
 | Translations | All 12 languages complete (729 keys each), AI-drafted, native-speaker review pending. |
+
+### Firebase App Check in the console
+
+<p align="center">
+  <img src="docs/images/enprive-app-check-metrics.png" alt="Firebase console for Firebase AI Logic showing App Check Basic enforced and Replay off, with request metrics for the last 7 days: 86 percent verified (30 of 35), 0 outdated client, 6 percent unknown origin (2 of 35), 9 percent invalid (3 of 35)" width="640">
+</p>
+
+Firebase console, last 7 days: App Check is enforced for Firebase AI Logic, and 30 of 35 requests were verified.
+
+### After the hackathon
+
+These three ideas are **planned, not built**:
+
+1. **Shareable family or class report.** A one page, plain language summary a teacher can send to parents or a school, building on receipts and export.
+2. **Shared library of popular kids' apps.** Ready made checks of well known apps so parents get instant answers. This would be the first feature to need optional sign in and cloud storage, so it needs careful privacy rules and moderation.
+3. **"What actually leaves the phone."** Watching an app's live network traffic to fill the "still unknown" evidence layer. This is a research project.
 
 ---
 
@@ -221,6 +237,12 @@ Release signing keys (`android/key.properties`), private keystores, and Firebase
 
 ## For hackathon judges (#BuildHybridAI 2026)
 
+To try it in two minutes, tap **Paste terms or URL** on the Check tab and paste this made-up example policy:
+
+> We may share device information, such as your device model, advertising ID, and how you use the app, with advertising partners so they can show you ads. We also use analytics providers to measure how the app is used. We keep this information for as long as your account is active. To ask about your data, write to privacy@example.com.
+
+Then choose **Review on this phone**. Enprive hides the email address first, flags the advertising sharing sentence as a finding, and shows the exact quote. App Check status is in the [console screenshot above](#firebase-app-check-in-the-console).
+
 A quick map of where the hybrid AI and privacy-boundary mechanics live in the codebase:
 
 | Capability | Where to look |
@@ -238,13 +260,13 @@ A quick map of where the hybrid AI and privacy-boundary mechanics live in the co
 
 ## What this README does not promise
 
-Enprive is an informational privacy reading companion, **not** legal advice, **not** a school compliance certification tool, and **not** a network traffic monitor. Reading a policy and checking Android permissions cannot prove what an app's servers do in the background. Any item marked pending in **Where things stand** (including live Gemini Nano 4 on-device inference and physical-device Play Integrity) has not yet been proven on real hardware.
+Enprive is an informational privacy reading companion, **not** legal advice, **not** a school compliance certification tool, and **not** a network traffic monitor. Reading a policy and checking Android permissions cannot prove what an app's servers do in the background. Any item marked pending in **Where things stand** (including physical-device Play Integrity on a signed release build) has not yet been proven on real hardware.
 
 ---
 
 ## Roadmap
 
-- **Resume on a Gemini Nano 4 phone**: Verify real on-device Gemini Nano 4 inference, Play Integrity on a signed release build, physical TalkBack and audio quality, and real-device intake flows.
+- **Physical-device checks**: Run Gemini Nano 4 on a supported phone, verify Play Integrity on a signed release build, physical TalkBack and audio quality, and real-device intake flows.
 - **Native-speaker review**: All 12 languages are translated; next is native-speaker review of the AI-drafted text.
 - **#BuildHybridAI 2026 submission**: Complete pre-freeze checks (28 November 2026) and record the real-device demo before the 30 November 2026 deadline.
 - **After the competition**: Validate an education-focused workflow with parents and teachers before expanding checklists or institutional tools.
