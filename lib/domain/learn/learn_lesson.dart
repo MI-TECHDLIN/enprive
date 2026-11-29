@@ -92,17 +92,17 @@ const Map<String, LearnLessonVideo> learnLessonVideos = {
     seconds: 73,
   ),
   LearnLessonIds.androidPermissions: LearnLessonVideo(
-    url: null,
+    url: 'https://www.youtube.com/watch?v=M_fX4B4PPks',
     previewAsset: 'assets/images/learn_video/lesson_video_l2.jpg',
     seconds: 73,
   ),
   LearnLessonIds.thirdParties: LearnLessonVideo(
-    url: null,
+    url: 'https://youtu.be/yl2288TkOLE',
     previewAsset: 'assets/images/learn_video/lesson_video_l3.jpg',
     seconds: 79,
   ),
   LearnLessonIds.evidence: LearnLessonVideo(
-    url: null,
+    url: 'https://www.youtube.com/watch?v=bisugChbCbM',
     previewAsset: 'assets/images/learn_video/lesson_video_l4.jpg',
     seconds: 80,
   ),
