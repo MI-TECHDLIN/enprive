@@ -2797,4 +2797,272 @@ class AppLocalizationsJa extends AppLocalizations {
   String whatChangedMarkedSeenSnack(String appName) {
     return '$appNameの保存済み基準を更新しました。';
   }
+
+  @override
+  String get learnChildrensPrivacyFolderTitle => '子どものアカウント';
+
+  @override
+  String get learnChildrensPrivacyTitle => '子どものアカウントとプライバシー保護';
+
+  @override
+  String get learnChildrensPrivacySubtitle => '子ども向けアプリで保護者や先生が確認する4つのポイント';
+
+  @override
+  String get learnChildrensPrivacyIntro =>
+      '成長過程にある子どもには特別なプライバシー配慮が必要であり、守る責任は「同意」を押す子どもではなくアプリ提供元と大人にあります。年齢ルールは国によって異なるため、世界中の家庭や学校では次の4つの保護を確認します。';
+
+  @override
+  String get learnChildrensPrivacyStep1 =>
+      '年齢と保護者の同意：子ども用アカウントの作成や外部へのデータ共有の前に、保護者の同意を求めているか確認しましょう。年齢基準は国ごとに異なります（多くは13歳、16歳、18歳）。';
+
+  @override
+  String get learnChildrensPrivacyStep2 =>
+      '初期設定が非公開：大人が変更しない限り、位置情報の共有、公開プロフィール、広告の追跡が最初からオフになっている設定を探しましょう。';
+
+  @override
+  String get learnChildrensPrivacyStep3 =>
+      '最小限のデータと明確な削除方法：学習アプリは機能に必要な情報だけを求め、保護者が子どものデータを確認・削除する方法を分かりやすく示すべきです。';
+
+  @override
+  String get learnChildrensPrivacyStep4 =>
+      '子ども用と大人用を分ける：子どもが保護者のスマホやアカウントを使うと、大人として扱われることがあります。子ども用アカウントや管理プロフィールを使いましょう。';
+
+  @override
+  String get learnChildrensPrivacyStep5 =>
+      '参考情報のみ：Enpriveはプライバシーポリシーの記載とこの端末の権限を表示します。法的助言ではなく、各国の法令遵守を証明するものではありません。';
+
+  @override
+  String get learnChildrensPrivacyQuizQuestion =>
+      '子ども向けの学習アプリを設定するとき、最初に確認するのが最もよい点はどれですか？';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceA => 'アプリのアイコンが明るくかわいらしいかどうか';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceB =>
+      '保護者の同意、初期の非公開設定、データ削除方法が明確に書かれているか';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceC => 'アプリストアで無料ダウンロードできるかどうか';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackRight =>
+      '正解です。保護者の同意、初期の非公開設定、削除手順を確認すると、アプリが子どものデータをどう扱うと述べているか分かります。';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackWrong =>
+      '惜しいです。アイコンや無料かどうかでは子どものデータの扱いは分かりません。保護者の同意、初期の非公開設定、削除手順を確認しましょう。';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Title => '年齢と保護者の同意';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Detail =>
+      '年齢基準は国ごとに異なります（多くは13〜18歳）。保護者の確認手順を見ましょう。';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Title => '初期設定が非公開';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Detail =>
+      '位置共有、公開プロフィール、広告追跡は最初からオフが望ましいです。';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Title => '最小限のデータ';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Detail =>
+      '学習活動に本当に必要な情報だけを求めているか確認します。';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Title => '確認と削除';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Detail =>
+      '保護者がデータを確認・停止・削除できる明確な方法が必要です。';
+
+  @override
+  String get learnChildrensPrivacyDiagramDisclaimer =>
+      '世界中の家庭が確認する視点です。ルールは国により異なり、法的助言ではありません。';
+
+  @override
+  String get learnChildrensPrivacyDiagramSemantic =>
+      '子ども向けアプリの4つの確認ポイントを示す図です。1、年齢と保護者の同意、年齢基準は国ごとに異なります。2、初期設定が非公開、位置共有や公開プロフィールや広告追跡はオフが望ましいです。3、最小限のデータ、学習に本当に必要な情報だけ。4、確認と削除、保護者が確認や削除をできる明確な方法。下ではDeniが手を挙げて「世界中の家庭が確認する視点です。ルールは国により異なり、法的助言ではありません。」と添えています。';
+
+  @override
+  String get learnSensorsLocationFolderTitle => '位置・マイク・カメラ';
+
+  @override
+  String get learnSensorsLocationTitle => '位置情報・カメラ・マイク';
+
+  @override
+  String get learnSensorsLocationSubtitle => '端末の重要なセンサーの仕組みと、許可を最小限に保つ方法';
+
+  @override
+  String get learnSensorsLocationIntro =>
+      'スマホの位置情報、マイク、カメラは、子どもの居場所や姿、家庭や教室での会話を伝えることがあります。宿題の読み取りや音読など学習機能に必要な場合もあるため、一つずつ丁寧に確認することが大切です。';
+
+  @override
+  String get learnSensorsLocationStep1 =>
+      '位置情報（おおよそと正確）：Androidでは「正確」（建物レベル）ではなく「おおよそ」（大まかな地域）を、「常に許可」ではなく「アプリの使用中のみ」を選べます。';
+
+  @override
+  String get learnSensorsLocationStep2 =>
+      'マイク：音読や語学アプリでは発声練習に必要でも、静かなクイズには通常不要です。マイク使用中はAndroid画面上部の緑の点に注目しましょう。';
+
+  @override
+  String get learnSensorsLocationStep3 =>
+      'カメラと写真：プリントの読み取りにカメラが必要な場合でも、写真が端末内に残るか送信されるかをポリシーで確認しましょう。写真には位置情報が含まれることもあります。';
+
+  @override
+  String get learnSensorsLocationStep4 =>
+      '最近の使用履歴をいつでも確認：Androidの設定からプライバシーダッシュボードを開くと、最近位置情報・カメラ・マイクを使ったアプリを確認し、不要な権限をオフにできます。';
+
+  @override
+  String get learnSensorsLocationStep5 =>
+      '許可は送信の証拠ではない：Enpriveで権限がオンと表示されても、それはアプリがこの端末で到達できる範囲を示すだけです。録音・撮影・送信が行われた証明にはなりません。';
+
+  @override
+  String get learnSensorsLocationQuizQuestion =>
+      '地域の図書館や天気のアプリが位置情報を求めました。機能を使いつつプライバシーを最も守りやすい選択はどれですか？';
+
+  @override
+  String get learnSensorsLocationQuizChoiceA => '正確な位置情報を常に許可する';
+
+  @override
+  String get learnSensorsLocationQuizChoiceB => '念のためカメラとマイクもオンにする';
+
+  @override
+  String get learnSensorsLocationQuizChoiceC => 'おおよその位置情報を、アプリの使用中のみ許可する';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackRight =>
+      '正解です。使用中のみのおおよその位置情報なら広い地域だけを共有し、アプリを閉じれば止まります。';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackWrong =>
+      '惜しいです。日常のアプリの多くは正確な番地やバックグラウンド追跡を必要としません。まず「使用中のみ」で「おおよそ」を選びましょう。';
+
+  @override
+  String get learnSensorsLocationDiagramLocTitle => '位置情報';
+
+  @override
+  String get learnSensorsLocationDiagramLocSafer => '使用中のみ・おおよその位置を優先';
+
+  @override
+  String get learnSensorsLocationDiagramLocWatch => '「常に許可」を求める理由を確認';
+
+  @override
+  String get learnSensorsLocationDiagramMicTitle => 'マイク';
+
+  @override
+  String get learnSensorsLocationDiagramMicSafer => '音声や音読の機能にだけ許可';
+
+  @override
+  String get learnSensorsLocationDiagramMicWatch => 'Androidの緑の使用中ランプに注目';
+
+  @override
+  String get learnSensorsLocationDiagramCamTitle => 'カメラ';
+
+  @override
+  String get learnSensorsLocationDiagramCamSafer => '読み取りや撮影の機能にだけ許可';
+
+  @override
+  String get learnSensorsLocationDiagramCamWatch => '写真が端末内か送信されるか確認';
+
+  @override
+  String get learnSensorsLocationDiagramHonestyNote =>
+      '許可がオンでもアプリが到達できる範囲を示すだけで、録音や送信の証拠ではありません。';
+
+  @override
+  String get learnSensorsLocationDiagramSemantic =>
+      '位置情報・マイク・カメラの3つのセンサー案内図です。位置情報は使用中のみのおおよそを優先し、常に許可の理由を確認します。マイクは音声や音読機能にだけ許可し、Androidの緑のランプに注目します。カメラは読み取りや撮影にだけ許可し、写真が端末内か送信されるか確認します。下ではDeniが「許可がオンでもアプリが到達できる範囲を示すだけで、録音や送信の証拠ではありません。」と指し示しています。';
+
+  @override
+  String get learnAskMakerFolderTitle => '提供元に質問する';
+
+  @override
+  String get learnAskMakerTitle => 'アプリ提供元に質問する方法';
+
+  @override
+  String get learnAskMakerSubtitle => 'ポリシーの文言や権限をもとに分かりやすく尋ねる手順';
+
+  @override
+  String get learnAskMakerIntro =>
+      'プライバシーポリシーがあいまいだったり、意外な権限を求められたりしても、推測する必要はありません。確認した正確な文言をもとに短く丁寧に質問することが、子どもが使う前に納得のいく答えを得る近道です。';
+
+  @override
+  String get learnAskMakerStep1 =>
+      '具体的な根拠から始める：プライバシーポリシーの該当文や、この端末で確認した権限名を添えると、提供元は何についての質問かすぐ分かります。';
+
+  @override
+  String get learnAskMakerStep2 =>
+      '質問を絞って尋ねる：誰がデータを受け取るのか、保存期間はどれくらいか、子ども用アカウントの削除方法、任意の権限をオフにしても学習機能が使えるかなどを聞きましょう。';
+
+  @override
+  String get learnAskMakerStep3 =>
+      '子どもの個人情報は書かない：提供元へのメールには、子どもの本名、学校名、生年月日、住所、写真を決して含めないでください。';
+
+  @override
+  String get learnAskMakerStep4 =>
+      '自分で確認して送信する：Enpriveは確認したポリシー文から丁寧な下書き作りを手伝いますが、代わりに送信することは決してありません。返信はレシートと一緒に保管しましょう。';
+
+  @override
+  String get learnAskMakerStep5 =>
+      'ポリシー変更時は再確認：回答がなおあいまいな場合や後からポリシーが更新された場合は、新しい文面を確認し、権限を絞るか利用をやめて削除を求めましょう。';
+
+  @override
+  String get learnAskMakerQuizQuestion =>
+      'あいまいなプライバシー条項についてアプリ提供元にメールするとき、何を書くべきですか？';
+
+  @override
+  String get learnAskMakerQuizChoiceA => 'アカウント確認のために子どもの本名・学校・生年月日';
+
+  @override
+  String get learnAskMakerQuizChoiceB => 'ポリシーの正確な引用または権限と、子どもの個人情報を省いた明確な質問';
+
+  @override
+  String get learnAskMakerQuizChoiceC => 'スマホに入っている他のすべてのアプリの一覧';
+
+  @override
+  String get learnAskMakerQuizFeedbackRight =>
+      '正解です。該当箇所を引用して具体的に尋ねることで、子どもの個人情報を守りながら明確な返答を得やすくなります。';
+
+  @override
+  String get learnAskMakerQuizFeedbackWrong =>
+      '惜しいです。子どもの個人情報や他のアプリ一覧は送らないでください。ポリシーの正確な一文や権限を示して、分かりやすく質問しましょう。';
+
+  @override
+  String get learnAskMakerDiagramStep1Title => '根拠から始める';
+
+  @override
+  String get learnAskMakerDiagramStep1Detail => '確認したポリシーの正確な引用や端末の権限を示します。';
+
+  @override
+  String get learnAskMakerDiagramStep2Title => '明確に質問する';
+
+  @override
+  String get learnAskMakerDiagramStep2Detail => '提供先、保存期間、削除方法などを具体的に尋ねます。';
+
+  @override
+  String get learnAskMakerDiagramStep3Title => '自分で確認して送信';
+
+  @override
+  String get learnAskMakerDiagramStep3Detail =>
+      'Enpriveは下書きを手伝うだけで送信はしません。返信を保管します。';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutTitle => '子どもの個人情報は書かない';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutDetail =>
+      '本名、学校名、生年月日、写真はメッセージに入れないでください。';
+
+  @override
+  String get learnAskMakerDiagramHonestyNote =>
+      '企業からの返信は企業の説明であり、アプリが実際に送信する内容の証明ではありません。';
+
+  @override
+  String get learnAskMakerDiagramSemantic =>
+      'アプリ提供元に質問するための3ステップ図です。ステップ1、根拠から始める、確認したポリシーの引用や権限を示します。ステップ2、明確に質問する、提供先や保存期間や削除方法を尋ねます。ステップ3、自分で確認して送信、Enpriveは下書きを手伝うだけで送信はしません、返信を保管します。破線枠には「子どもの個人情報は書かない、本名、学校名、生年月日、写真は入れないでください。」とあります。下ではDeniがレシートを持ち、「企業からの返信は企業の説明であり、アプリが実際に送信する内容の証明ではありません。」と添えています。';
 }

@@ -2925,4 +2925,294 @@ class AppLocalizationsEn extends AppLocalizations {
   String whatChangedMarkedSeenSnack(String appName) {
     return 'Updated saved baseline for $appName.';
   }
+
+  @override
+  String get learnChildrensPrivacyFolderTitle => 'Children\'s accounts';
+
+  @override
+  String get learnChildrensPrivacyTitle =>
+      'Children\'s Accounts and Privacy Protections';
+
+  @override
+  String get learnChildrensPrivacySubtitle =>
+      'Four key questions families and teachers check for kids\' apps';
+
+  @override
+  String get learnChildrensPrivacyIntro =>
+      'Children deserve extra privacy care as they grow, and the job of protecting them belongs to app makers and adults, not kids tapping \"Agree.\" Age rules vary by country, so families and teachers worldwide look for four core protections in apps children use.';
+
+  @override
+  String get learnChildrensPrivacyStep1 =>
+      'Age and parent permission: Check whether the app asks a parent or guardian before creating a child\'s account or sharing data outside the app. Age limits differ by country (often 13, 16, or 18).';
+
+  @override
+  String get learnChildrensPrivacyStep2 =>
+      'Private by default: Look for settings that start out private for children, with location sharing, public profiles, and ad profiling turned off unless an adult chooses otherwise.';
+
+  @override
+  String get learnChildrensPrivacyStep3 =>
+      'Minimal data and clear deletion: A child\'s learning app should ask only for what it needs to work and explain how a parent can review or delete the child\'s data.';
+
+  @override
+  String get learnChildrensPrivacyStep4 =>
+      'Separate child and adult profiles: When a child uses a parent\'s phone or account, apps may treat them like an adult. Use child accounts or supervised profiles when available.';
+
+  @override
+  String get learnChildrensPrivacyStep5 =>
+      'Informational guide only: Enprive shows what a privacy policy says and what permissions are on this phone. It is not legal advice and cannot certify that an app follows any country\'s law.';
+
+  @override
+  String get learnChildrensPrivacyQuizQuestion =>
+      'What is the best thing to check first when setting up a learning app for a child?';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceA =>
+      'Whether the app has a bright cartoon icon';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceB =>
+      'Whether parent permission, private defaults, and data deletion are clearly explained';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceC =>
+      'Whether the app is free to download in the app store';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackRight =>
+      'Correct: checking parent permission, private defaults, and deletion steps shows how the app says it treats children\'s data.';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackWrong =>
+      'Not quite: icons and free downloads do not tell you how a child\'s data is handled. Check parent permission, private defaults, and deletion steps instead.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Title =>
+      'Age & parent permission';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Detail =>
+      'Age rules vary by country (often 13 to 18). Look for clear parent approval steps.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Title => 'Private by default';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Detail =>
+      'Location sharing, public profiles, and ad tracking should start turned off.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Title => 'Minimal data';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Detail =>
+      'Ask only for what the learning activity genuinely needs.';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Title => 'View & delete';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Detail =>
+      'Parents should have a clear way to review, turn off, or erase data.';
+
+  @override
+  String get learnChildrensPrivacyDiagramDisclaimer =>
+      'Questions families ask worldwide: rules vary by country, and this is not legal advice.';
+
+  @override
+  String get learnChildrensPrivacyDiagramSemantic =>
+      'A four-pillar diagram of privacy questions for children\'s apps. 1: Age and parent permission, age rules vary by country and look for clear parent approval steps. 2: Private by default, location sharing, public profiles, and ad tracking should start turned off. 3: Minimal data, ask only for what the learning activity genuinely needs. 4: View and delete, parents should have a clear way to review, turn off, or erase data. Below, Deni raises a hand beside a note: Questions families ask worldwide: rules vary by country, and this is not legal advice.';
+
+  @override
+  String get learnSensorsLocationFolderTitle => 'Location, mic & camera';
+
+  @override
+  String get learnSensorsLocationTitle => 'Location, Camera, and Microphone';
+
+  @override
+  String get learnSensorsLocationSubtitle =>
+      'How sensitive phone sensors work and how to keep them tight';
+
+  @override
+  String get learnSensorsLocationIntro =>
+      'Your phone\'s location, microphone, and camera can reveal where a child is, what they look like, and what is said at home or in class. Learning apps sometimes need one of these for a real feature, like scanning homework or reading aloud, so it helps to check each one carefully.';
+
+  @override
+  String get learnSensorsLocationStep1 =>
+      'Location (approximate vs. precise): Android lets you choose \"Approximate\" (general neighborhood) instead of \"Precise\" (exact building), and \"Only while using\" instead of \"All the time.\"';
+
+  @override
+  String get learnSensorsLocationStep2 =>
+      'Microphone: Reading or language apps may need the mic during speaking practice, while a silent quiz usually does not. Watch for Android\'s green dot at the top of the screen when the mic is active.';
+
+  @override
+  String get learnSensorsLocationStep3 =>
+      'Camera and photos: A camera permission may help scan a worksheet, but check the policy to see whether photos stay on your phone or get uploaded. Photos can also carry hidden location details.';
+
+  @override
+  String get learnSensorsLocationStep4 =>
+      'Check recent use anytime: Open Android Settings and view Privacy Dashboard to see which apps used location, camera, or mic recently, and turn off any you do not need.';
+
+  @override
+  String get learnSensorsLocationStep5 =>
+      'Capability is not proof: Seeing a permission turned on in Enprive shows what the app can reach on this phone. It does not prove the app recorded audio, took photos, or sent your location.';
+
+  @override
+  String get learnSensorsLocationQuizQuestion =>
+      'A local library or weather app asks for location. Which choice usually gives the most privacy while still working?';
+
+  @override
+  String get learnSensorsLocationQuizChoiceA =>
+      'Allow all the time with precise location';
+
+  @override
+  String get learnSensorsLocationQuizChoiceB =>
+      'Turn on camera and microphone too just in case';
+
+  @override
+  String get learnSensorsLocationQuizChoiceC =>
+      'Approximate location, allowed only while using the app';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackRight =>
+      'Correct: approximate location while using the app shares only a general area and stops when you close the app.';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackWrong =>
+      'Not quite: most everyday apps do not need your exact street or background tracking. Start with approximate location only while using the app.';
+
+  @override
+  String get learnSensorsLocationDiagramLocTitle => 'Location';
+
+  @override
+  String get learnSensorsLocationDiagramLocSafer =>
+      'Prefer approximate, only while using';
+
+  @override
+  String get learnSensorsLocationDiagramLocWatch =>
+      'Ask why if it wants \"All the time\"';
+
+  @override
+  String get learnSensorsLocationDiagramMicTitle => 'Microphone';
+
+  @override
+  String get learnSensorsLocationDiagramMicSafer =>
+      'Allow only for voice or speaking tasks';
+
+  @override
+  String get learnSensorsLocationDiagramMicWatch =>
+      'Watch for Android\'s green active dot';
+
+  @override
+  String get learnSensorsLocationDiagramCamTitle => 'Camera';
+
+  @override
+  String get learnSensorsLocationDiagramCamSafer =>
+      'Allow only for scanning or photo tasks';
+
+  @override
+  String get learnSensorsLocationDiagramCamWatch =>
+      'Check if photos stay on phone or upload';
+
+  @override
+  String get learnSensorsLocationDiagramHonestyNote =>
+      'A turned-on permission shows what an app can reach, not proof that it recorded or sent data.';
+
+  @override
+  String get learnSensorsLocationDiagramSemantic =>
+      'A three-sensor guide for Location, Microphone, and Camera. Location: prefer approximate only while using, and ask why if it wants all the time. Microphone: allow only for voice or speaking tasks, and watch for Android\'s green active dot. Camera: allow only for scanning or photo tasks, and check if photos stay on phone or upload. Below, Deni points beside a note: A turned-on permission shows what an app can reach, not proof that it recorded or sent data.';
+
+  @override
+  String get learnAskMakerFolderTitle => 'Ask the app maker';
+
+  @override
+  String get learnAskMakerTitle => 'Asking an App Maker a Question';
+
+  @override
+  String get learnAskMakerSubtitle =>
+      'How to turn a policy quote or permission into a clear question';
+
+  @override
+  String get learnAskMakerIntro =>
+      'When a privacy policy is vague or an app asks for a surprising permission, you do not have to guess. Writing a short, polite question based on the exact words you checked is one of the best ways to get clear answers before a child uses an app.';
+
+  @override
+  String get learnAskMakerStep1 =>
+      'Start with real evidence: Copy the exact sentence from the privacy policy or name the phone permission you saw on this device so the app maker knows what you are asking about.';
+
+  @override
+  String get learnAskMakerStep2 =>
+      'Ask specific questions: Ask who receives the data, how long it is kept, how to delete a child\'s account, or whether learning features still work if an optional permission is turned off.';
+
+  @override
+  String get learnAskMakerStep3 =>
+      'Leave out private details: Never include a child\'s full name, school, birthday, home address, or photos when emailing an app maker.';
+
+  @override
+  String get learnAskMakerStep4 =>
+      'You review and send it yourself: Enprive can help draft a polite note from the policy text you checked, but it never sends messages for you. Save any reply alongside your receipt.';
+
+  @override
+  String get learnAskMakerStep5 =>
+      'Check again if the policy changes: If the reply is still unclear or the app updates its policy later, review the new text, tighten phone permissions, or stop using the app and request deletion.';
+
+  @override
+  String get learnAskMakerQuizQuestion =>
+      'When you email an app maker to ask about a vague privacy clause, what should you include?';
+
+  @override
+  String get learnAskMakerQuizChoiceA =>
+      'Your child\'s full name, school, and birthday so they can look up the account';
+
+  @override
+  String get learnAskMakerQuizChoiceB =>
+      'The exact policy quote or permission and a short, specific question, without private child details';
+
+  @override
+  String get learnAskMakerQuizChoiceC =>
+      'A list of every other app installed on your phone';
+
+  @override
+  String get learnAskMakerQuizFeedbackRight =>
+      'Correct: quoting the exact line and asking a specific question gets clearer answers while keeping your child\'s personal details private.';
+
+  @override
+  String get learnAskMakerQuizFeedbackWrong =>
+      'Not quite: never share a child\'s private details or other installed apps. Quote the exact policy line or permission and ask one clear question.';
+
+  @override
+  String get learnAskMakerDiagramStep1Title => 'Start with evidence';
+
+  @override
+  String get learnAskMakerDiagramStep1Detail =>
+      'Point to the exact policy quote or phone permission you saw.';
+
+  @override
+  String get learnAskMakerDiagramStep2Title => 'Ask a clear question';
+
+  @override
+  String get learnAskMakerDiagramStep2Detail =>
+      'Ask who gets data, how long it stays, or how to delete it.';
+
+  @override
+  String get learnAskMakerDiagramStep3Title => 'Review and send yourself';
+
+  @override
+  String get learnAskMakerDiagramStep3Detail =>
+      'Enprive helps draft it, never sends it for you. Keep the reply.';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutTitle =>
+      'Leave out private child details';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutDetail =>
+      'Do not include a child\'s full name, school, birthday, or photos in your message.';
+
+  @override
+  String get learnAskMakerDiagramHonestyNote =>
+      'A company\'s reply is their statement, not proof of what the app sends.';
+
+  @override
+  String get learnAskMakerDiagramSemantic =>
+      'A three-step guide for asking an app maker a question. Step 1: Start with evidence, point to the exact policy quote or phone permission you saw. Step 2: Ask a clear question, ask who gets data, how long it stays, or how to delete it. Step 3: Review and send yourself, Enprive helps draft it and never sends it for you, keep the reply. A dashed reminder box says: Leave out private child details, do not include a child\'s full name, school, birthday, or photos in your message. Below, Deni holds a receipt beside a note: A company\'s reply is their statement, not proof of what the app sends.';
 }

@@ -3,6 +3,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../widgets/deni_animated_mascot.dart';
+import '../../widgets/learn/diagrams/ask_app_maker_diagram.dart';
+import '../../widgets/learn/diagrams/childrens_privacy_diagram.dart';
 import '../../widgets/learn/diagrams/data_collection_diagram.dart';
 import '../../widgets/learn/diagrams/evidence_categories_legend.dart';
 import '../../widgets/learn/diagrams/evidence_layers_diagram.dart';
@@ -11,6 +13,7 @@ import '../../widgets/learn/diagrams/policy_fog_diagram.dart';
 import '../../widgets/learn/diagrams/policy_limit_diagram.dart';
 import '../../widgets/learn/diagrams/retention_timeline_diagram.dart';
 import '../../widgets/learn/diagrams/safe_sharing_diagram.dart';
+import '../../widgets/learn/diagrams/sensors_location_diagram.dart';
 import '../../widgets/learn/diagrams/third_party_diagram.dart';
 
 /// Filter categories on the Learn home screen.
@@ -18,9 +21,8 @@ enum LearnTopicCategory { all, policies, permissions, sharing, evidence }
 
 /// Stable string identifiers for bundled Learn lessons.
 ///
-/// Future topics (e.g. data collection, retention, children's privacy rights,
-/// dark patterns, safe sharing, AI tutors) can simply add an entry to
-/// [buildLearnLessons] without adding routes or modifying screen logic.
+/// Future topics can simply add an entry to [buildLearnLessons] without adding
+/// routes or modifying screen logic.
 abstract final class LearnLessonIds {
   static const String privacyPolicy = 'privacy_policy';
   static const String androidPermissions = 'android_permissions';
@@ -30,6 +32,9 @@ abstract final class LearnLessonIds {
   static const String retention = 'retention';
   static const String unclearPolicies = 'unclear_policies';
   static const String safeSharing = 'safe_sharing';
+  static const String childrensPrivacy = 'childrens_privacy';
+  static const String sensorsAndLocation = 'sensors_and_location';
+  static const String askingAppMaker = 'asking_app_maker';
 }
 
 /// Builder that produces the localized Flutter-drawn vector illustration for a
@@ -526,6 +531,136 @@ List<LearnLesson> buildLearnLessons(AppLocalizations l10n) {
         correctIndex: 1,
         correctFeedback: l10n.learnSafeSharingQuizFeedbackRight,
         tryAgainFeedback: l10n.learnSafeSharingQuizFeedbackWrong,
+      ),
+    ),
+    // Lesson 9: Children's Accounts and Privacy Protections
+    LearnLesson(
+      id: LearnLessonIds.childrensPrivacy,
+      category: LearnTopicCategory.policies,
+      folderTitle: l10n.learnChildrensPrivacyFolderTitle,
+      title: l10n.learnChildrensPrivacyTitle,
+      subtitle: l10n.learnChildrensPrivacySubtitle,
+      intro: l10n.learnChildrensPrivacyIntro,
+      steps: [
+        l10n.learnChildrensPrivacyStep1,
+        l10n.learnChildrensPrivacyStep2,
+        l10n.learnChildrensPrivacyStep3,
+        l10n.learnChildrensPrivacyStep4,
+        l10n.learnChildrensPrivacyStep5,
+      ],
+      icon: LucideIcons.users,
+      headerPose: DeniPose.raiseHand,
+      diagramBuilder: (context, l10n) => ChildrensPrivacyDiagram(
+        labels: ChildrensPrivacyDiagramLabels(
+          pillar1Title: l10n.learnChildrensPrivacyDiagramPillar1Title,
+          pillar1Detail: l10n.learnChildrensPrivacyDiagramPillar1Detail,
+          pillar2Title: l10n.learnChildrensPrivacyDiagramPillar2Title,
+          pillar2Detail: l10n.learnChildrensPrivacyDiagramPillar2Detail,
+          pillar3Title: l10n.learnChildrensPrivacyDiagramPillar3Title,
+          pillar3Detail: l10n.learnChildrensPrivacyDiagramPillar3Detail,
+          pillar4Title: l10n.learnChildrensPrivacyDiagramPillar4Title,
+          pillar4Detail: l10n.learnChildrensPrivacyDiagramPillar4Detail,
+          disclaimerNote: l10n.learnChildrensPrivacyDiagramDisclaimer,
+          semanticDescription: l10n.learnChildrensPrivacyDiagramSemantic,
+        ),
+      ),
+      quickCheck: LearnQuickCheck(
+        question: l10n.learnChildrensPrivacyQuizQuestion,
+        options: [
+          l10n.learnChildrensPrivacyQuizChoiceA,
+          l10n.learnChildrensPrivacyQuizChoiceB,
+          l10n.learnChildrensPrivacyQuizChoiceC,
+        ],
+        correctIndex: 1,
+        correctFeedback: l10n.learnChildrensPrivacyQuizFeedbackRight,
+        tryAgainFeedback: l10n.learnChildrensPrivacyQuizFeedbackWrong,
+      ),
+    ),
+    // Lesson 10: Location, Camera, and Microphone
+    LearnLesson(
+      id: LearnLessonIds.sensorsAndLocation,
+      category: LearnTopicCategory.permissions,
+      folderTitle: l10n.learnSensorsLocationFolderTitle,
+      title: l10n.learnSensorsLocationTitle,
+      subtitle: l10n.learnSensorsLocationSubtitle,
+      intro: l10n.learnSensorsLocationIntro,
+      steps: [
+        l10n.learnSensorsLocationStep1,
+        l10n.learnSensorsLocationStep2,
+        l10n.learnSensorsLocationStep3,
+        l10n.learnSensorsLocationStep4,
+        l10n.learnSensorsLocationStep5,
+      ],
+      icon: LucideIcons.mapPin,
+      headerPose: DeniPose.thinking,
+      diagramBuilder: (context, l10n) => SensorsLocationDiagram(
+        labels: SensorsLocationDiagramLabels(
+          locationTitle: l10n.learnSensorsLocationDiagramLocTitle,
+          locationSafer: l10n.learnSensorsLocationDiagramLocSafer,
+          locationWatchFor: l10n.learnSensorsLocationDiagramLocWatch,
+          micTitle: l10n.learnSensorsLocationDiagramMicTitle,
+          micSafer: l10n.learnSensorsLocationDiagramMicSafer,
+          micWatchFor: l10n.learnSensorsLocationDiagramMicWatch,
+          cameraTitle: l10n.learnSensorsLocationDiagramCamTitle,
+          cameraSafer: l10n.learnSensorsLocationDiagramCamSafer,
+          cameraWatchFor: l10n.learnSensorsLocationDiagramCamWatch,
+          honestyNote: l10n.learnSensorsLocationDiagramHonestyNote,
+          semanticDescription: l10n.learnSensorsLocationDiagramSemantic,
+        ),
+      ),
+      quickCheck: LearnQuickCheck(
+        question: l10n.learnSensorsLocationQuizQuestion,
+        options: [
+          l10n.learnSensorsLocationQuizChoiceA,
+          l10n.learnSensorsLocationQuizChoiceB,
+          l10n.learnSensorsLocationQuizChoiceC,
+        ],
+        correctIndex: 2,
+        correctFeedback: l10n.learnSensorsLocationQuizFeedbackRight,
+        tryAgainFeedback: l10n.learnSensorsLocationQuizFeedbackWrong,
+      ),
+    ),
+    // Lesson 11: Asking an App Maker a Question
+    LearnLesson(
+      id: LearnLessonIds.askingAppMaker,
+      category: LearnTopicCategory.evidence,
+      folderTitle: l10n.learnAskMakerFolderTitle,
+      title: l10n.learnAskMakerTitle,
+      subtitle: l10n.learnAskMakerSubtitle,
+      intro: l10n.learnAskMakerIntro,
+      steps: [
+        l10n.learnAskMakerStep1,
+        l10n.learnAskMakerStep2,
+        l10n.learnAskMakerStep3,
+        l10n.learnAskMakerStep4,
+        l10n.learnAskMakerStep5,
+      ],
+      icon: LucideIcons.mailQuestion,
+      headerPose: DeniPose.explaining,
+      diagramBuilder: (context, l10n) => AskAppMakerDiagram(
+        labels: AskAppMakerDiagramLabels(
+          step1Title: l10n.learnAskMakerDiagramStep1Title,
+          step1Detail: l10n.learnAskMakerDiagramStep1Detail,
+          step2Title: l10n.learnAskMakerDiagramStep2Title,
+          step2Detail: l10n.learnAskMakerDiagramStep2Detail,
+          step3Title: l10n.learnAskMakerDiagramStep3Title,
+          step3Detail: l10n.learnAskMakerDiagramStep3Detail,
+          leaveOutTitle: l10n.learnAskMakerDiagramLeaveOutTitle,
+          leaveOutDetail: l10n.learnAskMakerDiagramLeaveOutDetail,
+          honestyNote: l10n.learnAskMakerDiagramHonestyNote,
+          semanticDescription: l10n.learnAskMakerDiagramSemantic,
+        ),
+      ),
+      quickCheck: LearnQuickCheck(
+        question: l10n.learnAskMakerQuizQuestion,
+        options: [
+          l10n.learnAskMakerQuizChoiceA,
+          l10n.learnAskMakerQuizChoiceB,
+          l10n.learnAskMakerQuizChoiceC,
+        ],
+        correctIndex: 1,
+        correctFeedback: l10n.learnAskMakerQuizFeedbackRight,
+        tryAgainFeedback: l10n.learnAskMakerQuizFeedbackWrong,
       ),
     ),
   ];

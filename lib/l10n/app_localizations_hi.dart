@@ -2941,4 +2941,293 @@ class AppLocalizationsHi extends AppLocalizations {
   String whatChangedMarkedSeenSnack(String appName) {
     return '$appName के लिए सहेजा गया आधार अपडेट किया गया।';
   }
+
+  @override
+  String get learnChildrensPrivacyFolderTitle => 'बच्चों के खाते';
+
+  @override
+  String get learnChildrensPrivacyTitle => 'बच्चों के खाते और गोपनीयता सुरक्षा';
+
+  @override
+  String get learnChildrensPrivacySubtitle =>
+      'चार मुख्य सवाल जो परिवार और शिक्षक बच्चों के ऐप में जाँचते हैं';
+
+  @override
+  String get learnChildrensPrivacyIntro =>
+      'बढ़ते बच्चों की गोपनीयता को अतिरिक्त देखभाल की ज़रूरत होती है। उनकी सुरक्षा की ज़िम्मेदारी ऐप निर्माताओं और बड़ों की है, न कि \"सहमत हैं\" दबाने वाले बच्चों की। उम्र के नियम हर देश में अलग होते हैं, इसलिए दुनिया भर के परिवार और शिक्षक बच्चों के ऐप में चार बुनियादी सुरक्षाएँ देखते हैं।';
+
+  @override
+  String get learnChildrensPrivacyStep1 =>
+      'उम्र और माता-पिता की अनुमति: जाँचें कि क्या ऐप बच्चे का खाता बनाने या बाहर डेटा साझा करने से पहले अभिभावक की सहमति माँगता है। उम्र की सीमा देश के अनुसार बदलती है (अक्सर 13, 16 या 18)।';
+
+  @override
+  String get learnChildrensPrivacyStep2 =>
+      'डिफ़ॉल्ट रूप से निजी: ऐसी सेटिंग देखें जो बच्चों के लिए शुरू से निजी हों, जहाँ स्थान साझा करना, सार्वजनिक प्रोफ़ाइल और विज्ञापन ट्रैकिंग बंद रहें जब तक कोई बड़ा न बदले।';
+
+  @override
+  String get learnChildrensPrivacyStep3 =>
+      'न्यूनतम डेटा और स्पष्ट हटाना: सीखने के ऐप को केवल वही जानकारी माँगनी चाहिए जो काम के लिए ज़रूरी हो, और यह साफ़ बताना चाहिए कि माता-पिता बच्चे का डेटा कैसे देखें या हटाएँ।';
+
+  @override
+  String get learnChildrensPrivacyStep4 =>
+      'बच्चे और बड़े के प्रोफ़ाइल अलग रखें: जब बच्चा किसी बड़े के फ़ोन या खाते का उपयोग करता है, तो ऐप उसे बड़ा मान सकते हैं। उपलब्ध होने पर बच्चों के खाते या निगरानी वाले प्रोफ़ाइल का उपयोग करें।';
+
+  @override
+  String get learnChildrensPrivacyStep5 =>
+      'केवल जानकारी के लिए मार्गदर्शिका: Enprive दिखाता है कि गोपनीयता नीति क्या कहती है और इस फ़ोन पर कौन सी अनुमतियाँ हैं। यह कानूनी सलाह नहीं है और किसी देश के कानून के पालन का प्रमाण नहीं देती।';
+
+  @override
+  String get learnChildrensPrivacyQuizQuestion =>
+      'बच्चे के लिए कोई सीखने वाला ऐप सेट करते समय सबसे पहले क्या जाँचना सबसे अच्छा है?';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceA =>
+      'क्या ऐप का आइकन रंगीन और कार्टून जैसा है';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceB =>
+      'क्या अभिभावक की अनुमति, निजी डिफ़ॉल्ट सेटिंग और डेटा हटाने का तरीका साफ़ बताया गया है';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceC =>
+      'क्या ऐप स्टोर में ऐप मुफ़्त डाउनलोड के लिए उपलब्ध है';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackRight =>
+      'सही: अभिभावक की अनुमति, निजी डिफ़ॉल्ट सेटिंग और हटाने के तरीके की जाँच से पता चलता है कि ऐप बच्चों के डेटा के बारे में क्या कहता है।';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackWrong =>
+      'पूरी तरह सही नहीं: आइकन या मुफ़्त डाउनलोड से यह नहीं पता चलता कि बच्चे का डेटा कैसे संभाला जाता है। अभिभावक की अनुमति, निजी सेटिंग और हटाने के कदम जाँचें।';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Title =>
+      'उम्र और अभिभावक अनुमति';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Detail =>
+      'उम्र के नियम देश के अनुसार बदलते हैं (अक्सर 13 से 18)। माता-पिता की स्पष्ट स्वीकृति देखें।';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Title => 'शुरू से निजी';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Detail =>
+      'स्थान साझा करना, सार्वजनिक प्रोफ़ाइल और विज्ञापन ट्रैकिंग शुरू में बंद होने चाहिए।';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Title => 'कम से कम डेटा';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Detail =>
+      'केवल वही जानकारी माँगें जो सीखने की गतिविधि के लिए सचमुच ज़रूरी हो।';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Title => 'देखें और हटाएँ';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Detail =>
+      'अभिभावकों के पास डेटा देखने, बंद करने या मिटाने का स्पष्ट तरीका होना चाहिए।';
+
+  @override
+  String get learnChildrensPrivacyDiagramDisclaimer =>
+      'दुनिया भर के परिवारों के सवाल: नियम हर देश में अलग होते हैं, और यह कानूनी सलाह नहीं है।';
+
+  @override
+  String get learnChildrensPrivacyDiagramSemantic =>
+      'बच्चों के ऐप की गोपनीयता के लिए चार स्तंभों वाला चित्र। 1: उम्र और अभिभावक अनुमति, नियम देश के अनुसार बदलते हैं और स्पष्ट स्वीकृति देखें। 2: शुरू से निजी, स्थान, सार्वजनिक प्रोफ़ाइल और विज्ञापन ट्रैकिंग बंद होनी चाहिए। 3: कम से कम डेटा, केवल सीखने के लिए ज़रूरी जानकारी। 4: देखें और हटाएँ, डेटा देखने या मिटाने का स्पष्ट तरीका। नीचे Deni हाथ उठाकर एक नोट के पास खड़ा है: दुनिया भर के परिवारों के सवाल, नियम हर देश में अलग होते हैं, और यह कानूनी सलाह नहीं है।';
+
+  @override
+  String get learnSensorsLocationFolderTitle => 'स्थान, माइक और कैमरा';
+
+  @override
+  String get learnSensorsLocationTitle => 'स्थान, कैमरा और माइक्रोफ़ोन';
+
+  @override
+  String get learnSensorsLocationSubtitle =>
+      'फ़ोन के संवेदनशील सेंसर कैसे काम करते हैं और उन्हें सीमित कैसे रखें';
+
+  @override
+  String get learnSensorsLocationIntro =>
+      'आपके फ़ोन का स्थान, माइक्रोफ़ोन और कैमरा यह बता सकते हैं कि बच्चा कहाँ है, कैसा दिखता है और घर या कक्षा में क्या कहा जा रहा है। कुछ सीखने वाले ऐप को किसी असली सुविधा के लिए इनकी ज़रूरत हो सकती है, जैसे होमवर्क स्कैन करना या जोर से पढ़ना, इसलिए हर अनुमति ध्यान से जाँचें।';
+
+  @override
+  String get learnSensorsLocationStep1 =>
+      'स्थान (अनुमानित बनाम सटीक): Android आपको \"सटीक\" (सही इमारत) के बजाय \"अनुमानित\" (सामान्य इलाका) और \"हमेशा\" के बजाय \"केवल ऐप उपयोग करते समय\" चुनने देता है।';
+
+  @override
+  String get learnSensorsLocationStep2 =>
+      'माइक्रोफ़ोन: पढ़ने या भाषा के ऐप को बोलने के अभ्यास के लिए माइक की ज़रूरत हो सकती है, जबकि शांत क्विज़ को नहीं। माइक चालू होने पर Android स्क्रीन के ऊपर हरे बिंदु पर ध्यान दें।';
+
+  @override
+  String get learnSensorsLocationStep3 =>
+      'कैमरा और फ़ोटो: वर्कशीट स्कैन करने के लिए कैमरा मदद कर सकता है, लेकिन नीति में जाँचें कि फ़ोटो फ़ोन में रहती हैं या अपलोड होती हैं। फ़ोटो में छिपी स्थान जानकारी भी हो सकती है।';
+
+  @override
+  String get learnSensorsLocationStep4 =>
+      'हाल का उपयोग कभी भी जाँचें: Android सेटिंग में गोपनीयता डैशबोर्ड खोलकर देखें कि किन ऐप ने हाल में स्थान, कैमरा या माइक का उपयोग किया, और गैर-ज़रूरी अनुमतियाँ बंद करें।';
+
+  @override
+  String get learnSensorsLocationStep5 =>
+      'क्षमता प्रमाण नहीं है: Enprive में अनुमति चालू दिखना केवल यह बताता है कि ऐप इस फ़ोन पर किस तक पहुँच सकता है। यह साबित नहीं करता कि ऐप ने ऑडियो रिकॉर्ड किया, फ़ोटो ली या स्थान भेजा।';
+
+  @override
+  String get learnSensorsLocationQuizQuestion =>
+      'कोई स्थानीय लाइब्रेरी या मौसम ऐप स्थान माँगता है। कौन सा विकल्प आमतौर पर काम करते हुए सबसे अधिक गोपनीयता देता है?';
+
+  @override
+  String get learnSensorsLocationQuizChoiceA =>
+      'सटीक स्थान के साथ हमेशा अनुमति दें';
+
+  @override
+  String get learnSensorsLocationQuizChoiceB =>
+      'एहतियात के तौर पर कैमरा और माइक्रोफ़ोन भी चालू करें';
+
+  @override
+  String get learnSensorsLocationQuizChoiceC =>
+      'अनुमानित स्थान, केवल ऐप उपयोग करते समय अनुमति';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackRight =>
+      'सही: ऐप उपयोग करते समय अनुमानित स्थान केवल सामान्य क्षेत्र साझा करता है और ऐप बंद करने पर रुक जाता है।';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackWrong =>
+      'पूरी तरह सही नहीं: ज़्यादातर रोज़मर्रा के ऐप को आपकी सटीक गली या बैकग्राउंड ट्रैकिंग की ज़रूरत नहीं होती। ऐप उपयोग करते समय अनुमानित स्थान से शुरुआत करें।';
+
+  @override
+  String get learnSensorsLocationDiagramLocTitle => 'स्थान';
+
+  @override
+  String get learnSensorsLocationDiagramLocSafer =>
+      'केवल उपयोग के समय अनुमानित स्थान चुनें';
+
+  @override
+  String get learnSensorsLocationDiagramLocWatch =>
+      '\"हमेशा\" माँगने पर कारण पूछें';
+
+  @override
+  String get learnSensorsLocationDiagramMicTitle => 'माइक्रोफ़ोन';
+
+  @override
+  String get learnSensorsLocationDiagramMicSafer =>
+      'केवल आवाज़ या बोलने के काम के लिए अनुमति दें';
+
+  @override
+  String get learnSensorsLocationDiagramMicWatch =>
+      'Android के हरे सक्रिय बिंदु पर ध्यान दें';
+
+  @override
+  String get learnSensorsLocationDiagramCamTitle => 'कैमरा';
+
+  @override
+  String get learnSensorsLocationDiagramCamSafer =>
+      'केवल स्कैन या फ़ोटो कार्य के लिए अनुमति दें';
+
+  @override
+  String get learnSensorsLocationDiagramCamWatch =>
+      'जाँचें कि फ़ोटो फ़ोन में रहती हैं या अपलोड होती हैं';
+
+  @override
+  String get learnSensorsLocationDiagramHonestyNote =>
+      'चालू अनुमति दिखाती है कि ऐप किस तक पहुँच सकता है, यह प्रमाण नहीं कि उसने डेटा रिकॉर्ड किया या भेजा।';
+
+  @override
+  String get learnSensorsLocationDiagramSemantic =>
+      'स्थान, माइक्रोफ़ोन और कैमरे के लिए तीन सेंसर की मार्गदर्शिका। स्थान: केवल उपयोग के समय अनुमानित स्थान चुनें और हमेशा माँगने पर कारण पूछें। माइक्रोफ़ोन: केवल बोलने के काम के लिए अनुमति दें और Android के हरे सक्रिय बिंदु पर ध्यान दें। कैमरा: केवल स्कैन या फ़ोटो के लिए अनुमति दें और जाँचें कि फ़ोटो फ़ोन में रहती हैं या अपलोड होती हैं। नीचे Deni एक नोट की ओर इशारा कर रहा है: चालू अनुमति दिखाती है कि ऐप किस तक पहुँच सकता है, यह प्रमाण नहीं कि उसने डेटा रिकॉर्ड किया या भेजा।';
+
+  @override
+  String get learnAskMakerFolderTitle => 'ऐप निर्माता से पूछें';
+
+  @override
+  String get learnAskMakerTitle => 'ऐप निर्माता से सवाल पूछना';
+
+  @override
+  String get learnAskMakerSubtitle =>
+      'नीति के उद्धरण या अनुमति को स्पष्ट सवाल में कैसे बदलें';
+
+  @override
+  String get learnAskMakerIntro =>
+      'जब कोई गोपनीयता नीति अस्पष्ट हो या ऐप कोई चौंकाने वाली अनुमति माँगे, तो अंदाज़ा लगाने की ज़रूरत नहीं है। आपने जो सटीक शब्द देखे, उनके आधार पर एक छोटा और विनम्र सवाल लिखना बच्चे के ऐप उपयोग से पहले साफ़ जवाब पाने का अच्छा तरीका है।';
+
+  @override
+  String get learnAskMakerStep1 =>
+      'असली साक्ष्य से शुरुआत करें: गोपनीयता नीति का सटीक वाक्य कॉपी करें या इस फ़ोन पर दिखी अनुमति का नाम लिखें, ताकि ऐप निर्माता समझ सके कि आप किस बारे में पूछ रहे हैं।';
+
+  @override
+  String get learnAskMakerStep2 =>
+      'स्पष्ट सवाल पूछें: पूछें कि डेटा किसे मिलता है, कितने समय तक रखा जाता है, बच्चे का खाता कैसे हटाएँ, या वैकल्पिक अनुमति बंद करने पर क्या सीखने की सुविधाएँ चलती रहेंगी।';
+
+  @override
+  String get learnAskMakerStep3 =>
+      'निजी जानकारी न लिखें: ऐप निर्माता को ईमेल करते समय कभी भी बच्चे का पूरा नाम, स्कूल, जन्मतिथि, घर का पता या फ़ोटो शामिल न करें।';
+
+  @override
+  String get learnAskMakerStep4 =>
+      'आप खुद जाँचें और भेजें: Enprive जाँचे गए नीति पाठ से विनम्र ड्राफ़्ट बनाने में मदद कर सकता है, लेकिन आपकी ओर से कभी संदेश नहीं भेजता। कोई भी जवाब अपनी रसीद के साथ सहेजें।';
+
+  @override
+  String get learnAskMakerStep5 =>
+      'नीति बदलने पर फिर जाँचें: यदि जवाब अब भी अस्पष्ट हो या ऐप बाद में नीति बदले, तो नया पाठ देखें, फ़ोन की अनुमतियाँ सख्त करें या ऐप बंद कर डेटा हटाने का अनुरोध करें।';
+
+  @override
+  String get learnAskMakerQuizQuestion =>
+      'अस्पष्ट गोपनीयता शर्त के बारे में ऐप निर्माता को ईमेल करते समय आपको क्या शामिल करना चाहिए?';
+
+  @override
+  String get learnAskMakerQuizChoiceA =>
+      'खाता खोजने के लिए बच्चे का पूरा नाम, स्कूल और जन्मतिथि';
+
+  @override
+  String get learnAskMakerQuizChoiceB =>
+      'नीति का सटीक उद्धरण या अनुमति और एक छोटा, स्पष्ट सवाल, बिना बच्चे की निजी जानकारी के';
+
+  @override
+  String get learnAskMakerQuizChoiceC =>
+      'आपके फ़ोन पर इंस्टॉल सभी अन्य ऐप की सूची';
+
+  @override
+  String get learnAskMakerQuizFeedbackRight =>
+      'सही: सटीक पंक्ति उद्धृत करने और स्पष्ट सवाल पूछने से बेहतर जवाब मिलता है और बच्चे की निजी जानकारी सुरक्षित रहती है।';
+
+  @override
+  String get learnAskMakerQuizFeedbackWrong =>
+      'पूरी तरह सही नहीं: कभी भी बच्चे की निजी जानकारी या अन्य इंस्टॉल ऐप साझा न करें। नीति की सटीक पंक्ति या अनुमति लिखें और एक स्पष्ट सवाल पूछें।';
+
+  @override
+  String get learnAskMakerDiagramStep1Title => 'साक्ष्य से शुरुआत करें';
+
+  @override
+  String get learnAskMakerDiagramStep1Detail =>
+      'नीति के सटीक उद्धरण या इस फ़ोन की अनुमति की ओर संकेत करें।';
+
+  @override
+  String get learnAskMakerDiagramStep2Title => 'स्पष्ट सवाल पूछें';
+
+  @override
+  String get learnAskMakerDiagramStep2Detail =>
+      'पूछें डेटा किसे मिलता है, कब तक रहता है या कैसे हटाएँ।';
+
+  @override
+  String get learnAskMakerDiagramStep3Title => 'खुद जाँचें और भेजें';
+
+  @override
+  String get learnAskMakerDiagramStep3Detail =>
+      'Enprive ड्राफ़्ट में मदद करता है, कभी खुद नहीं भेजता। जवाब सहेजें।';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutTitle =>
+      'बच्चे की निजी जानकारी बाहर रखें';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutDetail =>
+      'संदेश में बच्चे का पूरा नाम, स्कूल, जन्मतिथि या फ़ोटो न लिखें।';
+
+  @override
+  String get learnAskMakerDiagramHonestyNote =>
+      'कंपनी का जवाब उनका बयान है, यह इस बात का प्रमाण नहीं कि ऐप क्या भेजता है।';
+
+  @override
+  String get learnAskMakerDiagramSemantic =>
+      'ऐप निर्माता से सवाल पूछने के लिए तीन कदमों का चित्र। कदम 1: साक्ष्य से शुरुआत करें, नीति के सटीक उद्धरण या फ़ोन अनुमति की ओर संकेत करें। कदम 2: स्पष्ट सवाल पूछें कि डेटा किसे मिलता है, कब तक रहता है या कैसे हटाएँ। कदम 3: खुद जाँचें और भेजें, Enprive ड्राफ़्ट में मदद करता है और कभी खुद नहीं भेजता, जवाब सहेजें। एक डैश वाला बॉक्स याद दिलाता है: बच्चे की निजी जानकारी बाहर रखें, पूरा नाम, स्कूल, जन्मतिथि या फ़ोटो न लिखें। नीचे Deni रसीद पकड़े हुए एक नोट के पास खड़ा है: कंपनी का जवाब उनका बयान है, यह इस बात का प्रमाण नहीं कि ऐप क्या भेजता है।';
 }

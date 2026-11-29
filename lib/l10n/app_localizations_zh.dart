@@ -2728,4 +2728,264 @@ class AppLocalizationsZh extends AppLocalizations {
   String whatChangedMarkedSeenSnack(String appName) {
     return '已更新 $appName 的保存基准。';
   }
+
+  @override
+  String get learnChildrensPrivacyFolderTitle => '儿童账号';
+
+  @override
+  String get learnChildrensPrivacyTitle => '儿童账号与隐私保护';
+
+  @override
+  String get learnChildrensPrivacySubtitle => '家长和老师在检查儿童应用时关注的四个核心问题';
+
+  @override
+  String get learnChildrensPrivacyIntro =>
+      '成长中的孩子需要额外的隐私保护，这份责任属于应用开发者和成年人，而不是点击“同意”的孩子。各国对年龄的规定不同，因此世界各地的家长和老师都会重点查看儿童应用的四项核心保护。';
+
+  @override
+  String get learnChildrensPrivacyStep1 =>
+      '年龄与家长同意：查看应用在创建儿童账号或对外共享数据前，是否会先征求家长或监护人同意。各国年龄标准不同（常见为13、16或18岁）。';
+
+  @override
+  String get learnChildrensPrivacyStep2 =>
+      '默认开启高隐私：优先选择一开始就为儿童保持私密的设置，除非成人主动更改，否则位置共享、公开主页和广告追踪都应默认关闭。';
+
+  @override
+  String get learnChildrensPrivacyStep3 =>
+      '最少收集与清晰删除：儿童学习应用应只请求完成功能所必需的信息，并清楚说明家长如何查看或删除孩子的数据。';
+
+  @override
+  String get learnChildrensPrivacyStep4 =>
+      '区分儿童与成人资料：当孩子使用家长的手机或账号时，应用可能把孩子当作成人对待。有条件时尽量使用儿童账号或受监护资料。';
+
+  @override
+  String get learnChildrensPrivacyStep5 =>
+      '仅供参考指南：Enprive展示的是隐私政策原文以及此手机上的权限状态，不构成法律建议，也无法证明应用符合任何国家的法律。';
+
+  @override
+  String get learnChildrensPrivacyQuizQuestion => '为孩子设置一款学习应用时，最应该先检查哪一项？';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceA => '应用图标是不是色彩鲜艳的卡通图案';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceB => '政策中是否清楚说明了家长同意、默认隐私保护和数据删除方式';
+
+  @override
+  String get learnChildrensPrivacyQuizChoiceC => '应用在应用商店里是否可以免费下载';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackRight =>
+      '回答正确：查看家长同意、默认隐私设置和删除步骤，可以帮助您了解应用声称如何处理儿童数据。';
+
+  @override
+  String get learnChildrensPrivacyQuizFeedbackWrong =>
+      '不太对：图标样式或是否免费都不能说明孩子的数据如何处理。请优先检查家长同意、默认隐私设置和删除方式。';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Title => '年龄与家长同意';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar1Detail =>
+      '各国年龄规则不同（常见13至18岁），请查看清晰的家长同意步骤。';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Title => '默认保持私密';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar2Detail =>
+      '位置共享、公开主页和广告追踪应默认处于关闭状态。';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Title => '最少数据收集';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar3Detail => '只请求学习活动真正需要的信息。';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Title => '查看与删除';
+
+  @override
+  String get learnChildrensPrivacyDiagramPillar4Detail => '家长应有清晰途径查看、关闭或清除数据。';
+
+  @override
+  String get learnChildrensPrivacyDiagramDisclaimer =>
+      '适用于世界各地家庭的检查问题：各国规定不同，本文不构成法律建议。';
+
+  @override
+  String get learnChildrensPrivacyDiagramSemantic =>
+      '儿童应用隐私四支柱示意图。1，年龄与家长同意，各国年龄规则不同，请查看清晰的家长同意步骤。2，默认保持私密，位置共享、公开主页和广告追踪应默认关闭。3，最少数据收集，只请求学习活动真正需要的信息。4，查看与删除，家长应有清晰途径查看、关闭或清除数据。下方Deni举手站在提示旁：适用于世界各地家庭的检查问题，各国规定不同，本文不构成法律建议。';
+
+  @override
+  String get learnSensorsLocationFolderTitle => '定位、麦克风与相机';
+
+  @override
+  String get learnSensorsLocationTitle => '位置信息、相机和麦克风';
+
+  @override
+  String get learnSensorsLocationSubtitle => '手机敏感传感器的工作原理与限制权限的方法';
+
+  @override
+  String get learnSensorsLocationIntro =>
+      '手机的位置信息、麦克风和相机可能透露孩子身在何处、长什么样，以及家里或课堂上的谈话内容。学习应用有时确实需要其中某项来实现真实功能，例如扫描作业或跟读练习，因此逐项核对非常有帮助。';
+
+  @override
+  String get learnSensorsLocationStep1 =>
+      '位置信息（大致与精确）：Android允许您选择“大致位置”（所在片区）而不是“精确位置”（具体楼栋），并选择“仅在使用期间允许”而不是“始终允许”。';
+
+  @override
+  String get learnSensorsLocationStep2 =>
+      '麦克风：朗读或语言应用在口语练习时可能需要麦克风，而安静的选择题测验通常不需要。麦克风启用时，请留意Android屏幕顶部的绿色指示点。';
+
+  @override
+  String get learnSensorsLocationStep3 =>
+      '相机与照片：扫描练习纸可能需要相机权限，但请查看政策以确认照片留在手机上还是会上传。照片中还可能带有隐藏的位置信息。';
+
+  @override
+  String get learnSensorsLocationStep4 =>
+      '随时查看近期使用记录：打开Android设置中的隐私信息中心，即可查看最近哪些应用使用过位置、相机或麦克风，并关闭不需要的权限。';
+
+  @override
+  String get learnSensorsLocationStep5 =>
+      '有权限不等于已发送：在Enprive中看到权限已开启，仅表示应用在此手机上有能力访问该传感器，并不证明应用录制了音频、拍了照或上传了您的位置。';
+
+  @override
+  String get learnSensorsLocationQuizQuestion =>
+      '本地图书馆或天气应用请求位置权限。哪种选择通常既能让应用正常工作，又能更好地保护隐私？';
+
+  @override
+  String get learnSensorsLocationQuizChoiceA => '始终允许并使用精确位置';
+
+  @override
+  String get learnSensorsLocationQuizChoiceB => '为了保险起见，同时打开相机和麦克风';
+
+  @override
+  String get learnSensorsLocationQuizChoiceC => '仅在使用应用期间允许大致位置';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackRight =>
+      '回答正确：仅在使用期间允许大致位置只会共享大致区域，关闭应用后就会停止。';
+
+  @override
+  String get learnSensorsLocationQuizFeedbackWrong =>
+      '不太对：大多数日常应用既不需要您的精确门牌号，也不需要后台持续定位。建议先选择仅在使用期间允许大致位置。';
+
+  @override
+  String get learnSensorsLocationDiagramLocTitle => '位置信息';
+
+  @override
+  String get learnSensorsLocationDiagramLocSafer => '优先选“仅使用时”和“大致位置”';
+
+  @override
+  String get learnSensorsLocationDiagramLocWatch => '若请求“始终允许”，请先确认原因';
+
+  @override
+  String get learnSensorsLocationDiagramMicTitle => '麦克风';
+
+  @override
+  String get learnSensorsLocationDiagramMicSafer => '仅在语音或跟读任务时允许';
+
+  @override
+  String get learnSensorsLocationDiagramMicWatch => '留意Android顶部的绿色使用指示点';
+
+  @override
+  String get learnSensorsLocationDiagramCamTitle => '相机';
+
+  @override
+  String get learnSensorsLocationDiagramCamSafer => '仅在扫描或拍照任务时允许';
+
+  @override
+  String get learnSensorsLocationDiagramCamWatch => '查看照片是留在手机还是会上传';
+
+  @override
+  String get learnSensorsLocationDiagramHonestyNote =>
+      '开启权限仅表示应用能访问该功能，并不证明应用录制或发送了数据。';
+
+  @override
+  String get learnSensorsLocationDiagramSemantic =>
+      '位置信息、麦克风和相机三项传感器指南。位置信息：优先选仅使用时和大致位置，若请求始终允许请确认原因。麦克风：仅在语音或跟读任务时允许，留意Android顶部的绿色使用指示点。相机：仅在扫描或拍照任务时允许，查看照片是留在手机还是会上传。下方Deni指向提示语：开启权限仅表示应用能访问该功能，并不证明应用录制或发送了数据。';
+
+  @override
+  String get learnAskMakerFolderTitle => '向开发者提问';
+
+  @override
+  String get learnAskMakerTitle => '如何向应用开发者提问';
+
+  @override
+  String get learnAskMakerSubtitle => '把政策原文或手机权限转化为清晰的问题';
+
+  @override
+  String get learnAskMakerIntro =>
+      '当隐私政策含糊不清，或者应用请求了出人意料的权限时，您不必靠猜测做决定。根据您核查过的原文写一封简短礼貌的提问邮件，是在孩子使用应用前获得明确答复的好办法。';
+
+  @override
+  String get learnAskMakerStep1 =>
+      '从真实证据出发：引用隐私政策中的原句，或写明在此手机上看到的权限名称，让开发者清楚您具体在问什么。';
+
+  @override
+  String get learnAskMakerStep2 =>
+      '提出具体问题：询问谁会收到数据、数据保存多久、如何删除儿童账号，以及关闭可选权限后学习功能是否仍可使用。';
+
+  @override
+  String get learnAskMakerStep3 =>
+      '不要附带儿童隐私信息：给开发者发邮件时，切勿填写孩子的全名、学校、生日、家庭住址或附上照片。';
+
+  @override
+  String get learnAskMakerStep4 =>
+      '由您亲自审核并发送：Enprive可根据您检查过的政策文本帮您起草礼貌的信件，但绝不会代您发送消息。收到回复后可与收据一起保存。';
+
+  @override
+  String get learnAskMakerStep5 =>
+      '政策变更时再次核查：如果回复依然模糊，或应用日后更新了隐私政策，请重新查看新文本、收紧手机权限，或停用应用并申请删除数据。';
+
+  @override
+  String get learnAskMakerQuizQuestion => '就模糊的隐私条款给应用开发者发邮件询问时，应该在信中写些什么？';
+
+  @override
+  String get learnAskMakerQuizChoiceA => '孩子的全名、学校和生日，方便对方查找账号';
+
+  @override
+  String get learnAskMakerQuizChoiceB => '政策原文引用或权限名称以及简短具体的问题，不包含孩子隐私信息';
+
+  @override
+  String get learnAskMakerQuizChoiceC => '您手机上安装的所有其他应用清单';
+
+  @override
+  String get learnAskMakerQuizFeedbackRight =>
+      '回答正确：引用具体原文并提出明确问题，既更容易得到清晰回复，又能保护孩子的个人信息。';
+
+  @override
+  String get learnAskMakerQuizFeedbackWrong =>
+      '不太对：不要分享孩子的个人隐私信息或其他已安装应用。请引用政策原句或权限名称，提出一个清晰具体的问题。';
+
+  @override
+  String get learnAskMakerDiagramStep1Title => '从证据出发';
+
+  @override
+  String get learnAskMakerDiagramStep1Detail => '指明您看到的政策原句或此手机上的权限。';
+
+  @override
+  String get learnAskMakerDiagramStep2Title => '提出清晰问题';
+
+  @override
+  String get learnAskMakerDiagramStep2Detail => '询问数据去向、保存时长以及如何申请删除。';
+
+  @override
+  String get learnAskMakerDiagramStep3Title => '亲自审核并发送';
+
+  @override
+  String get learnAskMakerDiagramStep3Detail => 'Enprive仅协助起草，绝不代发。请保存对方回复。';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutTitle => '不要包含儿童隐私信息';
+
+  @override
+  String get learnAskMakerDiagramLeaveOutDetail => '请勿在邮件中写入孩子的全名、学校、生日或附上照片。';
+
+  @override
+  String get learnAskMakerDiagramHonestyNote => '公司的回复代表其自身说法，并不证明应用实际发送了什么数据。';
+
+  @override
+  String get learnAskMakerDiagramSemantic =>
+      '向应用开发者提问的三步流程图。第一步：从证据出发，指明您看到的政策原句或此手机上的权限。第二步：提出清晰问题，询问数据去向、保存时长及如何删除。第三步：亲自审核并发送，Enprive仅协助起草且绝不代发，请保存对方回复。虚线提醒框写着：不要包含儿童隐私信息，请勿写入孩子的全名、学校、生日或照片。下方Deni拿着收据站在提示旁：公司的回复代表其自身说法，并不证明应用实际发送了什么数据。';
 }
