@@ -2649,4 +2649,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quoteCollapsibleDefaultHeader => 'Fragmento exacto de la política';
+
+  @override
+  String learnVideoTitle(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds segundos',
+      one: '1 segundo',
+    );
+    return 'Mira esta lección ($_temp0)';
+  }
+
+  @override
+  String get learnVideoNote =>
+      'Abre YouTube. No se carga nada hasta que toques.';
+
+  @override
+  String get learnVideoButton => 'Ver en YouTube';
+
+  @override
+  String get learnVideoOpenFailed =>
+      'No se pudo abrir el video. Comprueba que tienes un navegador o la app de YouTube e inténtalo de nuevo.';
 }

@@ -2493,4 +2493,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get quoteCollapsibleDefaultHeader => '방침 원문 발췌';
+
+  @override
+  String learnVideoTitle(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds초',
+    );
+    return '이 레슨 보기 ($_temp0)';
+  }
+
+  @override
+  String get learnVideoNote => 'YouTube가 열립니다. 탭하기 전에는 아무것도 불러오지 않습니다.';
+
+  @override
+  String get learnVideoButton => 'YouTube에서 보기';
+
+  @override
+  String get learnVideoOpenFailed =>
+      '동영상을 열 수 없습니다. 브라우저나 YouTube 앱이 있는지 확인하고 다시 시도하세요.';
 }

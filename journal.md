@@ -2214,6 +2214,32 @@
 
 ---
 
+## Iteration 65: Optional "Watch this lesson" Video Card on Learn Lessons (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-lesson-video` (based on `main` `238a59f`)
+- **Models Used**: Claude Sonnet 5.5, Claude Opus 5.5
+- **Skills & References Used**: `material-3`, `flutter-add-widget-test`, `dart-run-static-analysis`
+- **What Was Built / Changed**:
+  - **Data model (`lib/domain/learn/learn_lesson.dart`)**: new `LearnLessonVideo` (`url`, bundled `previewAsset`, `seconds`) and an optional `LearnLesson.video`. The `learnLessonVideos` map attaches L1 to `privacy_policy`, L2 to `android_permissions`, L3 to `third_parties`, L4 to `evidence` (verified against the lesson topics and `enprive-video-kit/report.md`). All four `url` values are `null` in this change, so no card shows and the app is unchanged until real links are set.
+  - **Video card (`lib/widgets/learn/learn_video_card.dart`)**: bundled 16:9 preview, title "Watch this lesson (N seconds)", the note "Opens YouTube. Nothing is loaded until you tap.", and a tonal "Watch on YouTube" button. It sits right after the lesson intro. Tapping opens the link in the YouTube app or browser through `url_launcher` (`LaunchMode.externalApplication`). If nothing can open it, or the launcher throws, a SnackBar says so.
+  - **Accessibility**: the card is one merged semantics button (label is title plus note) so TalkBack announces it once; the inner button is excluded from semantics and focus; the tap target is at least 48dp; text wraps at 200%; layout tested in all 12 locales (including Arabic RTL) in dark mode.
+  - **Assets**: four optimized 800px JPEG previews in `assets/images/learn_video/` (about 50 KB each, limit 150 KB), registered in `pubspec.yaml`.
+  - **Dependency and Android**: added `url_launcher` (it was not a dependency before) plus the minimum `<queries>` entry (`VIEW` on `https`) so Android 11+ package visibility lets it check for a handler.
+  - **Localization**: four new keys (`learnVideoTitle` with a seconds plural, `learnVideoNote`, `learnVideoButton`, `learnVideoOpenFailed`) translated in all 12 ARBs per `docs/l10n_glossary.md`; `tool/l10n_status.py --strict` is clean and there are no em dashes.
+- **Key Decision: link out, no embedded player.** An in-app YouTube player (webview or `youtube_player_*`) would load Google and tracker scripts inside a privacy app, fail offline, and add a heavy dependency and permissions surface. A bundled preview plus an explicit tap keeps Learn fully offline and makes the network request the reader's visible choice, handled by their own YouTube app or browser. Cost: leaving the app to watch.
+- **Tests**: `test/learn_video_card_test.dart` covers hidden when `null`/empty, shown when set, launcher called once with the URL (mock opener, nothing before the tap), failure and exception messages, merged semantics label and 48dp target, 12-locale 200% dark layout, the lesson screen with and without a video, and asset size and mapping guardrails.
+- **Verification**:
+  - `flutter analyze`: **0 issues found**.
+  - `flutter test`: **417/417 tests passed**.
+  - `flutter build apk --debug --target-platform android-arm64`: **Success**.
+  - Emulator check: not repeated after the worker relaunch because no emulator was running (none was started to limit machine load); layout covered by the 12-locale 200% dark widget tests.
+  - Gradle unit tests: not run, no Kotlin or Gradle source changed (manifest `<queries>` only).
+- **Next Immediate Action**: Firstmate sends the four real YouTube links; set them in `learnLessonVideos`.
+- **Recommended Model for Next Turn**: Claude Sonnet 5.5
+
+---
+
 ## Upcoming Iterations Queue (From Docs & Architecture Review)
 
 1. **D5.3 Core Flow Streamlining (D5.3-B+) & D5.4 Offline Learn MVP**

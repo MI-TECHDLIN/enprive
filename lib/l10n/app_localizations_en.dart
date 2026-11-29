@@ -2600,4 +2600,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quoteCollapsibleDefaultHeader => 'Exact Policy Excerpt';
+
+  @override
+  String learnVideoTitle(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return 'Watch this lesson ($_temp0)';
+  }
+
+  @override
+  String get learnVideoNote =>
+      'Opens YouTube. Nothing is loaded until you tap.';
+
+  @override
+  String get learnVideoButton => 'Watch on YouTube';
+
+  @override
+  String get learnVideoOpenFailed =>
+      'Could not open the video. Check that you have a browser or the YouTube app, then try again.';
 }

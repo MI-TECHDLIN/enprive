@@ -2422,4 +2422,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get quoteCollapsibleDefaultHeader => '政策原文摘录';
+
+  @override
+  String learnVideoTitle(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds秒',
+    );
+    return '观看这节课（$_temp0）';
+  }
+
+  @override
+  String get learnVideoNote => '将打开 YouTube。在您点击之前不会加载任何内容。';
+
+  @override
+  String get learnVideoButton => '在 YouTube 上观看';
+
+  @override
+  String get learnVideoOpenFailed => '无法打开视频。请确认您有浏览器或 YouTube 应用，然后重试。';
 }

@@ -4411,6 +4411,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exact Policy Excerpt'**
   String get quoteCollapsibleDefaultHeader;
+
+  /// Title of the optional lesson video card. Plain length in seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch this lesson ({seconds, plural, =1{1 second} other{{seconds} seconds}})'**
+  String learnVideoTitle(int seconds);
+
+  /// Privacy note under the video card title: nothing loads until tap
+  ///
+  /// In en, this message translates to:
+  /// **'Opens YouTube. Nothing is loaded until you tap.'**
+  String get learnVideoNote;
+
+  /// Button label that opens the lesson video on YouTube
+  ///
+  /// In en, this message translates to:
+  /// **'Watch on YouTube'**
+  String get learnVideoButton;
+
+  /// Snackbar shown when no app or browser could open the lesson video link
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the video. Check that you have a browser or the YouTube app, then try again.'**
+  String get learnVideoOpenFailed;
 }
 
 class _AppLocalizationsDelegate

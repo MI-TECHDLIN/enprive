@@ -711,5 +711,9 @@
   "semanticsPrimaryNavigation": "Основная навигация",
   "semanticsProcessingLocation": "Где выполняется обработка: {label}",
   "semanticsDeniMascot": "Deni, ваш помощник по конфиденциальности",
-  "quoteCollapsibleDefaultHeader": "Точный фрагмент политики"
+  "quoteCollapsibleDefaultHeader": "Точный фрагмент политики",
+  "learnVideoTitle": "Смотреть этот урок ({seconds, plural, one{{seconds} секунда} few{{seconds} секунды} many{{seconds} секунд} other{{seconds} секунды}})",
+  "learnVideoNote": "Откроется YouTube. Пока вы не нажмёте, ничего не загружается.",
+  "learnVideoButton": "Смотреть на YouTube",
+  "learnVideoOpenFailed": "Не удалось открыть видео. Проверьте, что есть браузер или приложение YouTube, и попробуйте ещё раз."
 }

@@ -711,5 +711,9 @@
   "semanticsPrimaryNavigation": "मुख्य नेविगेशन",
   "semanticsProcessingLocation": "प्रसंस्करण स्थान: {label}",
   "semanticsDeniMascot": "Deni, आपका गोपनीयता मार्गदर्शक",
-  "quoteCollapsibleDefaultHeader": "नीति का सटीक अंश"
+  "quoteCollapsibleDefaultHeader": "नीति का सटीक अंश",
+  "learnVideoTitle": "यह पाठ देखें ({seconds, plural, =1{1 सेकंड} other{{seconds} सेकंड}})",
+  "learnVideoNote": "YouTube खुलेगा। आपके टैप करने तक कुछ भी लोड नहीं होता।",
+  "learnVideoButton": "YouTube पर देखें",
+  "learnVideoOpenFailed": "वीडियो नहीं खुल सका। जाँचें कि आपके पास ब्राउज़र या YouTube ऐप है, फिर दोबारा कोशिश करें।"
 }

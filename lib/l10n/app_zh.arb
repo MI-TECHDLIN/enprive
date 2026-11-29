@@ -711,5 +711,9 @@
   "semanticsPrimaryNavigation": "主导航",
   "semanticsProcessingLocation": "处理位置：{label}",
   "semanticsDeniMascot": "Deni，你的隐私向导",
-  "quoteCollapsibleDefaultHeader": "政策原文摘录"
+  "quoteCollapsibleDefaultHeader": "政策原文摘录",
+  "learnVideoTitle": "观看这节课（{seconds, plural, other{{seconds}秒}}）",
+  "learnVideoNote": "将打开 YouTube。在您点击之前不会加载任何内容。",
+  "learnVideoButton": "在 YouTube 上观看",
+  "learnVideoOpenFailed": "无法打开视频。请确认您有浏览器或 YouTube 应用，然后重试。"
 }

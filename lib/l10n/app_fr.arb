@@ -711,5 +711,9 @@
   "semanticsPrimaryNavigation": "Navigation principale",
   "semanticsProcessingLocation": "Lieu de traitement : {label}",
   "semanticsDeniMascot": "Deni, votre guide de confidentialité",
-  "quoteCollapsibleDefaultHeader": "Extrait exact de la politique"
+  "quoteCollapsibleDefaultHeader": "Extrait exact de la politique",
+  "learnVideoTitle": "Regarder cette leçon ({seconds, plural, =1{1 seconde} other{{seconds} secondes}})",
+  "learnVideoNote": "Ouvre YouTube. Rien n'est chargé tant que vous n'appuyez pas.",
+  "learnVideoButton": "Regarder sur YouTube",
+  "learnVideoOpenFailed": "Impossible d'ouvrir la vidéo. Vérifiez que vous avez un navigateur ou l'application YouTube, puis réessayez."
 }

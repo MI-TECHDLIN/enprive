@@ -2480,4 +2480,24 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get quoteCollapsibleDefaultHeader => 'ポリシーの原文の抜粋';
+
+  @override
+  String learnVideoTitle(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds秒',
+    );
+    return 'このレッスンを見る（$_temp0）';
+  }
+
+  @override
+  String get learnVideoNote => 'YouTubeが開きます。タップするまで何も読み込まれません。';
+
+  @override
+  String get learnVideoButton => 'YouTubeで見る';
+
+  @override
+  String get learnVideoOpenFailed =>
+      '動画を開けませんでした。ブラウザまたはYouTubeアプリがあるか確認して、もう一度お試しください。';
 }

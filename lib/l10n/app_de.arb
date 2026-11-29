@@ -711,5 +711,9 @@
   "semanticsPrimaryNavigation": "Hauptnavigation",
   "semanticsProcessingLocation": "Verarbeitungsort: {label}",
   "semanticsDeniMascot": "Deni, Ihr Datenschutz-Begleiter",
-  "quoteCollapsibleDefaultHeader": "Genauer Auszug aus der Datenschutzerklärung"
+  "quoteCollapsibleDefaultHeader": "Genauer Auszug aus der Datenschutzerklärung",
+  "learnVideoTitle": "Diese Lektion ansehen ({seconds, plural, =1{1 Sekunde} other{{seconds} Sekunden}})",
+  "learnVideoNote": "Öffnet YouTube. Es wird nichts geladen, bevor Sie tippen.",
+  "learnVideoButton": "Auf YouTube ansehen",
+  "learnVideoOpenFailed": "Das Video konnte nicht geöffnet werden. Prüfen Sie, ob ein Browser oder die YouTube-App vorhanden ist, und versuchen Sie es erneut."
 }
