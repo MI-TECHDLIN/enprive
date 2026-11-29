@@ -68,20 +68,21 @@ void main() {
   final l10nEn = lookupAppLocalizations(const Locale('en'));
 
   group('Learn lesson video data', () {
-    test('ships the real L1 link and keeps L2 to L4 hidden for now', () {
+    test('ships the real link for every lesson video', () {
       final lessons = {
         for (final lesson in buildLearnLessons(l10nEn)) lesson.id: lesson,
       };
-      expect(
-        lessons[LearnLessonIds.privacyPolicy]!.video!.url,
-        'https://youtu.be/IRBUYB0n4-w',
-      );
-      for (final id in [
-        LearnLessonIds.androidPermissions,
-        LearnLessonIds.thirdParties,
-        LearnLessonIds.evidence,
-      ]) {
-        expect(lessons[id]!.video?.isAvailable ?? false, isFalse, reason: id);
+      final expected = {
+        LearnLessonIds.privacyPolicy: 'https://youtu.be/IRBUYB0n4-w',
+        LearnLessonIds.androidPermissions:
+            'https://www.youtube.com/watch?v=M_fX4B4PPks',
+        LearnLessonIds.thirdParties: 'https://youtu.be/yl2288TkOLE',
+        LearnLessonIds.evidence: 'https://www.youtube.com/watch?v=bisugChbCbM',
+      };
+      for (final entry in expected.entries) {
+        final video = lessons[entry.key]!.video!;
+        expect(video.url, entry.value, reason: entry.key);
+        expect(video.isAvailable, isTrue, reason: entry.key);
       }
     });
 
@@ -277,7 +278,11 @@ void main() {
   });
 
   group('LearnLessonScreen video card', () {
-    Widget screen(List<LearnLesson> lessons, LearnVideoOpener opener) {
+    Widget screen(
+      List<LearnLesson> lessons,
+      LearnVideoOpener opener, {
+      int index = 0,
+    }) {
       return modern.MaterialApp(
         theme: EnpriveM3ETheme.lightThemeData.toThemeData(),
         localizationsDelegates: EnpriveM3ETheme.localizationsDelegates,
@@ -291,7 +296,7 @@ void main() {
         ),
         home: LearnLessonScreen(
           lessons: lessons,
-          initialIndex: 0,
+          initialIndex: index,
           hybridBridge: HybridAiBridge(),
           onCheckAppRequested: () {},
           videoOpener: opener,
@@ -310,27 +315,39 @@ void main() {
       expect(find.byKey(const Key('learn_video_card')), findsNothing);
     });
 
-    testWidgets('the shipped L1 lesson opens its real YouTube link', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(400 * 2, 1600 * 2);
-      tester.view.devicePixelRatio = 2;
-      addTearDown(tester.view.reset);
-      final opened = <Uri>[];
-      await tester.pumpWidget(
-        screen(buildLearnLessons(l10nEn), (url) async {
-          opened.add(url);
-          return true;
-        }),
+    for (final entry in {
+      LearnLessonIds.privacyPolicy: 'https://youtu.be/IRBUYB0n4-w',
+      LearnLessonIds.androidPermissions:
+          'https://www.youtube.com/watch?v=M_fX4B4PPks',
+      LearnLessonIds.thirdParties: 'https://youtu.be/yl2288TkOLE',
+      LearnLessonIds.evidence: 'https://www.youtube.com/watch?v=bisugChbCbM',
+    }.entries) {
+      testWidgets(
+        'the shipped ${entry.key} lesson opens its real YouTube link',
+        (tester) async {
+          tester.view.physicalSize = const Size(400 * 2, 1600 * 2);
+          tester.view.devicePixelRatio = 2;
+          addTearDown(tester.view.reset);
+          final lessons = buildLearnLessons(l10nEn);
+          final index = lessons.indexWhere((lesson) => lesson.id == entry.key);
+          expect(index, isNonNegative);
+          final opened = <Uri>[];
+          await tester.pumpWidget(
+            screen(lessons, (url) async {
+              opened.add(url);
+              return true;
+            }, index: index),
+          );
+          await tester.pump();
+          await tester.ensureVisible(
+            find.byKey(const Key('learn_video_watch_btn')),
+          );
+          await tester.tap(find.byKey(const Key('learn_video_watch_btn')));
+          await tester.pump();
+          expect(opened, [Uri.parse(entry.value)]);
+        },
       );
-      await tester.pump();
-      await tester.ensureVisible(
-        find.byKey(const Key('learn_video_watch_btn')),
-      );
-      await tester.tap(find.byKey(const Key('learn_video_watch_btn')));
-      await tester.pump();
-      expect(opened, [Uri.parse('https://youtu.be/IRBUYB0n4-w')]);
-    });
+    }
 
     testWidgets('shows the card below the intro and opens the URL', (
       tester,

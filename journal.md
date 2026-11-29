@@ -2308,6 +2308,25 @@
 
 ---
 
+## Iteration 68: Published L2 to L4 lesson video links (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-video-links` (based on `main` `8b92d2b`)
+- **Models Used**: Claude Opus 5.5
+- **Skills & References Used**: `flutter-add-widget-test`, `dart-run-static-analysis`
+- **What Was Built / Changed**:
+  - **Data (`lib/domain/learn/learn_lesson.dart`)**: set `url` in `learnLessonVideos` for L2 `android_permissions` (`https://www.youtube.com/watch?v=M_fX4B4PPks`), L3 `third_parties` (`https://youtu.be/yl2288TkOLE`) and L4 `evidence` (`https://www.youtube.com/watch?v=bisugChbCbM`), matched by lesson topic. The card passes the URL through `Uri.parse`, so both link styles work and the owner's links are kept as sent.
+  - **Assets**: the L2 to L4 previews were already bundled in Iteration 66 (49 to 54 KB each, under 150 KB), so no asset change.
+  - **Tests (`test/learn_video_card_test.dart`)**: the data test now checks the shipped link for all four lessons, and the lesson screen tap test runs for each lesson and asserts the opened URL.
+- **Verification**:
+  - `flutter analyze`: **0 issues found**.
+  - `flutter test`: **446/446 tests passed**.
+  - Emulator: not run (data-only change, covered by widget tests).
+- **Next Immediate Action**: None for lesson videos; all four cards now show.
+- **Recommended Model for Next Turn**: Claude Sonnet 5.5
+
+---
+
 ## Upcoming Iterations Queue (From Docs & Architecture Review)
 
 1. **D5.3 Core Flow Streamlining (D5.3-B+) & D5.4 Offline Learn MVP**
