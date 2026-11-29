@@ -864,5 +864,15 @@
   "learnAskMakerDiagramLeaveOutTitle": "Private Kinderdaten weglassen",
   "learnAskMakerDiagramLeaveOutDetail": "Nennen Sie weder vollen Namen, Schule, Geburtstag noch Fotos eines Kindes.",
   "learnAskMakerDiagramHonestyNote": "Die Antwort eines Unternehmens ist dessen Aussage, kein Beweis dafür, was die App sendet.",
-  "learnAskMakerDiagramSemantic": "Eine Drei-Schritte-Anleitung für Fragen an App-Anbieter. Schritt 1: Mit Belegen starten, auf das genaue Zitat oder die gesehene Berechtigung verweisen. Schritt 2: Eine klare Frage stellen, nach Empfängern, Speicherdauer und Löschung fragen. Schritt 3: Selbst prüfen und senden, Enprive erstellt den Entwurf und sendet nie selbst, Antwort aufheben. Ein gestrichelter Hinweis erinnert: Private Kinderdaten weglassen, weder vollen Namen, Schule, Geburtstag noch Fotos nennen. Unten hält Deni einen Beleg neben dem Hinweis: Die Antwort eines Unternehmens ist dessen Aussage, kein Beweis dafür, was die App sendet."
+  "learnAskMakerDiagramSemantic": "Eine Drei-Schritte-Anleitung für Fragen an App-Anbieter. Schritt 1: Mit Belegen starten, auf das genaue Zitat oder die gesehene Berechtigung verweisen. Schritt 2: Eine klare Frage stellen, nach Empfängern, Speicherdauer und Löschung fragen. Schritt 3: Selbst prüfen und senden, Enprive erstellt den Entwurf und sendet nie selbst, Antwort aufheben. Ein gestrichelter Hinweis erinnert: Private Kinderdaten weglassen, weder vollen Namen, Schule, Geburtstag noch Fotos nennen. Unten hält Deni einen Beleg neben dem Hinweis: Die Antwort eines Unternehmens ist dessen Aussage, kein Beweis dafür, was die App sendet.",
+  "onDeviceAiStatusLabel": "KI auf diesem Gerät",
+  "onDeviceAiStatusChecking": "Wird geprüft...",
+  "onDeviceAiStatusReady": "Auf diesem Gerät bereit",
+  "onDeviceAiStatusDownloadable": "Bereit zum Herunterladen über Wi-Fi, vorerst wird der Offline-Scanner genutzt",
+  "onDeviceAiStatusDownloading": "Das Gerätemodell wird heruntergeladen...",
+  "onDeviceAiStatusDownloadingPercent": "Das Gerätemodell wird heruntergeladen, {percent}%",
+  "onDeviceAiStatusUnsupported": "Auf diesem Gerät nicht unterstützt, der Offline-Scanner wird genutzt",
+  "onDeviceAiStatusError": "Prüfung derzeit nicht möglich, der Offline-Scanner wird genutzt",
+  "onDeviceAiStatusExplanation": "Enprive prüft Datenschutzerklärungen immer zuerst auf Ihrem Gerät und nutzt die Cloud nur, wenn Sie zustimmen.",
+  "onDeviceAiStatusSemantics": "KI auf diesem Gerät: {status}"
 }

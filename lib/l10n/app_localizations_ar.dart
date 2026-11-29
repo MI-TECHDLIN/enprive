@@ -3254,4 +3254,42 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get learnAskMakerDiagramSemantic =>
       'دليل من ثلاث خطوات لسؤال صانع التطبيق. الخطوة 1: ابدأ بدليل، أشِر إلى الاقتباس الدقيق من السياسة أو إذن الهاتف الذي رأيته. الخطوة 2: اطرح سؤالاً واضحاً، اسأل من يحصل على البيانات ومدة بقائها وكيفية حذفها. الخطوة 3: راجع وأرسل بنفسك، يساعدك Enprive في المسودة ولا يرسلها عنك أبداً، واحتفظ بالرد. مربع تذكير متقطع يقول: اترك تفاصيل الطفل الخاصة خارج الرسالة، لا تدرج الاسم الكامل للطفل أو المدرسة أو تاريخ الميلاد أو الصور في رسالتك. بالأسفل يحمل Deni إيصالاً بجانب ملاحظة: رد الشركة هو تصريحها، وليس دليلاً على ما يرسله التطبيق.';
+
+  @override
+  String get onDeviceAiStatusLabel => 'الذكاء الاصطناعي على الهاتف';
+
+  @override
+  String get onDeviceAiStatusChecking => 'جارٍ الفحص...';
+
+  @override
+  String get onDeviceAiStatusReady => 'جاهز على هذا الهاتف';
+
+  @override
+  String get onDeviceAiStatusDownloadable =>
+      'جاهز للتنزيل عبر Wi-Fi، نستخدم الفاحص دون إنترنت حالياً';
+
+  @override
+  String get onDeviceAiStatusDownloading => 'جارٍ تنزيل النموذج على الهاتف...';
+
+  @override
+  String onDeviceAiStatusDownloadingPercent(int percent) {
+    return 'جارٍ تنزيل النموذج على الهاتف، $percent%';
+  }
+
+  @override
+  String get onDeviceAiStatusUnsupported =>
+      'غير مدعوم على هذا الهاتف، نستخدم الفاحص دون إنترنت';
+
+  @override
+  String get onDeviceAiStatusError =>
+      'تعذّر الفحص الآن، نستخدم الفاحص دون إنترنت';
+
+  @override
+  String get onDeviceAiStatusExplanation =>
+      'يفحص Enprive سياسات الخصوصية على هاتفك أولاً دائماً، ولا يستخدم السحابة أبداً إلا إذا وافقت.';
+
+  @override
+  String onDeviceAiStatusSemantics(String status) {
+    return 'الذكاء الاصطناعي على الهاتف: $status';
+  }
 }

@@ -3277,4 +3277,43 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get learnAskMakerDiagramSemantic =>
       'Guida in tre passaggi per fare una domanda allo sviluppatore. Passo 1: Parti dalle prove, indica la citazione esatta dell\'informativa o il permesso visto. Passo 2: Fai una domanda chiara su chi riceve i dati, quanto restano o come cancellarli. Passo 3: Rivedi e invia tu, Enprive aiuta con la bozza e non invia mai per te, salva la risposta. Un riquadro tratteggiato ricorda: Lascia fuori i dati privati del bambino, non inserire nome completo, scuola, data di nascita o foto. In basso, Deni tiene una ricevuta accanto alla nota: La risposta di un\'azienda è una sua dichiarazione, non una prova di ciò che l\'app invia.';
+
+  @override
+  String get onDeviceAiStatusLabel => 'IA sul dispositivo';
+
+  @override
+  String get onDeviceAiStatusChecking => 'Controllo in corso...';
+
+  @override
+  String get onDeviceAiStatusReady => 'Pronta su questo telefono';
+
+  @override
+  String get onDeviceAiStatusDownloadable =>
+      'Pronta per il download via Wi-Fi, per ora si usa lo scanner offline';
+
+  @override
+  String get onDeviceAiStatusDownloading =>
+      'Download del modello sul dispositivo...';
+
+  @override
+  String onDeviceAiStatusDownloadingPercent(int percent) {
+    return 'Download del modello sul dispositivo, $percent%';
+  }
+
+  @override
+  String get onDeviceAiStatusUnsupported =>
+      'Non supportata su questo telefono, si usa lo scanner offline';
+
+  @override
+  String get onDeviceAiStatusError =>
+      'Impossibile controllare ora, si usa lo scanner offline';
+
+  @override
+  String get onDeviceAiStatusExplanation =>
+      'Enprive controlla sempre le informative prima sul tuo telefono e non usa mai il cloud senza il tuo consenso.';
+
+  @override
+  String onDeviceAiStatusSemantics(String status) {
+    return 'IA sul dispositivo: $status';
+  }
 }

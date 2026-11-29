@@ -2,6 +2,8 @@ package com.example.enprive
 
 import com.google.firebase.ai.InferenceMode
 import com.google.firebase.ai.InferenceSource
+import com.google.firebase.ai.OnDeviceModelOption
+import com.google.firebase.ai.OnDeviceModelStatus
 import com.google.firebase.ai.type.PublicPreviewAPI
 import com.google.firebase.ai.type.ServiceConnectionHandshakeFailedException
 import com.google.firebase.ai.type.ThinkingLevel
@@ -776,4 +778,153 @@ class HybridAiPolicyTest {
                 parentScope.coroutineContext[kotlinx.coroutines.Job]?.cancel()
             }
         }
+
+    @Test
+    fun `resolvePreferredModelOption prefers PREVIEW when supported and falls back to STABLE cleanly`() {
+        // 1. PREVIEW available -> picks PREVIEW (Gemini Nano 4 preview)
+        val previewReady = HybridAiPolicy.resolvePreferredModelOption(
+            previewStatus = OnDeviceModelStatus.AVAILABLE,
+            stableStatus = OnDeviceModelStatus.AVAILABLE,
+        )
+        assertEquals(HybridAiPolicy.OnDeviceAvailabilityState.AVAILABLE, previewReady.state)
+        assertEquals(OnDeviceModelOption.PREVIEW, previewReady.modelOption)
+        assertEquals("PREVIEW", previewReady.modelCategory)
+
+        // 2. PREVIEW downloadable / downloading -> keeps PREVIEW
+        val previewDownloading = HybridAiPolicy.resolvePreferredModelOption(
+            previewStatus = OnDeviceModelStatus.DOWNLOADING,
+            stableStatus = null,
+        )
+        assertEquals(HybridAiPolicy.OnDeviceAvailabilityState.DOWNLOADING, previewDownloading.state)
+        assertEquals(OnDeviceModelOption.PREVIEW, previewDownloading.modelOption)
+
+        val previewDownloadable = HybridAiPolicy.resolvePreferredModelOption(
+            previewStatus = OnDeviceModelStatus.DOWNLOADABLE,
+            stableStatus = null,
+        )
+        assertEquals(HybridAiPolicy.OnDeviceAvailabilityState.DOWNLOADABLE, previewDownloadable.state)
+        assertEquals(OnDeviceModelOption.PREVIEW, previewDownloadable.modelOption)
+
+        // 3. PREVIEW unavailable, STABLE available -> picks STABLE (e.g. Pixel 9 Nano 3 or Nano 4 stable)
+        val stableFallback = HybridAiPolicy.resolvePreferredModelOption(
+            previewStatus = OnDeviceModelStatus.UNAVAILABLE,
+            stableStatus = OnDeviceModelStatus.AVAILABLE,
+        )
+        assertEquals(HybridAiPolicy.OnDeviceAvailabilityState.AVAILABLE, stableFallback.state)
+        assertEquals(OnDeviceModelOption.STABLE, stableFallback.modelOption)
+        assertEquals("STABLE", stableFallback.modelCategory)
+
+        // 4. PREVIEW throws error, STABLE downloadable -> picks STABLE
+        val stableAfterPreviewError = HybridAiPolicy.resolvePreferredModelOption(
+            previewStatus = null,
+            stableStatus = OnDeviceModelStatus.DOWNLOADABLE,
+            previewError = IllegalStateException("Preview channel not enabled"),
+        )
+        assertEquals(HybridAiPolicy.OnDeviceAvailabilityState.DOWNLOADABLE, stableAfterPreviewError.state)
+        assertEquals(OnDeviceModelOption.STABLE, stableAfterPreviewError.modelOption)
+
+        // 5. Both cleanly UNAVAILABLE -> UNAVAILABLE (unsupported phone / emulator)
+        val unsupported = HybridAiPolicy.resolvePreferredModelOption(
+            previewStatus = OnDeviceModelStatus.UNAVAILABLE,
+            stableStatus = OnDeviceModelStatus.UNAVAILABLE,
+        )
+        assertEquals(HybridAiPolicy.OnDeviceAvailabilityState.UNAVAILABLE, unsupported.state)
+        assertFalse(unsupported.state.isSupported)
+        assertNull(unsupported.modelOption)
+        assertEquals("NONE", unsupported.modelCategory)
+
+        // 6. Unexpected binding/runtime error on both -> explicit ERROR (not silently UNAVAILABLE)
+        val bindingError = HybridAiPolicy.resolvePreferredModelOption(
+            previewStatus = null,
+            stableStatus = null,
+            previewError = IllegalStateException("601-BINDING_FAILURE"),
+            stableError = IllegalStateException("601-BINDING_FAILURE"),
+        )
+        assertEquals(HybridAiPolicy.OnDeviceAvailabilityState.ERROR, bindingError.state)
+        assertFalse(bindingError.state.isSupported)
+        assertEquals("IllegalStateException", bindingError.errorCode)
+
+        // 7. Explicit NotAvailable exception maps cleanly to UNAVAILABLE
+        val notAvailable = HybridAiPolicy.resolvePreferredModelOption(
+            previewStatus = null,
+            stableStatus = null,
+            stableError = RuntimeException("On-device model is not available on this device"),
+        )
+        assertEquals(HybridAiPolicy.OnDeviceAvailabilityState.UNAVAILABLE, notAvailable.state)
+    }
+
+    @Test
+    fun `computeDownloadPercent handles unknown totals, partial progress, and clamping`() {
+        assertNull(HybridAiPolicy.computeDownloadPercent(totalBytesDownloaded = 500L, bytesToDownload = 0L))
+        assertNull(HybridAiPolicy.computeDownloadPercent(totalBytesDownloaded = 500L, bytesToDownload = -10L))
+        assertEquals(0, HybridAiPolicy.computeDownloadPercent(totalBytesDownloaded = -5L, bytesToDownload = 1000L))
+        assertEquals(0, HybridAiPolicy.computeDownloadPercent(totalBytesDownloaded = 0L, bytesToDownload = 1000L))
+        assertEquals(40, HybridAiPolicy.computeDownloadPercent(totalBytesDownloaded = 400L, bytesToDownload = 1000L))
+        assertEquals(100, HybridAiPolicy.computeDownloadPercent(totalBytesDownloaded = 1000L, bytesToDownload = 1000L))
+        assertEquals(100, HybridAiPolicy.computeDownloadPercent(totalBytesDownloaded = 1500L, bytesToDownload = 1000L))
+    }
+
+    @Test
+    fun `classifyFailure and timeoutErrorMessage distinguish AICore states and modes accurately`() {
+        assertEquals(
+            "On-device AI timed out before completing.",
+            HybridAiPolicy.timeoutErrorMessage(InferenceMode.ONLY_ON_DEVICE),
+        )
+        assertEquals(
+            "Cloud AI timed out before completing.",
+            HybridAiPolicy.timeoutErrorMessage(InferenceMode.ONLY_IN_CLOUD),
+        )
+
+        val busy = HybridAiPolicy.classifyFailure(
+            RuntimeException("AICore returned ErrorCode.BUSY"),
+            InferenceMode.ONLY_ON_DEVICE,
+        )
+        assertEquals("busy", busy.status)
+        assertEquals("AICORE_BUSY", busy.errorCode)
+
+        val quota = HybridAiPolicy.classifyFailure(
+            RuntimeException("PER_APP_BATTERY_USE_QUOTA_EXCEEDED"),
+            InferenceMode.ONLY_ON_DEVICE,
+        )
+        assertEquals("busy", quota.status)
+        assertEquals("AICORE_QUOTA_EXCEEDED", quota.errorCode)
+
+        val background = HybridAiPolicy.classifyFailure(
+            RuntimeException("BACKGROUND_USE_BLOCKED"),
+            InferenceMode.ONLY_ON_DEVICE,
+        )
+        assertEquals("unavailable", background.status)
+        assertEquals("AICORE_BACKGROUND_BLOCKED", background.errorCode)
+
+        val tokenLimit = HybridAiPolicy.classifyFailure(
+            RuntimeException("Input exceeded 4000 token limit"),
+            InferenceMode.ONLY_ON_DEVICE,
+        )
+        assertEquals("unavailable", tokenLimit.status)
+        assertEquals("ON_DEVICE_TOKEN_LIMIT", tokenLimit.errorCode)
+    }
+
+    @Test
+    fun `extractJsonObject extracts plain, fenced, and prose-wrapped JSON without altering content`() {
+        assertEquals(
+            """{"overall_state":"NO_CONCERN","concerns":[]}""",
+            HybridAiPolicy.extractJsonObject("""{"overall_state":"NO_CONCERN","concerns":[]}"""),
+        )
+        assertEquals(
+            """{"overall_state":"REVIEW_RECOMMENDED","quote":"We collect {data}."}""",
+            HybridAiPolicy.extractJsonObject(
+                """Here is the review:
+                ```json
+                {"overall_state":"REVIEW_RECOMMENDED","quote":"We collect {data}."}
+                ```
+                Done.""",
+            ),
+        )
+        assertEquals(
+            """{"a":{"b":"escaped \"}\" brace"}}""",
+            HybridAiPolicy.extractJsonObject("""Result: {"a":{"b":"escaped \"}\" brace"}} trailing note"""),
+        )
+        assertNull(HybridAiPolicy.extractJsonObject("No JSON object here"))
+        assertNull(HybridAiPolicy.extractJsonObject("{\"unclosed\": true"))
+    }
 }

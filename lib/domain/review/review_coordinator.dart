@@ -209,14 +209,34 @@ class ReviewCoordinator {
           label: 'Reading policy text on this phone',
           inferenceSource: 'ON_DEVICE',
         );
-        final localResult = await _bridge.analyseText(
-          requestId: reqId,
-          task: 'summarise_concerns',
-          text: trimmed,
-          cloudConsent: false,
-          requestedMode: 'ONLY_ON_DEVICE',
-          languageCode: languageCode,
-        );
+        final HybridAnalysisResult localResult;
+        try {
+          localResult = await _bridge.analyseText(
+            requestId: reqId,
+            task: 'summarise_concerns',
+            text: trimmed,
+            cloudConsent: false,
+            requestedMode: 'ONLY_ON_DEVICE',
+            languageCode: languageCode,
+          );
+        } on HybridOperationCancelledException catch (e) {
+          // User cancellation propagates immediately. An on-device timeout
+          // pauses cleanly for user choice without silently calling the cloud.
+          if (!e.isTimeout) rethrow;
+          _recordAndEmitStep(
+            requestId: reqId,
+            steps: processSteps,
+            stage: 'on_device_timeout',
+            label: 'On-device AI timed out, waiting for your choice',
+          );
+          final preview = canonicalCloudPayload(trimmed);
+          return ReviewExecutionResult.requiresConsentChoice(
+            reason: e.message.isNotEmpty
+                ? e.message
+                : 'On-device AI timed out before completing.',
+            redactedPreview: preview,
+          );
+        }
 
         if (localResult.status == HybridStatus.success) {
           return _completeBridgePolicyReceipt(
@@ -238,7 +258,7 @@ class ReviewCoordinator {
           requestId: reqId,
           steps: processSteps,
           stage: 'on_device_unavailable',
-          label: 'On-device AI unavailable — waiting for your choice',
+          label: 'On-device AI unavailable, waiting for your choice',
         );
         final preview = canonicalCloudPayload(trimmed);
         return ReviewExecutionResult.requiresConsentChoice(
@@ -1125,14 +1145,36 @@ class ReviewCoordinator {
           label: 'Reading cited clause on this phone',
           inferenceSource: 'ON_DEVICE',
         );
-        final localRes = await _bridge.analyseText(
-          requestId: reqId,
-          task: 'explain_finding',
-          text: compositeInput,
-          cloudConsent: false,
-          requestedMode: 'ONLY_ON_DEVICE',
-          languageCode: languageCode,
-        );
+        final HybridAnalysisResult localRes;
+        try {
+          localRes = await _bridge.analyseText(
+            requestId: reqId,
+            task: 'explain_finding',
+            text: compositeInput,
+            cloudConsent: false,
+            requestedMode: 'ONLY_ON_DEVICE',
+            languageCode: languageCode,
+          );
+        } on HybridOperationCancelledException catch (e) {
+          if (!e.isTimeout) rethrow;
+          _recordAndEmitStep(
+            requestId: reqId,
+            steps: processSteps,
+            stage: 'on_device_timeout',
+            label: 'On-device AI timed out, waiting for your choice',
+          );
+          final scrubbed = PiiRedactor.redact(compositeInput);
+          return DeniExplanation.requiresConsentChoice(
+            question: question,
+            whatPolicySays: finding.whatPolicySays,
+            unknownBoundary: defaultUnknown,
+            consentReason: e.message.isNotEmpty
+                ? e.message
+                : 'On-device AI timed out before completing.',
+            redactedPreview: scrubbed.redactedText,
+            processSteps: List<String>.unmodifiable(processSteps),
+          );
+        }
         final localAnswer =
             (localRes.structuredOutput?['answer'] as String?)?.trim();
         if (localRes.status == HybridStatus.success &&
@@ -1145,7 +1187,7 @@ class ReviewCoordinator {
             requestId: reqId,
             steps: processSteps,
             stage: 'on_device_unavailable',
-            label: 'On-device AI unavailable — waiting for your choice',
+            label: 'On-device AI unavailable, waiting for your choice',
           );
           final scrubbed = PiiRedactor.redact(compositeInput);
           return DeniExplanation.requiresConsentChoice(

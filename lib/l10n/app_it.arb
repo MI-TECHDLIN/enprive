@@ -864,5 +864,15 @@
   "learnAskMakerDiagramLeaveOutTitle": "Lascia fuori i dati privati del bambino",
   "learnAskMakerDiagramLeaveOutDetail": "Non inserire nome completo, scuola, data di nascita o foto nel messaggio.",
   "learnAskMakerDiagramHonestyNote": "La risposta di un'azienda è una sua dichiarazione, non una prova di ciò che l'app invia.",
-  "learnAskMakerDiagramSemantic": "Guida in tre passaggi per fare una domanda allo sviluppatore. Passo 1: Parti dalle prove, indica la citazione esatta dell'informativa o il permesso visto. Passo 2: Fai una domanda chiara su chi riceve i dati, quanto restano o come cancellarli. Passo 3: Rivedi e invia tu, Enprive aiuta con la bozza e non invia mai per te, salva la risposta. Un riquadro tratteggiato ricorda: Lascia fuori i dati privati del bambino, non inserire nome completo, scuola, data di nascita o foto. In basso, Deni tiene una ricevuta accanto alla nota: La risposta di un'azienda è una sua dichiarazione, non una prova di ciò che l'app invia."
+  "learnAskMakerDiagramSemantic": "Guida in tre passaggi per fare una domanda allo sviluppatore. Passo 1: Parti dalle prove, indica la citazione esatta dell'informativa o il permesso visto. Passo 2: Fai una domanda chiara su chi riceve i dati, quanto restano o come cancellarli. Passo 3: Rivedi e invia tu, Enprive aiuta con la bozza e non invia mai per te, salva la risposta. Un riquadro tratteggiato ricorda: Lascia fuori i dati privati del bambino, non inserire nome completo, scuola, data di nascita o foto. In basso, Deni tiene una ricevuta accanto alla nota: La risposta di un'azienda è una sua dichiarazione, non una prova di ciò che l'app invia.",
+  "onDeviceAiStatusLabel": "IA sul dispositivo",
+  "onDeviceAiStatusChecking": "Controllo in corso...",
+  "onDeviceAiStatusReady": "Pronta su questo telefono",
+  "onDeviceAiStatusDownloadable": "Pronta per il download via Wi-Fi, per ora si usa lo scanner offline",
+  "onDeviceAiStatusDownloading": "Download del modello sul dispositivo...",
+  "onDeviceAiStatusDownloadingPercent": "Download del modello sul dispositivo, {percent}%",
+  "onDeviceAiStatusUnsupported": "Non supportata su questo telefono, si usa lo scanner offline",
+  "onDeviceAiStatusError": "Impossibile controllare ora, si usa lo scanner offline",
+  "onDeviceAiStatusExplanation": "Enprive controlla sempre le informative prima sul tuo telefono e non usa mai il cloud senza il tuo consenso.",
+  "onDeviceAiStatusSemantics": "IA sul dispositivo: {status}"
 }

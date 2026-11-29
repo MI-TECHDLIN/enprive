@@ -3080,4 +3080,40 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get learnAskMakerDiagramSemantic =>
       '앱 제작사에 질문하는 3단계 그림입니다. 1단계, 근거로 시작하기, 확인한 방침 인용구나 휴대폰 권한을 가리킵니다. 2단계, 분명하게 질문하기, 누가 받는지와 보관 기간과 삭제 방법을 묻습니다. 3단계, 직접 확인하고 보내기, Enprive는 초안만 도우며 대신 보내지 않고 답장을 보관합니다. 점선 상자는 아이의 실명, 학교, 생년월일, 사진을 넣지 말라고 안내합니다. 아래에서 Deni가 영수증을 들고 안내합니다: 회사의 답장은 회사의 설명일 뿐, 앱이 실제로 무엇을 전송하는지의 증거는 아닙니다.';
+
+  @override
+  String get onDeviceAiStatusLabel => '기기 내 AI';
+
+  @override
+  String get onDeviceAiStatusChecking => '확인하는 중...';
+
+  @override
+  String get onDeviceAiStatusReady => '이 휴대폰에서 준비됨';
+
+  @override
+  String get onDeviceAiStatusDownloadable =>
+      'Wi-Fi에서 다운로드 가능, 지금은 오프라인 스캐너를 사용합니다';
+
+  @override
+  String get onDeviceAiStatusDownloading => '기기 내 모델을 다운로드하는 중...';
+
+  @override
+  String onDeviceAiStatusDownloadingPercent(int percent) {
+    return '기기 내 모델을 다운로드하는 중, $percent%';
+  }
+
+  @override
+  String get onDeviceAiStatusUnsupported => '이 휴대폰에서는 지원되지 않아 오프라인 스캐너를 사용합니다';
+
+  @override
+  String get onDeviceAiStatusError => '지금은 확인할 수 없어 오프라인 스캐너를 사용합니다';
+
+  @override
+  String get onDeviceAiStatusExplanation =>
+      'Enprive는 항상 휴대폰에서 먼저 개인정보 처리방침을 확인하며, 동의하기 전에는 클라우드를 사용하지 않습니다.';
+
+  @override
+  String onDeviceAiStatusSemantics(String status) {
+    return '기기 내 AI: $status';
+  }
 }

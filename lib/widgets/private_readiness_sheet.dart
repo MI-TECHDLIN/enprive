@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
@@ -50,12 +52,42 @@ class _PrivateReadinessSheetState extends State<PrivateReadinessSheet> {
   DeviceCapability? _capability;
   bool _isPreparing = false;
   ModelDownloadStatus? _resolvedStatus;
+  int? _downloadProgressPercent;
+  StreamSubscription<ModelDownloadProgressEvent>? _progressSub;
 
   @override
   void initState() {
     super.initState();
     _capability = widget.initialCapability;
+    _downloadProgressPercent = widget.initialCapability?.downloadProgressPercent;
+    _progressSub = widget.bridge.modelDownloadEvents.listen((event) {
+      if (!mounted) return;
+      setState(() {
+        _resolvedStatus = event.status;
+        if (event.status == ModelDownloadStatus.downloading) {
+          _downloadProgressPercent =
+              event.downloadProgressPercent ?? _downloadProgressPercent;
+        } else if (event.status == ModelDownloadStatus.available) {
+          _downloadProgressPercent = 100;
+        } else {
+          _downloadProgressPercent = null;
+        }
+        final base = _capability;
+        if (base != null) {
+          _capability = base.applyDownloadEvent(event);
+        }
+      });
+    });
     _runReadinessCheck();
+  }
+
+  @override
+  void dispose() {
+    final sub = _progressSub;
+    if (sub != null) {
+      unawaited(sub.cancel());
+    }
+    super.dispose();
   }
 
   Future<void> _runReadinessCheck() async {
@@ -72,7 +104,10 @@ class _PrivateReadinessSheetState extends State<PrivateReadinessSheet> {
     if (!mounted) return;
     setState(() {
       _capability = updatedCap;
-      _resolvedStatus = status;
+      _resolvedStatus = status == ModelDownloadStatus.failed
+          ? ModelDownloadStatus.failed
+          : updatedCap.modelStatus;
+      _downloadProgressPercent = updatedCap.downloadProgressPercent;
       _isPreparing = false;
     });
   }
@@ -89,17 +124,25 @@ class _PrivateReadinessSheetState extends State<PrivateReadinessSheet> {
     final surfaces = context.enpriveSurfaces;
     final reducedMotion = EnpriveMotionTokens.isReducedMotion(context);
 
-    final statusMessage = _isPreparing
-        ? l10n.checkingPhoneReadiness
-        : switch (_resolvedStatus) {
-            ModelDownloadStatus.available => l10n.geminiNanoReadyMsg,
-            ModelDownloadStatus.downloading => l10n.modelDownloadingMsg,
-            ModelDownloadStatus.downloadable => l10n.modelDownloadableMsg,
-            ModelDownloadStatus.unavailable ||
-            ModelDownloadStatus.failed ||
-            null =>
-              l10n.localScannerDefaultMsg,
-          };
+    final isDownloading = _resolvedStatus == ModelDownloadStatus.downloading;
+    final statusMessage = isDownloading
+        ? (_downloadProgressPercent != null
+              ? l10n.onDeviceAiStatusDownloadingPercent(
+                  _downloadProgressPercent!,
+                )
+              : l10n.onDeviceAiStatusDownloading)
+        : (_isPreparing
+              ? l10n.checkingPhoneReadiness
+              : switch (_resolvedStatus) {
+                  ModelDownloadStatus.available => l10n.geminiNanoReadyMsg,
+                  ModelDownloadStatus.downloading =>
+                    l10n.onDeviceAiStatusDownloading,
+                  ModelDownloadStatus.downloadable =>
+                    l10n.onDeviceAiStatusDownloadable,
+                  ModelDownloadStatus.failed => l10n.onDeviceAiStatusError,
+                  ModelDownloadStatus.unavailable || null =>
+                    l10n.onDeviceAiStatusUnsupported,
+                });
     final isReady =
         _capability?.isSupported == true &&
         _capability?.modelStatus == ModelDownloadStatus.available;
@@ -204,11 +247,29 @@ class _PrivateReadinessSheetState extends State<PrivateReadinessSheet> {
                           const SizedBox(height: 4),
                           Text(
                             statusMessage,
+                            key: const Key('readiness_sheet_status_message'),
                             style: m3e.typeScale.bodySmall.copyWith(
                               height: 1.4,
                               color: scheme.onSurfaceVariant,
                             ),
                           ),
+                          if (isDownloading) ...[
+                            const SizedBox(height: 8),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(999),
+                              child: LinearProgressIndicator(
+                                key: const Key('readiness_sheet_progress_bar'),
+                                value: _downloadProgressPercent != null
+                                    ? _downloadProgressPercent! / 100.0
+                                    : (reducedMotion ? 0.5 : null),
+                                minHeight: 6,
+                                backgroundColor: scheme.surfaceContainerHighest,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  badgePair.foreground,
+                                ),
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                     ),

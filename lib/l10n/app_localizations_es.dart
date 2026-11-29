@@ -3266,4 +3266,43 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get learnAskMakerDiagramSemantic =>
       'Guía de tres pasos para preguntar al creador de una app. Paso 1: Empieza con pruebas, señala la cita exacta de la política o el permiso que viste. Paso 2: Haz una pregunta clara, pregunta quién recibe datos, cuánto duran o cómo borrarlos. Paso 3: Revisa y envía tú, Enprive ayuda a redactar y nunca envía por ti, guarda la respuesta. Un recuadro con borde discontinuo dice: Deja fuera los datos privados del menor, no incluyas nombre completo, colegio, cumpleaños ni fotos. Abajo, Deni sostiene un recibo junto a una nota: La respuesta de una empresa es su declaración, no prueba de lo que envía la app.';
+
+  @override
+  String get onDeviceAiStatusLabel => 'IA en el teléfono';
+
+  @override
+  String get onDeviceAiStatusChecking => 'Comprobando...';
+
+  @override
+  String get onDeviceAiStatusReady => 'Lista en este teléfono';
+
+  @override
+  String get onDeviceAiStatusDownloadable =>
+      'Lista para descargar por Wi-Fi, usando el escáner sin conexión por ahora';
+
+  @override
+  String get onDeviceAiStatusDownloading =>
+      'Descargando el modelo en el teléfono...';
+
+  @override
+  String onDeviceAiStatusDownloadingPercent(int percent) {
+    return 'Descargando el modelo en el teléfono, $percent%';
+  }
+
+  @override
+  String get onDeviceAiStatusUnsupported =>
+      'No compatible con este teléfono, usando el escáner sin conexión';
+
+  @override
+  String get onDeviceAiStatusError =>
+      'No se pudo comprobar ahora, usando el escáner sin conexión';
+
+  @override
+  String get onDeviceAiStatusExplanation =>
+      'Enprive siempre revisa las políticas primero en tu teléfono y nunca usa la nube a menos que digas que sí.';
+
+  @override
+  String onDeviceAiStatusSemantics(String status) {
+    return 'IA en el teléfono: $status';
+  }
 }

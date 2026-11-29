@@ -2,6 +2,8 @@ package com.example.enprive
 
 import com.google.firebase.ai.InferenceMode
 import com.google.firebase.ai.InferenceSource
+import com.google.firebase.ai.OnDeviceModelOption
+import com.google.firebase.ai.OnDeviceModelStatus
 import com.google.firebase.ai.type.PublicPreviewAPI
 import com.google.firebase.ai.type.ThinkingLevel
 import java.util.concurrent.atomic.AtomicBoolean
@@ -63,6 +65,280 @@ object HybridAiPolicy {
         ENABLE_THINKING_LEVEL,
         OMIT_THINKING_CONFIG,
         UNSUPPORTED_CONFIGURATION
+    }
+
+    /**
+     * Explicit on-device Gemini Nano readiness states exposed across the native
+     * bridge so the UI and logs never collapse downloadable, downloading,
+     * unsupported, and error states together.
+     */
+    enum class OnDeviceAvailabilityState(val wireValue: String) {
+        UNAVAILABLE("UNAVAILABLE"),
+        DOWNLOADABLE("DOWNLOADABLE"),
+        DOWNLOADING("DOWNLOADING"),
+        AVAILABLE("AVAILABLE"),
+        ERROR("ERROR");
+
+        val isSupported: Boolean
+            get() = this == AVAILABLE || this == DOWNLOADABLE || this == DOWNLOADING
+    }
+
+    /**
+     * Result of probing AICore model options (preferring [OnDeviceModelOption.PREVIEW]
+     * for Gemini Nano 4 preview and falling back to [OnDeviceModelOption.STABLE]
+     * for devices serving Gemini Nano 4/3/2 on the stable channel).
+     */
+    data class OnDeviceOptionResolution(
+        val state: OnDeviceAvailabilityState,
+        val modelOption: OnDeviceModelOption?,
+        val errorCode: String? = null,
+        val diagnosticReason: String,
+    ) {
+        val modelCategory: String
+            get() = when (modelOption) {
+                OnDeviceModelOption.PREVIEW -> "PREVIEW"
+                OnDeviceModelOption.PREVIEW_FAST -> "PREVIEW_FAST"
+                OnDeviceModelOption.STABLE -> "STABLE"
+                else -> "NONE"
+            }
+    }
+
+    /**
+     * Maps an SDK [OnDeviceModelStatus] to [OnDeviceAvailabilityState].
+     */
+    fun mapModelStatus(status: OnDeviceModelStatus?): OnDeviceAvailabilityState = when (status) {
+        OnDeviceModelStatus.AVAILABLE -> OnDeviceAvailabilityState.AVAILABLE
+        OnDeviceModelStatus.DOWNLOADABLE -> OnDeviceAvailabilityState.DOWNLOADABLE
+        OnDeviceModelStatus.DOWNLOADING -> OnDeviceAvailabilityState.DOWNLOADING
+        else -> OnDeviceAvailabilityState.UNAVAILABLE
+    }
+
+    /**
+     * Selects the best available [OnDeviceModelOption] given probe results for
+     * [OnDeviceModelOption.PREVIEW] and [OnDeviceModelOption.STABLE].
+     *
+     * Rules:
+     * 1. If `PREVIEW` is supported (`AVAILABLE`, `DOWNLOADING`, or `DOWNLOADABLE`),
+     *    select `PREVIEW` so Gemini Nano 4 Full [Preview] is used when offered.
+     * 2. Otherwise, if `STABLE` is supported, select `STABLE` so devices offering
+     *    Gemini Nano on the stable channel (including Pixel 9 / Nano 3 and devices
+     *    serving Nano 4 on stable) work without falsely reporting unsupported.
+     * 3. If both probes cleanly report `UNAVAILABLE`, return `UNAVAILABLE`.
+     * 4. If probing throws an unexpected error and neither option is supported,
+     *    return `ERROR` with a sanitized error code so testers can diagnose why.
+     */
+    fun resolvePreferredModelOption(
+        previewStatus: OnDeviceModelStatus?,
+        stableStatus: OnDeviceModelStatus?,
+        previewError: Throwable? = null,
+        stableError: Throwable? = null,
+    ): OnDeviceOptionResolution {
+        val mappedPreview = if (previewError == null && previewStatus != null) {
+            mapModelStatus(previewStatus)
+        } else {
+            null
+        }
+        if (mappedPreview != null && mappedPreview.isSupported) {
+            return OnDeviceOptionResolution(
+                state = mappedPreview,
+                modelOption = OnDeviceModelOption.PREVIEW,
+                diagnosticReason = "AICore PREVIEW model status is ${mappedPreview.wireValue}.",
+            )
+        }
+
+        val mappedStable = if (stableError == null && stableStatus != null) {
+            mapModelStatus(stableStatus)
+        } else {
+            null
+        }
+        if (mappedStable != null && mappedStable.isSupported) {
+            return OnDeviceOptionResolution(
+                state = mappedStable,
+                modelOption = OnDeviceModelOption.STABLE,
+                diagnosticReason = "AICore PREVIEW unavailable; using STABLE model (${mappedStable.wireValue}).",
+            )
+        }
+
+        val terminalError = stableError ?: previewError
+        if (terminalError != null) {
+            val code = terminalError.javaClass.simpleName.ifBlank { "AICORE_CHECK_ERROR" }
+            if (isUnsupportedDeviceThrowable(terminalError)) {
+                return OnDeviceOptionResolution(
+                    state = OnDeviceAvailabilityState.UNAVAILABLE,
+                    modelOption = null,
+                    errorCode = code,
+                    diagnosticReason = "On-device model unsupported on this device ($code).",
+                )
+            }
+            return OnDeviceOptionResolution(
+                state = OnDeviceAvailabilityState.ERROR,
+                modelOption = null,
+                errorCode = code,
+                diagnosticReason = "AICore availability check failed ($code).",
+            )
+        }
+
+        return OnDeviceOptionResolution(
+            state = OnDeviceAvailabilityState.UNAVAILABLE,
+            modelOption = null,
+            diagnosticReason = "Neither PREVIEW nor STABLE on-device model is available on this device.",
+        )
+    }
+
+    private fun isUnsupportedDeviceThrowable(error: Throwable): Boolean {
+        val name = error.javaClass.simpleName
+        val msg = error.message ?: ""
+        return name.contains("NotAvailable", ignoreCase = true) ||
+            msg.contains("not available", ignoreCase = true) ||
+            msg.contains("not supported", ignoreCase = true) ||
+            msg.contains("unsupported", ignoreCase = true)
+    }
+
+    /**
+     * Computes a clamped download percentage (0..100) from byte counters, or
+     * returns `null` when total size is unknown (`bytesToDownload <= 0`).
+     */
+    fun computeDownloadPercent(
+        totalBytesDownloaded: Long,
+        bytesToDownload: Long,
+    ): Int? {
+        if (bytesToDownload <= 0L) return null
+        val clampedDownloaded = totalBytesDownloaded.coerceAtLeast(0L)
+        if (clampedDownloaded >= bytesToDownload) return 100
+        return ((clampedDownloaded * 100L) / bytesToDownload).toInt().coerceIn(0, 100)
+    }
+
+    /**
+     * Builds an honest, mode-accurate timeout message for Flutter error replies.
+     */
+    fun timeoutErrorMessage(mode: InferenceMode): String = when (mode) {
+        InferenceMode.ONLY_ON_DEVICE -> "On-device AI timed out before completing."
+        InferenceMode.ONLY_IN_CLOUD -> "Cloud AI timed out before completing."
+        else -> "AI analysis timed out before completing."
+    }
+
+    /**
+     * Classifies ordinary non-cancellation exceptions into normalized status
+     * metadata so on-device AICore errors (busy, quota, background blocked,
+     * token limit, unavailable) are reported accurately without leaking text.
+     */
+    fun classifyFailure(
+        e: Throwable,
+        mode: InferenceMode? = null,
+    ): TerminalFailureInfo {
+        val className = e.javaClass.simpleName.ifBlank { "Exception" }
+        val msg = e.message?.trim().orEmpty()
+        val combined = "$className $msg".lowercase()
+
+        if (combined.contains("per_app_battery_use_quota_exceeded") ||
+            combined.contains("battery_use_quota")
+        ) {
+            return TerminalFailureInfo(
+                status = "busy",
+                isUnavailable = false,
+                errorCode = "AICORE_QUOTA_EXCEEDED",
+                message = "On-device AI reached its device battery quota right now.",
+            )
+        }
+        if (combined.contains("errorcode.busy") ||
+            (mode == InferenceMode.ONLY_ON_DEVICE && combined.contains("busy"))
+        ) {
+            return TerminalFailureInfo(
+                status = "busy",
+                isUnavailable = false,
+                errorCode = "AICORE_BUSY",
+                message = "On-device AI is busy right now. Try again in a moment.",
+            )
+        }
+        if (combined.contains("background_use_blocked")) {
+            return TerminalFailureInfo(
+                status = "unavailable",
+                isUnavailable = true,
+                errorCode = "AICORE_BACKGROUND_BLOCKED",
+                message = "Keep Enprive open on screen while running on-device AI.",
+            )
+        }
+        if (mode == InferenceMode.ONLY_ON_DEVICE &&
+            (combined.contains("token") && (combined.contains("limit") || combined.contains("exceed") || combined.contains("4000")))
+        ) {
+            return TerminalFailureInfo(
+                status = "unavailable",
+                isUnavailable = true,
+                errorCode = "ON_DEVICE_TOKEN_LIMIT",
+                message = "This policy is too detailed for on-device AI processing.",
+            )
+        }
+
+        val isUnavailable =
+            className.contains("NotAvailable", ignoreCase = true) ||
+                msg.contains("not available", ignoreCase = true)
+        return TerminalFailureInfo(
+            status = if (isUnavailable) "unavailable" else "failed",
+            isUnavailable = isUnavailable,
+            errorCode = className,
+            message = msg.ifEmpty { "Analysis unavailable on this device" },
+        )
+    }
+
+    /**
+     * Extracts the first balanced JSON object (`{ ... }`) from a model response,
+     * handling optional markdown fences and surrounding prose while preserving
+     * exact strings and never inventing or modifying JSON content.
+     */
+    fun extractJsonObject(raw: String): String? {
+        var trimmed = raw.trim()
+        if (trimmed.isEmpty()) return null
+
+        val fenceStart = trimmed.indexOf("```")
+        if (fenceStart >= 0) {
+            val afterOpeningFence = trimmed.indexOf('\n', fenceStart)
+            val fenceEnd = if (afterOpeningFence >= 0) {
+                trimmed.indexOf("```", afterOpeningFence + 1)
+            } else {
+                -1
+            }
+            if (afterOpeningFence >= 0 && fenceEnd > afterOpeningFence) {
+                trimmed = trimmed.substring(afterOpeningFence + 1, fenceEnd).trim()
+            } else {
+                trimmed = trimmed
+                    .removePrefix("```json")
+                    .removePrefix("```JSON")
+                    .removePrefix("```")
+                    .removeSuffix("```")
+                    .trim()
+            }
+        }
+
+        val startIndex = trimmed.indexOf('{')
+        if (startIndex < 0) return null
+
+        var depth = 0
+        var inString = false
+        var escaped = false
+        for (i in startIndex until trimmed.length) {
+            val ch = trimmed[i]
+            if (inString) {
+                if (escaped) {
+                    escaped = false
+                } else if (ch == '\\') {
+                    escaped = true
+                } else if (ch == '"') {
+                    inString = false
+                }
+            } else {
+                when (ch) {
+                    '"' -> inString = true
+                    '{' -> depth++
+                    '}' -> {
+                        depth--
+                        if (depth == 0) {
+                            return trimmed.substring(startIndex, i + 1)
+                        }
+                    }
+                }
+            }
+        }
+        return null
     }
 
     /**
@@ -238,6 +514,7 @@ object HybridAiPolicy {
      * and rethrows cleanly regardless of parent coroutine `isActive` state.
      */
     suspend fun <T> executeSingleOperation(
+        inferenceMode: InferenceMode? = null,
         onRun: suspend () -> T,
         onCancel: suspend (CancellationException) -> Unit = {},
         onFailure: suspend (TerminalFailureInfo, Throwable) -> T
@@ -248,15 +525,7 @@ object HybridAiPolicy {
             onCancel(e)
             throw e
         } catch (e: Exception) {
-            val isUnavailable =
-                e.javaClass.simpleName.contains("NotAvailable", ignoreCase = true) ||
-                    (e.message?.contains("not available", ignoreCase = true) == true)
-            val info = TerminalFailureInfo(
-                status = if (isUnavailable) "unavailable" else "failed",
-                isUnavailable = isUnavailable,
-                errorCode = e.javaClass.simpleName,
-                message = e.message ?: "Analysis unavailable on this device"
-            )
+            val info = classifyFailure(e, inferenceMode)
             onFailure(info, e)
         }
     }
