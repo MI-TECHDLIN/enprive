@@ -13,6 +13,38 @@
 
 ---
 
+## Iteration 71: README In-App Visual Tour & Post-Hackathon Google Play Launch Plan (2026-11-30)
+
+- **Date**: 2026-11-30
+- **Branch / Commits**: `fm/enprive-readme-tour` (based on `main` `b307575`)
+- **Models Used**: Gemini 4 Neon
+- **Skills & References Used**: `README.md`, `docs/gemini-nano-testing.md`, `docs/l10n_glossary.md`, `android/app/build.gradle.kts`, `android/app/src/{debug,release}/kotlin/com/example/enprive/AppCheckProviderInstaller.kt`
+- **What Was Built / Changed** (docs and images only; no app code modified):
+  - **Fresh Real-App Screenshots (`docs/images/`)**:
+    - Built the final arm64 debug APK from `origin/main` (`b307575`) and ran it on `emulator-5554` (`Pixel_9`, API 36) using only synthetic demo data (a minimal two-version synthetic demo APK `SunnyMath` / `com.demo.sunnymath` v1.0 -> v1.1 and pasted synthetic policy text with `privacy@sunnymath-demo.org`; zero real app lists, personal data, or tokens).
+    - Replaced stale screenshots (including green-bordered Nov 26 captures and the old Lesson 1 of 8 screen) and added new captures (`enprive-home-dark.webp`, `enprive-settings-ai.webp`), while reusing still-accurate assets (`enprive-ar-home.webp`, `deni-mascot.webp`, `enprive-app-check-metrics.png`).
+    - Visually inspected every raw PNG and every final optimized WebP before committing: `enprive-home.webp` (33.8 KB), `enprive-home-dark.webp` (33.5 KB), `enprive-consent.webp` (42.2 KB), `enprive-result.webp` (41.4 KB), `enprive-evidence.webp` (50.7 KB), `enprive-ask-maker.webp` (44.2 KB), `enprive-change-alerts.webp` (46.1 KB, live v1.0 to v1.1 `What changed` sheet), `enprive-lesson.webp` (44.7 KB, Lesson 1 with Watch and read YouTube + Medium cards), and `enprive-settings-ai.webp` (35.9 KB, honest emulator On-device AI status row). Total top-level `docs/images/` size is 594.9 KB (well under 300 KB per image and 4 MB total).
+  - **README In-App Tour (`README.md`)**:
+    - Replaced `## See it` with `## See the app`, presenting a balanced 2x5 table (starting with paper-white light theme directly beside dark mode, followed by consent sheet, review result, evidence layers, Ask the app maker, Something changed sheet, Learn Watch and read cards, Settings On-device AI status row, and Arabic RTL) with descriptive alt text and one-line captions.
+    - Kept `## Watch and read` (4 videos and 5 Medium articles) intact, added a direct pointer to it from `## See the app`, and added `<!-- Demo video: coming soon -->` solely as an HTML placeholder comment.
+    - Synced factual counts in `README.md` with current `main` (11 Learn lessons, 517 Flutter tests, 895 localization keys across 12 languages) and removed duplicated inline screenshots from `## What Enprive does`.
+  - **Post-Hackathon Google Play Launch Plan (`README.md`)**:
+    - Expanded `## After the hackathon` in plain language with no promised dates, adding `### Launch on Google Play` covering signed release build + Firebase SHA-256 fingerprint registration, release-only Play Integrity App Check verification (keeping the debug provider restricted to debug builds), Play Console listing + Data safety form + public privacy policy page, internal -> closed -> production testing rollout, real-phone Gemini Nano (`docs/gemini-nano-testing.md`) and TalkBack passes, human review of the 11 non-English translations, production cloud AI quota/billing with budget alert, and the education validation sprint with schools and teachers.
+    - Preserved the three future feature ideas under `### Planned features (not built)` clearly marked **planned, not built**, and removed the outdated dated `## Roadmap` block.
+- **Challenges & Root-Cause Fixes**:
+  - *Challenge 1*: First `adb shell input text` call dropped trailing characters of a long single-string policy paste, omitting the email address and later clauses.
+  - *Fix*: Split the synthetic policy input into five short chunks so every clause and `privacy@sunnymath-demo.org` pasted verbatim, producing the `[EMAIL]` redaction preview on the consent sheet and auto-detected email on `Ask the app maker`.
+  - *Challenge 2*: Building a minimal synthetic `SunnyMath` demo APK with `aapt2` without `classes.dex` initially failed Android package install (`INSTALL_FAILED_INVALID_APK: code is missing`).
+  - *Fix*: Added `android:hasCode="false"` to the synthetic manifest, signed both v1.0 and v1.1 with an ephemeral demo keystore under `/Users/mi-tech/firstmate/data/enprive-readme-tour/`, verified live v1.0 -> v1.1 detection in Enprive's `What changed` sheet, then uninstalled the demo APK and shut down `emulator-5554`.
+- **Verification**:
+  - Docs and image assets only (zero Dart, Kotlin, or Gradle changes; `flutter build apk --debug --target-platform android-arm64` succeeded cleanly before capture).
+  - Verified zero em dashes (`\u2014`) and zero en dashes (`\u2013`) in `README.md` and the Iteration 71 `journal.md` entry.
+  - Verified every relative markdown link and image path in `README.md` resolves cleanly to an existing file or heading anchor, every image in `docs/images/` is under 300 KB, total tour image footprint is under 4 MB, and no secrets, real app lists, or personal data appear in any file or screenshot.
+- **Next Immediate Action**: Push `fm/enprive-readme-tour` and open a ready-for-review PR against `main`.
+- **Recommended Model for Next Turn**: Gemini 4 Argon
+
+---
+
 ## Iteration 70: Shared M3 Expressive Learn Resource Cards for Medium Articles & Videos (2026-11-29)
 
 - **Date**: 2026-11-29
