@@ -3316,4 +3316,91 @@ class AppLocalizationsIt extends AppLocalizations {
   String onDeviceAiStatusSemantics(String status) {
     return 'IA sul dispositivo: $status';
   }
+
+  @override
+  String get learnResourceTypeVideo => 'Video';
+
+  @override
+  String get learnResourceTypeArticle => 'Articolo';
+
+  @override
+  String learnVideoDurationShort(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds sec',
+      one: '1 sec',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnArticleReadTime(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes min di lettura',
+      one: '1 min di lettura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnSectionWatchAndRead => 'Guarda e leggi';
+
+  @override
+  String get learnSectionWatchAndReadSubtitle =>
+      'Brevi video e articoli in parole semplici da aprire quando vuoi approfondire.';
+
+  @override
+  String get learnArticleNote =>
+      'Apre Medium. Non viene caricato nulla finché non tocchi.';
+
+  @override
+  String get learnArticleButton => 'Leggi l\'articolo';
+
+  @override
+  String get learnArticleOpenFailed =>
+      'Impossibile aprire l\'articolo. Controlla di avere un browser o l\'app Medium, poi riprova.';
+
+  @override
+  String get learnArticlePolicyTitle =>
+      'Cos\'è un\'informativa sulla privacy e cosa non può dimostrare';
+
+  @override
+  String get learnArticlePolicySummary =>
+      'Perché le promesse scritte sono un buon punto di partenza, non la prova di ciò che fa un\'app.';
+
+  @override
+  String get learnArticlePermissionsTitle =>
+      'I permessi di Android spiegati a genitori e insegnanti';
+
+  @override
+  String get learnArticlePermissionsSummary =>
+      'Come funzionano i blocchi dei permessi sul telefono e quando una richiesta è coerente con l\'app.';
+
+  @override
+  String get learnArticleThirdPartiesTitle =>
+      'Chi altro riceve dati: pubblicità, analisi e aziende esterne';
+
+  @override
+  String get learnArticleThirdPartiesSummary =>
+      'Come fornitori, strumenti di analisi e reti pubblicitarie si collegano alle app di tutti i giorni.';
+
+  @override
+  String get learnArticleEvidenceTitle => 'Come leggere le prove di Enprive';
+
+  @override
+  String get learnArticleEvidenceSummary =>
+      'Come Enprive tiene separate citazioni, permessi del telefono, spiegazioni e punti ignoti.';
+
+  @override
+  String get learnSectionBehindTheApp => 'Dietro l\'app';
+
+  @override
+  String get learnArticleBehindTitle => 'Perché ho creato Enprive';
+
+  @override
+  String get learnArticleBehindSummary =>
+      'La storia dietro l\'approccio calmo e offline di Enprive per famiglie e scuole.';
 }

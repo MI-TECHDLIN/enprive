@@ -3456,5 +3456,95 @@
         "type": "String"
       }
     }
+  },
+  "learnResourceTypeVideo": "Video",
+  "@learnResourceTypeVideo": {
+    "description": "Short category chip label on a Learn video resource card"
+  },
+  "learnResourceTypeArticle": "Article",
+  "@learnResourceTypeArticle": {
+    "description": "Short category chip label on a Learn article resource card"
+  },
+  "learnVideoDurationShort": "{seconds, plural, =1{1 sec} other{{seconds} sec}}",
+  "@learnVideoDurationShort": {
+    "description": "Short duration chip on a Learn video resource card",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "learnArticleReadTime": "{minutes, plural, =1{1 min read} other{{minutes} min read}}",
+  "@learnArticleReadTime": {
+    "description": "Short reading time chip on a Learn article resource card",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "learnSectionWatchAndRead": "Watch and read",
+  "@learnSectionWatchAndRead": {
+    "description": "Section heading grouping optional video and article cards inside a Learn lesson"
+  },
+  "learnSectionWatchAndReadSubtitle": "Short videos and plain-language articles you can open when you want to go deeper.",
+  "@learnSectionWatchAndReadSubtitle": {
+    "description": "Brief subtitle under the Watch and read section heading inside a Learn lesson"
+  },
+  "learnArticleNote": "Opens Medium. Nothing loads until you tap.",
+  "@learnArticleNote": {
+    "description": "Privacy note on a Learn article card explaining that Medium opens only on tap"
+  },
+  "learnArticleButton": "Read the article",
+  "@learnArticleButton": {
+    "description": "Primary action button label on a Learn article card"
+  },
+  "learnArticleOpenFailed": "Could not open the article. Check that you have a browser or the Medium app, then try again.",
+  "@learnArticleOpenFailed": {
+    "description": "Snackbar shown when no app or browser could open the Medium article link"
+  },
+  "learnArticlePolicyTitle": "What a privacy policy is and what it cannot prove",
+  "@learnArticlePolicyTitle": {
+    "description": "Title of the companion Medium article for Lesson 1 (privacy policies)"
+  },
+  "learnArticlePolicySummary": "Why written promises are a useful starting point, not proof of what an app does.",
+  "@learnArticlePolicySummary": {
+    "description": "One-line summary of the Lesson 1 companion Medium article"
+  },
+  "learnArticlePermissionsTitle": "Android permissions explained for parents and teachers",
+  "@learnArticlePermissionsTitle": {
+    "description": "Title of the companion Medium article for Lesson 2 (Android permissions)"
+  },
+  "learnArticlePermissionsSummary": "How phone permission locks work and when an access request fits the app.",
+  "@learnArticlePermissionsSummary": {
+    "description": "One-line summary of the Lesson 2 companion Medium article"
+  },
+  "learnArticleThirdPartiesTitle": "Who else gets data: ads, analytics and outside companies",
+  "@learnArticleThirdPartiesTitle": {
+    "description": "Title of the companion Medium article for Lesson 3 (third parties)"
+  },
+  "learnArticleThirdPartiesSummary": "How helpers, analytics tools and ad networks plug into everyday apps.",
+  "@learnArticleThirdPartiesSummary": {
+    "description": "One-line summary of the Lesson 3 companion Medium article"
+  },
+  "learnArticleEvidenceTitle": "How to read Enprive's evidence",
+  "@learnArticleEvidenceTitle": {
+    "description": "Title of the companion Medium article for Lesson 4 (Enprive evidence layers)"
+  },
+  "learnArticleEvidenceSummary": "How Enprive keeps quotes, phone permissions, explanations and unknowns apart.",
+  "@learnArticleEvidenceSummary": {
+    "description": "One-line summary of the Lesson 4 companion Medium article"
+  },
+  "learnSectionBehindTheApp": "Behind the app",
+  "@learnSectionBehindTheApp": {
+    "description": "Section heading on the Learn home screen for the story behind Enprive"
+  },
+  "learnArticleBehindTitle": "Why I built Enprive",
+  "@learnArticleBehindTitle": {
+    "description": "Title of the launch Medium article linked from the Behind the app card"
+  },
+  "learnArticleBehindSummary": "The story behind Enprive's calm, offline-first approach for families and classrooms.",
+  "@learnArticleBehindSummary": {
+    "description": "One-line summary on the Behind the app article card"
   }
 }

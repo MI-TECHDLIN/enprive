@@ -73,6 +73,7 @@ flutter:
   assets:
     - assets/fonts/
     - assets/images/
+    - assets/images/learn_article/
     - assets/images/learn_video/
 
   fonts:

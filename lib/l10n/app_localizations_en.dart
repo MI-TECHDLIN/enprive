@@ -3254,4 +3254,90 @@ class AppLocalizationsEn extends AppLocalizations {
   String onDeviceAiStatusSemantics(String status) {
     return 'On-device AI: $status';
   }
+
+  @override
+  String get learnResourceTypeVideo => 'Video';
+
+  @override
+  String get learnResourceTypeArticle => 'Article';
+
+  @override
+  String learnVideoDurationShort(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds sec',
+      one: '1 sec',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnArticleReadTime(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes min read',
+      one: '1 min read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnSectionWatchAndRead => 'Watch and read';
+
+  @override
+  String get learnSectionWatchAndReadSubtitle =>
+      'Short videos and plain-language articles you can open when you want to go deeper.';
+
+  @override
+  String get learnArticleNote => 'Opens Medium. Nothing loads until you tap.';
+
+  @override
+  String get learnArticleButton => 'Read the article';
+
+  @override
+  String get learnArticleOpenFailed =>
+      'Could not open the article. Check that you have a browser or the Medium app, then try again.';
+
+  @override
+  String get learnArticlePolicyTitle =>
+      'What a privacy policy is and what it cannot prove';
+
+  @override
+  String get learnArticlePolicySummary =>
+      'Why written promises are a useful starting point, not proof of what an app does.';
+
+  @override
+  String get learnArticlePermissionsTitle =>
+      'Android permissions explained for parents and teachers';
+
+  @override
+  String get learnArticlePermissionsSummary =>
+      'How phone permission locks work and when an access request fits the app.';
+
+  @override
+  String get learnArticleThirdPartiesTitle =>
+      'Who else gets data: ads, analytics and outside companies';
+
+  @override
+  String get learnArticleThirdPartiesSummary =>
+      'How helpers, analytics tools and ad networks plug into everyday apps.';
+
+  @override
+  String get learnArticleEvidenceTitle => 'How to read Enprive\'s evidence';
+
+  @override
+  String get learnArticleEvidenceSummary =>
+      'How Enprive keeps quotes, phone permissions, explanations and unknowns apart.';
+
+  @override
+  String get learnSectionBehindTheApp => 'Behind the app';
+
+  @override
+  String get learnArticleBehindTitle => 'Why I built Enprive';
+
+  @override
+  String get learnArticleBehindSummary =>
+      'The story behind Enprive\'s calm, offline-first approach for families and classrooms.';
 }

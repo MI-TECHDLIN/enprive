@@ -3023,4 +3023,79 @@ class AppLocalizationsZh extends AppLocalizations {
   String onDeviceAiStatusSemantics(String status) {
     return '本机 AI：$status';
   }
+
+  @override
+  String get learnResourceTypeVideo => '视频';
+
+  @override
+  String get learnResourceTypeArticle => '文章';
+
+  @override
+  String learnVideoDurationShort(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds秒',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnArticleReadTime(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '阅读约 $minutes 分钟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnSectionWatchAndRead => '观看与阅读';
+
+  @override
+  String get learnSectionWatchAndReadSubtitle => '想进一步了解时，可以点开这些短视频和通俗文章。';
+
+  @override
+  String get learnArticleNote => '将打开 Medium。在您点击之前不会加载任何内容。';
+
+  @override
+  String get learnArticleButton => '阅读文章';
+
+  @override
+  String get learnArticleOpenFailed => '无法打开文章。请确认您有浏览器或 Medium 应用，然后重试。';
+
+  @override
+  String get learnArticlePolicyTitle => '隐私政策是什么，以及它无法证明什么';
+
+  @override
+  String get learnArticlePolicySummary => '为什么书面承诺只是有用的起点，却不能证明应用实际做了什么。';
+
+  @override
+  String get learnArticlePermissionsTitle => '写给家长和老师的 Android 权限指南';
+
+  @override
+  String get learnArticlePermissionsSummary =>
+      '手机权限锁如何工作，以及如何判断某项访问请求是否符合应用功能。';
+
+  @override
+  String get learnArticleThirdPartiesTitle => '还有谁会拿到数据：广告、分析与外部公司';
+
+  @override
+  String get learnArticleThirdPartiesSummary => '辅助服务、分析工具和广告网络是如何接入日常应用的。';
+
+  @override
+  String get learnArticleEvidenceTitle => '如何读懂 Enprive 的证据';
+
+  @override
+  String get learnArticleEvidenceSummary => 'Enprive 如何将政策原文、手机权限、说明和未知信息清晰分开。';
+
+  @override
+  String get learnSectionBehindTheApp => '应用背后';
+
+  @override
+  String get learnArticleBehindTitle => '我为什么打造 Enprive';
+
+  @override
+  String get learnArticleBehindSummary => 'Enprive 为家庭和课堂打造冷静、离线优先体验背后的故事。';
 }

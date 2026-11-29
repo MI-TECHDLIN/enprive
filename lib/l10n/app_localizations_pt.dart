@@ -3299,4 +3299,91 @@ class AppLocalizationsPt extends AppLocalizations {
   String onDeviceAiStatusSemantics(String status) {
     return 'IA no dispositivo: $status';
   }
+
+  @override
+  String get learnResourceTypeVideo => 'Vídeo';
+
+  @override
+  String get learnResourceTypeArticle => 'Artigo';
+
+  @override
+  String learnVideoDurationShort(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seg',
+      one: '1 seg',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnArticleReadTime(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Leitura de $minutes min',
+      one: 'Leitura de 1 min',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnSectionWatchAndRead => 'Assistir e ler';
+
+  @override
+  String get learnSectionWatchAndReadSubtitle =>
+      'Vídeos curtos e artigos em linguagem simples para abrir quando você quiser se aprofundar.';
+
+  @override
+  String get learnArticleNote =>
+      'Abre o Medium. Nada é carregado até você tocar.';
+
+  @override
+  String get learnArticleButton => 'Ler o artigo';
+
+  @override
+  String get learnArticleOpenFailed =>
+      'Não foi possível abrir o artigo. Verifique se você tem um navegador ou o app do Medium e tente de novo.';
+
+  @override
+  String get learnArticlePolicyTitle =>
+      'O que é uma política de privacidade e o que ela não pode provar';
+
+  @override
+  String get learnArticlePolicySummary =>
+      'Por que promessas escritas são um bom ponto de partida, mas não provam o que um app faz.';
+
+  @override
+  String get learnArticlePermissionsTitle =>
+      'Permissões do Android explicadas para pais e professores';
+
+  @override
+  String get learnArticlePermissionsSummary =>
+      'Como funcionam as travas de permissão no telefone e quando um pedido combina com o app.';
+
+  @override
+  String get learnArticleThirdPartiesTitle =>
+      'Quem mais recebe dados: anúncios, análises e empresas externas';
+
+  @override
+  String get learnArticleThirdPartiesSummary =>
+      'Como serviços auxiliares, ferramentas de análise e redes de anúncios entram nos apps do dia a dia.';
+
+  @override
+  String get learnArticleEvidenceTitle => 'Como ler as evidências do Enprive';
+
+  @override
+  String get learnArticleEvidenceSummary =>
+      'Como o Enprive separa citações, permissões do telefone, explicações e o que ainda não se sabe.';
+
+  @override
+  String get learnSectionBehindTheApp => 'Por trás do app';
+
+  @override
+  String get learnArticleBehindTitle => 'Por que eu criei o Enprive';
+
+  @override
+  String get learnArticleBehindSummary =>
+      'A história por trás da abordagem calma e offline primeiro do Enprive para famílias e salas de aula.';
 }

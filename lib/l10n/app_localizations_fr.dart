@@ -3331,4 +3331,91 @@ class AppLocalizationsFr extends AppLocalizations {
   String onDeviceAiStatusSemantics(String status) {
     return 'IA sur cet appareil : $status';
   }
+
+  @override
+  String get learnResourceTypeVideo => 'Vidéo';
+
+  @override
+  String get learnResourceTypeArticle => 'Article';
+
+  @override
+  String learnVideoDurationShort(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds s',
+      one: '1 s',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnArticleReadTime(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes min de lecture',
+      one: '1 min de lecture',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnSectionWatchAndRead => 'Regarder et lire';
+
+  @override
+  String get learnSectionWatchAndReadSubtitle =>
+      'Courtes vidéos et articles en langage simple à ouvrir quand vous voulez approfondir.';
+
+  @override
+  String get learnArticleNote =>
+      'Ouvre Medium. Rien n\'est chargé tant que vous n\'appuyez pas.';
+
+  @override
+  String get learnArticleButton => 'Lire l\'article';
+
+  @override
+  String get learnArticleOpenFailed =>
+      'Impossible d\'ouvrir l\'article. Vérifiez que vous avez un navigateur ou l\'application Medium, puis réessayez.';
+
+  @override
+  String get learnArticlePolicyTitle =>
+      'Ce qu\'est une politique de confidentialité et ce qu\'elle ne peut pas prouver';
+
+  @override
+  String get learnArticlePolicySummary =>
+      'Pourquoi les promesses écrites sont un bon point de départ, sans prouver ce que fait une application.';
+
+  @override
+  String get learnArticlePermissionsTitle =>
+      'Les autorisations Android expliquées aux parents et aux enseignants';
+
+  @override
+  String get learnArticlePermissionsSummary =>
+      'Comment fonctionnent les verrous d\'autorisation du téléphone et quand une demande correspond à l\'application.';
+
+  @override
+  String get learnArticleThirdPartiesTitle =>
+      'Qui d\'autre reçoit des données : publicité, analyse et entreprises externes';
+
+  @override
+  String get learnArticleThirdPartiesSummary =>
+      'Comment les prestataires, outils d\'analyse et régies publicitaires s\'intègrent aux applications du quotidien.';
+
+  @override
+  String get learnArticleEvidenceTitle => 'Comment lire les preuves d\'Enprive';
+
+  @override
+  String get learnArticleEvidenceSummary =>
+      'Comment Enprive sépare citations, autorisations du téléphone, explications et zones inconnues.';
+
+  @override
+  String get learnSectionBehindTheApp => 'Dans les coulisses';
+
+  @override
+  String get learnArticleBehindTitle => 'Pourquoi j\'ai créé Enprive';
+
+  @override
+  String get learnArticleBehindSummary =>
+      'L\'histoire de l\'approche calme et hors ligne d\'abord d\'Enprive pour les familles et les classes.';
 }

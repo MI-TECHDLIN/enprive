@@ -5400,6 +5400,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On-device AI: {status}'**
   String onDeviceAiStatusSemantics(String status);
+
+  /// Short category chip label on a Learn video resource card
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get learnResourceTypeVideo;
+
+  /// Short category chip label on a Learn article resource card
+  ///
+  /// In en, this message translates to:
+  /// **'Article'**
+  String get learnResourceTypeArticle;
+
+  /// Short duration chip on a Learn video resource card
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds, plural, =1{1 sec} other{{seconds} sec}}'**
+  String learnVideoDurationShort(int seconds);
+
+  /// Short reading time chip on a Learn article resource card
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{1 min read} other{{minutes} min read}}'**
+  String learnArticleReadTime(int minutes);
+
+  /// Section heading grouping optional video and article cards inside a Learn lesson
+  ///
+  /// In en, this message translates to:
+  /// **'Watch and read'**
+  String get learnSectionWatchAndRead;
+
+  /// Brief subtitle under the Watch and read section heading inside a Learn lesson
+  ///
+  /// In en, this message translates to:
+  /// **'Short videos and plain-language articles you can open when you want to go deeper.'**
+  String get learnSectionWatchAndReadSubtitle;
+
+  /// Privacy note on a Learn article card explaining that Medium opens only on tap
+  ///
+  /// In en, this message translates to:
+  /// **'Opens Medium. Nothing loads until you tap.'**
+  String get learnArticleNote;
+
+  /// Primary action button label on a Learn article card
+  ///
+  /// In en, this message translates to:
+  /// **'Read the article'**
+  String get learnArticleButton;
+
+  /// Snackbar shown when no app or browser could open the Medium article link
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the article. Check that you have a browser or the Medium app, then try again.'**
+  String get learnArticleOpenFailed;
+
+  /// Title of the companion Medium article for Lesson 1 (privacy policies)
+  ///
+  /// In en, this message translates to:
+  /// **'What a privacy policy is and what it cannot prove'**
+  String get learnArticlePolicyTitle;
+
+  /// One-line summary of the Lesson 1 companion Medium article
+  ///
+  /// In en, this message translates to:
+  /// **'Why written promises are a useful starting point, not proof of what an app does.'**
+  String get learnArticlePolicySummary;
+
+  /// Title of the companion Medium article for Lesson 2 (Android permissions)
+  ///
+  /// In en, this message translates to:
+  /// **'Android permissions explained for parents and teachers'**
+  String get learnArticlePermissionsTitle;
+
+  /// One-line summary of the Lesson 2 companion Medium article
+  ///
+  /// In en, this message translates to:
+  /// **'How phone permission locks work and when an access request fits the app.'**
+  String get learnArticlePermissionsSummary;
+
+  /// Title of the companion Medium article for Lesson 3 (third parties)
+  ///
+  /// In en, this message translates to:
+  /// **'Who else gets data: ads, analytics and outside companies'**
+  String get learnArticleThirdPartiesTitle;
+
+  /// One-line summary of the Lesson 3 companion Medium article
+  ///
+  /// In en, this message translates to:
+  /// **'How helpers, analytics tools and ad networks plug into everyday apps.'**
+  String get learnArticleThirdPartiesSummary;
+
+  /// Title of the companion Medium article for Lesson 4 (Enprive evidence layers)
+  ///
+  /// In en, this message translates to:
+  /// **'How to read Enprive\'s evidence'**
+  String get learnArticleEvidenceTitle;
+
+  /// One-line summary of the Lesson 4 companion Medium article
+  ///
+  /// In en, this message translates to:
+  /// **'How Enprive keeps quotes, phone permissions, explanations and unknowns apart.'**
+  String get learnArticleEvidenceSummary;
+
+  /// Section heading on the Learn home screen for the story behind Enprive
+  ///
+  /// In en, this message translates to:
+  /// **'Behind the app'**
+  String get learnSectionBehindTheApp;
+
+  /// Title of the launch Medium article linked from the Behind the app card
+  ///
+  /// In en, this message translates to:
+  /// **'Why I built Enprive'**
+  String get learnArticleBehindTitle;
+
+  /// One-line summary on the Behind the app article card
+  ///
+  /// In en, this message translates to:
+  /// **'The story behind Enprive\'s calm, offline-first approach for families and classrooms.'**
+  String get learnArticleBehindSummary;
 }
 
 class _AppLocalizationsDelegate

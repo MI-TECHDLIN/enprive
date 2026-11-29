@@ -3268,4 +3268,91 @@ class AppLocalizationsHi extends AppLocalizations {
   String onDeviceAiStatusSemantics(String status) {
     return 'फ़ोन पर मौजूद AI: $status';
   }
+
+  @override
+  String get learnResourceTypeVideo => 'वीडियो';
+
+  @override
+  String get learnResourceTypeArticle => 'लेख';
+
+  @override
+  String learnVideoDurationShort(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds सेकंड',
+      one: '1 सेकंड',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnArticleReadTime(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes मिनट का पठन',
+      one: '1 मिनट का पठन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnSectionWatchAndRead => 'देखें और पढ़ें';
+
+  @override
+  String get learnSectionWatchAndReadSubtitle =>
+      'छोटे वीडियो और सरल भाषा के लेख, जिन्हें आप गहराई से समझने के लिए कभी भी खोल सकते हैं।';
+
+  @override
+  String get learnArticleNote =>
+      'Medium खुलेगा। आपके टैप करने तक कुछ भी लोड नहीं होता।';
+
+  @override
+  String get learnArticleButton => 'लेख पढ़ें';
+
+  @override
+  String get learnArticleOpenFailed =>
+      'लेख नहीं खुल सका। जाँचें कि आपके पास ब्राउज़र या Medium ऐप है, फिर दोबारा कोशिश करें।';
+
+  @override
+  String get learnArticlePolicyTitle =>
+      'गोपनीयता नीति क्या है और यह क्या साबित नहीं कर सकती';
+
+  @override
+  String get learnArticlePolicySummary =>
+      'लिखित वादे शुरुआत के लिए उपयोगी क्यों हैं, पर ऐप के असली व्यवहार का प्रमाण नहीं।';
+
+  @override
+  String get learnArticlePermissionsTitle =>
+      'अभिभावकों और शिक्षकों के लिए Android अनुमतियों की सरल व्याख्या';
+
+  @override
+  String get learnArticlePermissionsSummary =>
+      'फ़ोन की अनुमतियाँ ताले की तरह कैसे काम करती हैं और कब कोई अनुरोध ऐप से मेल खाता है।';
+
+  @override
+  String get learnArticleThirdPartiesTitle =>
+      'डेटा और किसे मिलता है: विज्ञापन, एनालिटिक्स और बाहरी कंपनियाँ';
+
+  @override
+  String get learnArticleThirdPartiesSummary =>
+      'सहायक सेवाएँ, एनालिटिक्स टूल और विज्ञापन नेटवर्क रोज़मर्रा के ऐप से कैसे जुड़ते हैं।';
+
+  @override
+  String get learnArticleEvidenceTitle => 'Enprive के साक्ष्य कैसे पढ़ें';
+
+  @override
+  String get learnArticleEvidenceSummary =>
+      'Enprive उद्धरण, फ़ोन अनुमतियों, व्याख्या और अज्ञात बातों को अलग कैसे रखता है।';
+
+  @override
+  String get learnSectionBehindTheApp => 'ऐप की कहानी';
+
+  @override
+  String get learnArticleBehindTitle => 'मैंने Enprive क्यों बनाया';
+
+  @override
+  String get learnArticleBehindSummary =>
+      'परिवारों और कक्षाओं के लिए Enprive के शांत, ऑफ़लाइन-प्रथम दृष्टिकोण के पीछे की कहानी।';
 }

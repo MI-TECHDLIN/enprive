@@ -113,6 +113,144 @@ const Map<String, LearnLessonVideo> learnLessonVideos = {
   ),
 };
 
+/// Static metadata for a bundled companion Medium article.
+///
+/// The cover image is bundled so the card renders offline. [url] may be null
+/// when an article is not published yet, which keeps the card hidden.
+@immutable
+class LearnLessonArticleSpec {
+  final String? url;
+  final String coverAsset;
+  final int readMinutes;
+
+  const LearnLessonArticleSpec({
+    required this.url,
+    required this.coverAsset,
+    required this.readMinutes,
+  });
+
+  bool get isAvailable => url != null && url!.isNotEmpty;
+}
+
+/// Localized companion article for a Learn lesson or the Learn home screen.
+///
+/// Hosted on Medium and opened only on tap via the system launcher; no webview
+/// or automatic network request is ever made.
+@immutable
+class LearnLessonArticle {
+  /// Public article link opened in the Medium app or browser on tap, or null
+  /// when not published yet.
+  final String? url;
+
+  /// Bundled cover image asset path.
+  final String coverAsset;
+
+  /// Estimated reading time in minutes.
+  final int readMinutes;
+
+  /// Localized article title displayed on the card.
+  final String title;
+
+  /// Localized one-line summary displayed beneath the title.
+  final String summary;
+
+  const LearnLessonArticle({
+    required this.url,
+    required this.coverAsset,
+    required this.readMinutes,
+    required this.title,
+    required this.summary,
+  });
+
+  /// Whether the card should be shown.
+  bool get isAvailable => url != null && url!.isNotEmpty;
+}
+
+/// Companion Medium articles mapped to their matching Learn lessons.
+/// Lessons without an entry or with a null `url` show no article card.
+const Map<String, LearnLessonArticleSpec> learnLessonArticleSpecs = {
+  LearnLessonIds.privacyPolicy: LearnLessonArticleSpec(
+    url:
+        'https://medium.com/@ezechukwumiracle52/what-a-privacy-policy-is-and-what-it-cannot-prove-143e055bad27',
+    coverAsset: 'assets/images/learn_article/article_l1_policy.webp',
+    readMinutes: 4,
+  ),
+  LearnLessonIds.androidPermissions: LearnLessonArticleSpec(
+    url:
+        'https://medium.com/@ezechukwumiracle52/android-permissions-explained-for-parents-and-teachers-29296eac7b23',
+    coverAsset: 'assets/images/learn_article/article_l2_permissions.webp',
+    readMinutes: 5,
+  ),
+  LearnLessonIds.thirdParties: LearnLessonArticleSpec(
+    url:
+        'https://medium.com/@ezechukwumiracle52/who-else-gets-data-ads-analytics-and-outside-companies-42d76ca1fe9c',
+    coverAsset: 'assets/images/learn_article/article_l3_third_parties.webp',
+    readMinutes: 4,
+  ),
+  LearnLessonIds.evidence: LearnLessonArticleSpec(
+    url:
+        'https://medium.com/@ezechukwumiracle52/how-to-read-enprives-evidence-ba167d9a5765',
+    coverAsset: 'assets/images/learn_article/article_l4_evidence.webp',
+    readMinutes: 4,
+  ),
+};
+
+/// Launch article shown in the "Behind the app" section on Learn home.
+const LearnLessonArticleSpec behindTheAppArticleSpec = LearnLessonArticleSpec(
+  url:
+      'https://medium.com/@ezechukwumiracle52/why-i-built-enprive-e94d76ef3640',
+  coverAsset: 'assets/images/learn_article/article_behind_enprive.webp',
+  readMinutes: 4,
+);
+
+/// Builds the localized [LearnLessonArticle] for [lessonId], or null when the
+/// lesson has no companion article.
+LearnLessonArticle? buildLearnLessonArticle(
+  String lessonId,
+  AppLocalizations l10n,
+) {
+  final spec = learnLessonArticleSpecs[lessonId];
+  if (spec == null) return null;
+  final (String title, String summary) = switch (lessonId) {
+    LearnLessonIds.privacyPolicy => (
+      l10n.learnArticlePolicyTitle,
+      l10n.learnArticlePolicySummary,
+    ),
+    LearnLessonIds.androidPermissions => (
+      l10n.learnArticlePermissionsTitle,
+      l10n.learnArticlePermissionsSummary,
+    ),
+    LearnLessonIds.thirdParties => (
+      l10n.learnArticleThirdPartiesTitle,
+      l10n.learnArticleThirdPartiesSummary,
+    ),
+    LearnLessonIds.evidence => (
+      l10n.learnArticleEvidenceTitle,
+      l10n.learnArticleEvidenceSummary,
+    ),
+    _ => ('', ''),
+  };
+  return LearnLessonArticle(
+    url: spec.url,
+    coverAsset: spec.coverAsset,
+    readMinutes: spec.readMinutes,
+    title: title,
+    summary: summary,
+  );
+}
+
+/// Builds the localized launch article ("Why I built Enprive") for the
+/// "Behind the app" section on the Learn home screen.
+LearnLessonArticle buildBehindTheAppArticle(AppLocalizations l10n) {
+  return LearnLessonArticle(
+    url: behindTheAppArticleSpec.url,
+    coverAsset: behindTheAppArticleSpec.coverAsset,
+    readMinutes: behindTheAppArticleSpec.readMinutes,
+    title: l10n.learnArticleBehindTitle,
+    summary: l10n.learnArticleBehindSummary,
+  );
+}
+
 /// Immutable data-driven domain model for an offline illustrated Learn lesson.
 @immutable
 class LearnLesson {
@@ -133,6 +271,10 @@ class LearnLesson {
   /// embedded.
   final LearnLessonVideo? video;
 
+  /// Optional companion Medium article for this lesson. When null or when its
+  /// URL is empty, no article card is shown.
+  final LearnLessonArticle? article;
+
   const LearnLesson({
     required this.id,
     required this.category,
@@ -146,7 +288,15 @@ class LearnLesson {
     required this.diagramBuilder,
     required this.quickCheck,
     this.video,
+    this.article,
   });
+
+  /// Optional external Medium URL for this lesson's companion article.
+  String? get articleUrl => article?.url;
+
+  /// Whether this lesson has at least one published video or article card.
+  bool get hasWatchOrReadResources =>
+      (video?.isAvailable ?? false) || (article?.isAvailable ?? false);
 
   /// Short folder-card stat reflecting the exact number of steps in this lesson.
   String shortStat(AppLocalizations l10n) =>
@@ -177,6 +327,7 @@ List<LearnLesson> buildLearnLessons(AppLocalizations l10n) {
     LearnLesson(
       id: LearnLessonIds.privacyPolicy,
       video: learnLessonVideos[LearnLessonIds.privacyPolicy],
+      article: buildLearnLessonArticle(LearnLessonIds.privacyPolicy, l10n),
       category: LearnTopicCategory.policies,
       folderTitle: l10n.learnPolicyFolderTitle,
       title: l10n.learnPolicyTitle,
@@ -218,6 +369,7 @@ List<LearnLesson> buildLearnLessons(AppLocalizations l10n) {
     LearnLesson(
       id: LearnLessonIds.androidPermissions,
       video: learnLessonVideos[LearnLessonIds.androidPermissions],
+      article: buildLearnLessonArticle(LearnLessonIds.androidPermissions, l10n),
       category: LearnTopicCategory.permissions,
       folderTitle: l10n.learnPermissionsFolderTitle,
       title: l10n.learnPermissionsTitle,
@@ -262,6 +414,7 @@ List<LearnLesson> buildLearnLessons(AppLocalizations l10n) {
     LearnLesson(
       id: LearnLessonIds.thirdParties,
       video: learnLessonVideos[LearnLessonIds.thirdParties],
+      article: buildLearnLessonArticle(LearnLessonIds.thirdParties, l10n),
       category: LearnTopicCategory.sharing,
       folderTitle: l10n.learnSharingFolderTitle,
       title: l10n.learnSharingTitle,
@@ -302,6 +455,7 @@ List<LearnLesson> buildLearnLessons(AppLocalizations l10n) {
     LearnLesson(
       id: LearnLessonIds.evidence,
       video: learnLessonVideos[LearnLessonIds.evidence],
+      article: buildLearnLessonArticle(LearnLessonIds.evidence, l10n),
       category: LearnTopicCategory.evidence,
       folderTitle: l10n.learnEvidenceFolderTitle,
       title: l10n.learnEvidenceTitle,

@@ -3116,4 +3116,85 @@ class AppLocalizationsKo extends AppLocalizations {
   String onDeviceAiStatusSemantics(String status) {
     return '기기 내 AI: $status';
   }
+
+  @override
+  String get learnResourceTypeVideo => '동영상';
+
+  @override
+  String get learnResourceTypeArticle => '글';
+
+  @override
+  String learnVideoDurationShort(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds초',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String learnArticleReadTime(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '약 $minutes분 읽기',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnSectionWatchAndRead => '보고 읽기';
+
+  @override
+  String get learnSectionWatchAndReadSubtitle =>
+      '더 자세히 알고 싶을 때 열어 볼 수 있는 짧은 동영상과 쉬운 설명 글입니다.';
+
+  @override
+  String get learnArticleNote => 'Medium이 열립니다. 탭하기 전에는 아무것도 불러오지 않습니다.';
+
+  @override
+  String get learnArticleButton => '글 읽기';
+
+  @override
+  String get learnArticleOpenFailed =>
+      '글을 열 수 없습니다. 브라우저나 Medium 앱이 있는지 확인하고 다시 시도하세요.';
+
+  @override
+  String get learnArticlePolicyTitle => '개인정보 처리방침이란 무엇이며 무엇을 증명할 수 없는가';
+
+  @override
+  String get learnArticlePolicySummary =>
+      '글로 적은 약속이 좋은 출발점이지만 앱의 실제 동작을 증명하지는 않는 이유를 다룹니다.';
+
+  @override
+  String get learnArticlePermissionsTitle => '학부모와 교사를 위한 Android 권한 안내';
+
+  @override
+  String get learnArticlePermissionsSummary =>
+      '휴대폰 권한 잠금이 작동하는 방식과 요청이 앱 기능에 맞는지 살펴보는 법.';
+
+  @override
+  String get learnArticleThirdPartiesTitle => '데이터를 함께 받는 곳: 광고, 분석, 외부 회사';
+
+  @override
+  String get learnArticleThirdPartiesSummary =>
+      '지원 서비스, 분석 도구, 광고 네트워크가 일상 앱에 어떻게 연결되는지 설명합니다.';
+
+  @override
+  String get learnArticleEvidenceTitle => 'Enprive의 근거 읽는 법';
+
+  @override
+  String get learnArticleEvidenceSummary =>
+      'Enprive가 인용문, 휴대폰 권한, 설명, 알 수 없는 부분을 어떻게 나누는지 보여줍니다.';
+
+  @override
+  String get learnSectionBehindTheApp => '앱을 만든 이야기';
+
+  @override
+  String get learnArticleBehindTitle => '내가 Enprive를 만든 이유';
+
+  @override
+  String get learnArticleBehindSummary =>
+      '가정과 교실을 위해 차분한 오프라인 우선 방식을 선택한 Enprive의 개발 배경.';
 }
