@@ -3266,4 +3266,43 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get learnAskMakerDiagramSemantic =>
       'Eine Drei-Schritte-Anleitung für Fragen an App-Anbieter. Schritt 1: Mit Belegen starten, auf das genaue Zitat oder die gesehene Berechtigung verweisen. Schritt 2: Eine klare Frage stellen, nach Empfängern, Speicherdauer und Löschung fragen. Schritt 3: Selbst prüfen und senden, Enprive erstellt den Entwurf und sendet nie selbst, Antwort aufheben. Ein gestrichelter Hinweis erinnert: Private Kinderdaten weglassen, weder vollen Namen, Schule, Geburtstag noch Fotos nennen. Unten hält Deni einen Beleg neben dem Hinweis: Die Antwort eines Unternehmens ist dessen Aussage, kein Beweis dafür, was die App sendet.';
+
+  @override
+  String get onDeviceAiStatusLabel => 'KI auf diesem Gerät';
+
+  @override
+  String get onDeviceAiStatusChecking => 'Wird geprüft...';
+
+  @override
+  String get onDeviceAiStatusReady => 'Auf diesem Gerät bereit';
+
+  @override
+  String get onDeviceAiStatusDownloadable =>
+      'Bereit zum Herunterladen über Wi-Fi, vorerst wird der Offline-Scanner genutzt';
+
+  @override
+  String get onDeviceAiStatusDownloading =>
+      'Das Gerätemodell wird heruntergeladen...';
+
+  @override
+  String onDeviceAiStatusDownloadingPercent(int percent) {
+    return 'Das Gerätemodell wird heruntergeladen, $percent%';
+  }
+
+  @override
+  String get onDeviceAiStatusUnsupported =>
+      'Auf diesem Gerät nicht unterstützt, der Offline-Scanner wird genutzt';
+
+  @override
+  String get onDeviceAiStatusError =>
+      'Prüfung derzeit nicht möglich, der Offline-Scanner wird genutzt';
+
+  @override
+  String get onDeviceAiStatusExplanation =>
+      'Enprive prüft Datenschutzerklärungen immer zuerst auf Ihrem Gerät und nutzt die Cloud nur, wenn Sie zustimmen.';
+
+  @override
+  String onDeviceAiStatusSemantics(String status) {
+    return 'KI auf diesem Gerät: $status';
+  }
 }

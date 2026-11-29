@@ -248,6 +248,8 @@ flutter run
 flutter build apk --debug --target-platform android-arm64
 ```
 
+For real-phone Gemini Nano testing steps, supported device lists, Logcat tags, and a pass/fail checklist, see [`docs/gemini-nano-testing.md`](docs/gemini-nano-testing.md).
+
 ### Signing and secrets
 
 Release signing keys (`android/key.properties`), private keystores, and Firebase App Check debug tokens are never committed to this repository. Without local signing credentials provided via `android/key.properties` or `ENPRIVE_RELEASE_*` environment variables, `flutter build apk --release` produces an unsigned artifact. If you want to test cloud calls on your own debug device against Firebase App Check, register your device's debug token locally in your Firebase Console rather than committing any token to the repo.

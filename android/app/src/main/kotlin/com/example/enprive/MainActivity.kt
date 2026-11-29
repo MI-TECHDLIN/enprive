@@ -22,6 +22,7 @@ import java.util.Locale
 import java.util.concurrent.atomic.AtomicBoolean
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.Firebase
+import com.google.firebase.ai.DownloadStatus
 import com.google.firebase.ai.InferenceMode
 import com.google.firebase.ai.InferenceSource
 import com.google.firebase.ai.OnDeviceConfig
@@ -52,6 +53,7 @@ import org.json.JSONObject
 class MainActivity : FlutterActivity() {
     private val CHANNEL = "com.enprive/hybrid_ai"
     private val TAG = "EnpriveHybridAi"
+    private val NANO_TAG = "EnpriveNano"
     private val PICK_DOCUMENT_REQUEST_CODE = 4091
     private val REQUEST_POST_NOTIFICATIONS_CODE = 4092
     private var initialSelectedText: String? = null
@@ -67,6 +69,17 @@ class MainActivity : FlutterActivity() {
     private var companionChannel: MethodChannel? = null
     private val activeAnalysisJobs = ConcurrentHashMap<String, Job>()
     private val userCancelledRequestIds = ConcurrentHashMap.newKeySet<String>()
+    private val activeModelDownload = AtomicBoolean(false)
+    @Volatile
+    private var resolvedOnDeviceOption: OnDeviceModelOption? = null
+    @Volatile
+    private var resolvedOnDeviceModelName: String? = null
+    @Volatile
+    private var lastDownloadPercent: Int? = null
+    @Volatile
+    private var lastBytesDownloaded: Long? = null
+    @Volatile
+    private var lastBytesToDownload: Long? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -346,9 +359,11 @@ class MainActivity : FlutterActivity() {
         )
     }
 
-    private fun createOnDeviceModel() = Firebase.ai(
+    private fun createOnDeviceModel(
+        modelOption: OnDeviceModelOption = OnDeviceModelOption.PREVIEW,
+    ) = Firebase.ai(
         backend = GenerativeBackend.googleAI(),
-        useLimitedUseAppCheckTokens = true
+        useLimitedUseAppCheckTokens = true,
     ).generativeModel(
         modelName = "gemini-3.8-flash",
         onDeviceConfig = OnDeviceConfig(
@@ -358,16 +373,134 @@ class MainActivity : FlutterActivity() {
             topK = 20,
             seed = null,
             candidateCount = 1,
-            modelOption = OnDeviceModelOption.PREVIEW
-        )
+            modelOption = modelOption,
+        ),
     )
 
-    private fun mapModelStatus(status: OnDeviceModelStatus?): String {
-        return when (status) {
-            OnDeviceModelStatus.AVAILABLE -> "AVAILABLE"
-            OnDeviceModelStatus.DOWNLOADABLE -> "DOWNLOADABLE"
-            OnDeviceModelStatus.DOWNLOADING -> "DOWNLOADING"
-            else -> "UNAVAILABLE"
+    private suspend fun probeOnDeviceOption(
+        option: OnDeviceModelOption,
+    ): Pair<OnDeviceModelStatus?, Throwable?> {
+        return try {
+            val ext = createOnDeviceModel(option).onDeviceExtension
+            if (ext == null) {
+                Pair(
+                    null,
+                    IllegalStateException("OnDeviceExtension unavailable (firebase-ai-ondevice not linked)."),
+                )
+            } else {
+                Pair(ext.checkStatus(), null)
+            }
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (e: Exception) {
+            Pair(null, e)
+        }
+    }
+
+    private suspend fun resolveOnDeviceCapability(): HybridAiPolicy.OnDeviceOptionResolution {
+        val (previewStatus, previewError) = probeOnDeviceOption(OnDeviceModelOption.PREVIEW)
+        val previewState = if (previewError == null && previewStatus != null) {
+            HybridAiPolicy.mapModelStatus(previewStatus)
+        } else {
+            null
+        }
+        val (stableStatus, stableError) = if (previewState != null && previewState.isSupported) {
+            Pair(null, null)
+        } else {
+            probeOnDeviceOption(OnDeviceModelOption.STABLE)
+        }
+
+        val resolution = HybridAiPolicy.resolvePreferredModelOption(
+            previewStatus = previewStatus,
+            stableStatus = stableStatus,
+            previewError = previewError,
+            stableError = stableError,
+        )
+
+        resolvedOnDeviceOption = resolution.modelOption
+        if (resolution.state == HybridAiPolicy.OnDeviceAvailabilityState.AVAILABLE &&
+            resolution.modelOption != null
+        ) {
+            resolvedOnDeviceModelName = try {
+                createOnDeviceModel(resolution.modelOption).onDeviceExtension
+                    ?.getModelName()
+                    ?.trim()
+                    ?.takeIf { it.isNotEmpty() }
+            } catch (_: Exception) {
+                resolvedOnDeviceModelName
+            }
+        } else if (resolution.state != HybridAiPolicy.OnDeviceAvailabilityState.DOWNLOADING) {
+            resolvedOnDeviceModelName = null
+        }
+
+        if (resolution.state != HybridAiPolicy.OnDeviceAvailabilityState.DOWNLOADING) {
+            lastDownloadPercent = if (resolution.state == HybridAiPolicy.OnDeviceAvailabilityState.AVAILABLE) {
+                100
+            } else {
+                null
+            }
+            lastBytesDownloaded = null
+            lastBytesToDownload = null
+        }
+
+        Log.i(
+            NANO_TAG,
+            "capability state=${resolution.state.wireValue} option=${resolution.modelCategory} " +
+                "model=${resolvedOnDeviceModelName ?: "none"} api=${Build.VERSION.SDK_INT} " +
+                "progress=${lastDownloadPercent ?: -1}% error=${resolution.errorCode ?: "none"}",
+        )
+        return resolution
+    }
+
+    private suspend fun pushModelDownloadProgress(
+        status: String,
+        downloadProgressPercent: Int? = null,
+        bytesDownloaded: Long? = null,
+        bytesToDownload: Long? = null,
+        modelCategory: String? = null,
+        modelName: String? = null,
+        errorCode: String? = null,
+    ) {
+        withContext(Dispatchers.Main) {
+            try {
+                methodChannel?.invokeMethod(
+                    "onModelDownloadProgress",
+                    mapOf(
+                        "status" to status,
+                        "downloadProgressPercent" to downloadProgressPercent,
+                        "bytesDownloaded" to bytesDownloaded,
+                        "bytesToDownload" to bytesToDownload,
+                        "modelCategory" to modelCategory,
+                        "modelName" to modelName,
+                        "errorCode" to errorCode,
+                    ),
+                )
+            } catch (_: Exception) {
+                // Flutter engine may already be detached.
+            }
+        }
+    }
+
+    private fun capabilityUserMessage(
+        resolution: HybridAiPolicy.OnDeviceOptionResolution,
+        apiLevel: Int,
+        downloadPercent: Int?,
+    ): String {
+        return when (resolution.state) {
+            HybridAiPolicy.OnDeviceAvailabilityState.AVAILABLE ->
+                "On-device AI ready (${resolution.modelCategory}, API $apiLevel)."
+            HybridAiPolicy.OnDeviceAvailabilityState.DOWNLOADING ->
+                if (downloadPercent != null) {
+                    "Downloading on-device model ($downloadPercent%)."
+                } else {
+                    "Downloading on-device model."
+                }
+            HybridAiPolicy.OnDeviceAvailabilityState.DOWNLOADABLE ->
+                "On-device model can be downloaded over Wi-Fi."
+            HybridAiPolicy.OnDeviceAvailabilityState.UNAVAILABLE ->
+                "On-device AI not supported on this phone (API $apiLevel). Offline scanner active."
+            HybridAiPolicy.OnDeviceAvailabilityState.ERROR ->
+                "Could not verify on-device AI readiness (${resolution.errorCode ?: "ERROR"}). Offline scanner active."
         }
     }
 
@@ -381,60 +514,211 @@ class MainActivity : FlutterActivity() {
                 "getDeviceCapability" -> {
                     val apiLevel = Build.VERSION.SDK_INT
                     if (apiLevel < 26) {
-                        result.success(mapOf(
-                            "isSupported" to false,
-                            "modelStatus" to "UNAVAILABLE",
-                            "modelCategory" to "PREVIEW",
-                            "apiLevel" to apiLevel,
-                            "userMessage" to "Android API $apiLevel is below minimum required SDK 26."
-                        ))
+                        Log.i(NANO_TAG, "capability state=UNAVAILABLE reason=api_below_26 api=$apiLevel")
+                        result.success(
+                            mapOf(
+                                "isSupported" to false,
+                                "modelStatus" to "UNAVAILABLE",
+                                "modelCategory" to "NONE",
+                                "modelName" to null,
+                                "downloadProgressPercent" to null,
+                                "bytesDownloaded" to null,
+                                "bytesToDownload" to null,
+                                "errorCode" to "API_BELOW_MIN_SDK",
+                                "apiLevel" to apiLevel,
+                                "userMessage" to "Android API $apiLevel is below minimum required SDK 26.",
+                            ),
+                        )
                         return@setMethodCallHandler
                     }
 
                     lifecycleScope.launch(Dispatchers.IO) {
-                        val mappedStatus = try {
-                            val ext = createOnDeviceModel().onDeviceExtension
-                            val status = ext?.checkStatus()
-                            mapModelStatus(status)
-                        } catch (e: Exception) {
-                            Log.w(TAG, "On-device checkStatus fallback (${e.javaClass.simpleName})")
-                            "UNAVAILABLE"
-                        }
-                        val isSupported = mappedStatus == "AVAILABLE" ||
-                                mappedStatus == "DOWNLOADABLE" ||
-                                mappedStatus == "DOWNLOADING"
+                        val resolution = resolveOnDeviceCapability()
+                        val effectivePercent =
+                            if (resolution.state == HybridAiPolicy.OnDeviceAvailabilityState.DOWNLOADING) {
+                                lastDownloadPercent
+                            } else {
+                                null
+                            }
+                        val effectiveBytesDown =
+                            if (resolution.state == HybridAiPolicy.OnDeviceAvailabilityState.DOWNLOADING) {
+                                lastBytesDownloaded
+                            } else {
+                                null
+                            }
+                        val effectiveBytesTotal =
+                            if (resolution.state == HybridAiPolicy.OnDeviceAvailabilityState.DOWNLOADING) {
+                                lastBytesToDownload
+                            } else {
+                                null
+                            }
 
                         withContext(Dispatchers.Main) {
-                            result.success(mapOf(
-                                "isSupported" to isSupported,
-                                "modelStatus" to mappedStatus,
-                                "modelCategory" to "PREVIEW",
-                                "apiLevel" to apiLevel,
-                                "userMessage" to if (isSupported) {
-                                    "Gemini Nano on-device status: $mappedStatus (API $apiLevel)."
-                                } else {
-                                    "Gemini Nano unavailable on this device ($mappedStatus). Consented cloud analysis available."
-                                }
-                            ))
+                            result.success(
+                                mapOf(
+                                    "isSupported" to resolution.state.isSupported,
+                                    "modelStatus" to resolution.state.wireValue,
+                                    "modelCategory" to resolution.modelCategory,
+                                    "modelName" to resolvedOnDeviceModelName,
+                                    "downloadProgressPercent" to effectivePercent,
+                                    "bytesDownloaded" to effectiveBytesDown,
+                                    "bytesToDownload" to effectiveBytesTotal,
+                                    "errorCode" to resolution.errorCode,
+                                    "apiLevel" to apiLevel,
+                                    "userMessage" to capabilityUserMessage(
+                                        resolution = resolution,
+                                        apiLevel = apiLevel,
+                                        downloadPercent = effectivePercent,
+                                    ),
+                                ),
+                            )
                         }
                     }
                 }
 
                 "downloadOrCheckModel" -> {
                     lifecycleScope.launch(Dispatchers.IO) {
-                        val finalStatus = try {
-                            val ext = createOnDeviceModel().onDeviceExtension
-                            val current = ext?.checkStatus()
-                            if (current == OnDeviceModelStatus.DOWNLOADABLE) {
-                                ext.download().collect()
-                                mapModelStatus(ext.checkStatus())
-                            } else {
-                                mapModelStatus(current)
-                            }
-                        } catch (e: Exception) {
-                            Log.w(TAG, "Model download/check failed (${e.javaClass.simpleName})")
-                            "FAILED"
+                        val resolution = resolveOnDeviceCapability()
+                        val selectedOption = resolution.modelOption
+                        if (resolution.state == HybridAiPolicy.OnDeviceAvailabilityState.AVAILABLE) {
+                            pushModelDownloadProgress(
+                                status = "AVAILABLE",
+                                downloadProgressPercent = 100,
+                                modelCategory = resolution.modelCategory,
+                                modelName = resolvedOnDeviceModelName,
+                            )
+                            withContext(Dispatchers.Main) { result.success("AVAILABLE") }
+                            return@launch
                         }
+                        if (!resolution.state.isSupported || selectedOption == null) {
+                            val wire = if (resolution.state == HybridAiPolicy.OnDeviceAvailabilityState.ERROR) {
+                                "FAILED"
+                            } else {
+                                "UNAVAILABLE"
+                            }
+                            withContext(Dispatchers.Main) { result.success(wire) }
+                            return@launch
+                        }
+                        if (!activeModelDownload.compareAndSet(false, true)) {
+                            Log.i(NANO_TAG, "download already in flight (progress=${lastDownloadPercent ?: -1}%)")
+                            withContext(Dispatchers.Main) { result.success("DOWNLOADING") }
+                            return@launch
+                        }
+
+                        var finalStatus = resolution.state.wireValue
+                        try {
+                            val ext = createOnDeviceModel(selectedOption).onDeviceExtension
+                            if (ext == null) {
+                                finalStatus = "FAILED"
+                            } else {
+                                var totalBytes = 0L
+                                var lastLoggedBucket = -1
+                                var downloadFailed = false
+                                ext.download().collect { dlStatus ->
+                                    when (dlStatus) {
+                                        is DownloadStatus.DownloadStarted -> {
+                                            totalBytes = dlStatus.bytesToDownload
+                                            lastBytesToDownload = totalBytes
+                                            lastBytesDownloaded = 0L
+                                            lastDownloadPercent = 0
+                                            Log.i(
+                                                NANO_TAG,
+                                                "download started option=${resolution.modelCategory} bytes=$totalBytes",
+                                            )
+                                            pushModelDownloadProgress(
+                                                status = "DOWNLOADING",
+                                                downloadProgressPercent = 0,
+                                                bytesDownloaded = 0L,
+                                                bytesToDownload = totalBytes,
+                                                modelCategory = resolution.modelCategory,
+                                            )
+                                        }
+                                        is DownloadStatus.DownloadInProgress -> {
+                                            val downloaded = dlStatus.totalBytesDownloaded
+                                            val pct = HybridAiPolicy.computeDownloadPercent(downloaded, totalBytes)
+                                            lastBytesDownloaded = downloaded
+                                            if (totalBytes > 0L) {
+                                                lastBytesToDownload = totalBytes
+                                            }
+                                            lastDownloadPercent = pct
+                                            val bucket = if (pct != null) pct / 10 else -1
+                                            if (bucket != lastLoggedBucket) {
+                                                lastLoggedBucket = bucket
+                                                Log.i(
+                                                    NANO_TAG,
+                                                    "download progress option=${resolution.modelCategory} " +
+                                                        "percent=${pct ?: -1}% bytes=$downloaded/$totalBytes",
+                                                )
+                                            }
+                                            pushModelDownloadProgress(
+                                                status = "DOWNLOADING",
+                                                downloadProgressPercent = pct,
+                                                bytesDownloaded = downloaded,
+                                                bytesToDownload = if (totalBytes > 0L) totalBytes else null,
+                                                modelCategory = resolution.modelCategory,
+                                            )
+                                        }
+                                        is DownloadStatus.DownloadCompleted -> {
+                                            lastDownloadPercent = 100
+                                            resolvedOnDeviceModelName = try {
+                                                ext.getModelName().trim().takeIf { it.isNotEmpty() }
+                                            } catch (_: Exception) {
+                                                resolvedOnDeviceModelName
+                                            }
+                                            Log.i(
+                                                NANO_TAG,
+                                                "download completed option=${resolution.modelCategory} " +
+                                                    "model=${resolvedOnDeviceModelName ?: "unknown"}",
+                                            )
+                                            pushModelDownloadProgress(
+                                                status = "AVAILABLE",
+                                                downloadProgressPercent = 100,
+                                                modelCategory = resolution.modelCategory,
+                                                modelName = resolvedOnDeviceModelName,
+                                            )
+                                        }
+                                        is DownloadStatus.DownloadFailed -> {
+                                            downloadFailed = true
+                                            lastDownloadPercent = null
+                                            lastBytesDownloaded = null
+                                            lastBytesToDownload = null
+                                            val errCode = dlStatus.exception.javaClass.simpleName
+                                            Log.w(
+                                                NANO_TAG,
+                                                "download failed option=${resolution.modelCategory} error=$errCode",
+                                            )
+                                            pushModelDownloadProgress(
+                                                status = "ERROR",
+                                                modelCategory = resolution.modelCategory,
+                                                errorCode = errCode,
+                                            )
+                                        }
+                                    }
+                                }
+                                finalStatus = if (downloadFailed) {
+                                    "FAILED"
+                                } else {
+                                    HybridAiPolicy.mapModelStatus(ext.checkStatus()).wireValue
+                                }
+                            }
+                        } catch (ce: CancellationException) {
+                            throw ce
+                        } catch (e: Exception) {
+                            lastDownloadPercent = null
+                            lastBytesDownloaded = null
+                            lastBytesToDownload = null
+                            val errCode = e.javaClass.simpleName
+                            Log.w(NANO_TAG, "download exception error=$errCode")
+                            pushModelDownloadProgress(
+                                status = "ERROR",
+                                modelCategory = resolution.modelCategory,
+                                errorCode = errCode,
+                            )
+                            finalStatus = "FAILED"
+                        } finally {
+                            activeModelDownload.set(false)
+                        }
+
                         withContext(Dispatchers.Main) {
                             result.success(finalStatus)
                         }
@@ -443,12 +727,26 @@ class MainActivity : FlutterActivity() {
 
                 "warmUpModel" -> {
                     lifecycleScope.launch(Dispatchers.IO) {
+                        val startedAt = System.currentTimeMillis()
                         val warmed = try {
-                            val ext = createOnDeviceModel().onDeviceExtension
-                            ext?.warmUp()
-                            true
+                            val option = resolvedOnDeviceOption ?: resolveOnDeviceCapability().modelOption
+                            if (option == null) {
+                                Log.i(NANO_TAG, "warmUp skipped: no supported on-device model option")
+                                false
+                            } else {
+                                val ext = createOnDeviceModel(option).onDeviceExtension
+                                if (ext?.checkStatus() == OnDeviceModelStatus.AVAILABLE) {
+                                    ext.warmUp()
+                                    val elapsed = System.currentTimeMillis() - startedAt
+                                    Log.i(NANO_TAG, "warmUp complete option=$option durationMs=$elapsed")
+                                    true
+                                } else {
+                                    Log.i(NANO_TAG, "warmUp skipped: model not AVAILABLE yet")
+                                    false
+                                }
+                            }
                         } catch (e: Exception) {
-                            Log.w(TAG, "Model warmUp note (${e.javaClass.simpleName})")
+                            Log.w(NANO_TAG, "warmUp failed error=${e.javaClass.simpleName}")
                             false
                         }
                         withContext(Dispatchers.Main) {
@@ -766,6 +1064,9 @@ class MainActivity : FlutterActivity() {
                         return@setMethodCallHandler
                     }
 
+                    val resolvedInferenceMode =
+                        HybridAiPolicy.resolveInferenceMode(cloudConsent, requestedMode)
+
                     lifecycleScope.launch(Dispatchers.IO) {
                         var replySubmitted = false
                         val selfJob = kotlin.coroutines.coroutineContext[Job]
@@ -777,10 +1078,88 @@ class MainActivity : FlutterActivity() {
                                 throw HybridAiPolicy.UserAnalysisCancelledException()
                             }
                             HybridAiPolicy.executeSingleOperation(
+                                inferenceMode = resolvedInferenceMode,
                                 onRun = {
-                                val inferenceMode =
-                                    HybridAiPolicy.resolveInferenceMode(cloudConsent, requestedMode)
+                                val inferenceMode = resolvedInferenceMode
                                 val modelName = "gemini-3.8-flash"
+                                var selectedOnDeviceOption: OnDeviceModelOption =
+                                    resolvedOnDeviceOption ?: OnDeviceModelOption.PREVIEW
+                                var selectedOnDeviceCategory = when (selectedOnDeviceOption) {
+                                    OnDeviceModelOption.PREVIEW -> "PREVIEW"
+                                    OnDeviceModelOption.PREVIEW_FAST -> "PREVIEW_FAST"
+                                    OnDeviceModelOption.STABLE -> "STABLE"
+                                    else -> "PREVIEW"
+                                }
+
+                                // Explicit on-device preflight before ONLY_ON_DEVICE generation:
+                                // distinguishes downloadable, downloading, unsupported, and error
+                                // states cleanly and never silently escalates to cloud.
+                                if (inferenceMode == InferenceMode.ONLY_ON_DEVICE) {
+                                    val preflight = resolveOnDeviceCapability()
+                                    if (preflight.state != HybridAiPolicy.OnDeviceAvailabilityState.AVAILABLE) {
+                                        val (wireStatus, errCode, userMsg) = when (preflight.state) {
+                                            HybridAiPolicy.OnDeviceAvailabilityState.DOWNLOADING -> {
+                                                val pct = lastDownloadPercent
+                                                Triple(
+                                                    "unavailable",
+                                                    "MODEL_DOWNLOADING",
+                                                    if (pct != null) {
+                                                        "The on-device model is still downloading ($pct%)."
+                                                    } else {
+                                                        "The on-device model is still downloading."
+                                                    },
+                                                )
+                                            }
+                                            HybridAiPolicy.OnDeviceAvailabilityState.DOWNLOADABLE -> Triple(
+                                                "unavailable",
+                                                "MODEL_DOWNLOADABLE",
+                                                "The on-device model is not downloaded yet. Download it in Settings on Wi-Fi, or use the offline scanner.",
+                                            )
+                                            HybridAiPolicy.OnDeviceAvailabilityState.UNAVAILABLE -> Triple(
+                                                "unsupported",
+                                                "ON_DEVICE_UNSUPPORTED",
+                                                "On-device AI is not supported on this phone.",
+                                            )
+                                            HybridAiPolicy.OnDeviceAvailabilityState.ERROR -> Triple(
+                                                "failed",
+                                                preflight.errorCode ?: "AICORE_CHECK_ERROR",
+                                                "Could not check on-device AI right now.",
+                                            )
+                                            HybridAiPolicy.OnDeviceAvailabilityState.AVAILABLE -> Triple(
+                                                "unavailable",
+                                                "ON_DEVICE_UNAVAILABLE",
+                                                "On-device AI is unavailable right now.",
+                                            )
+                                        }
+                                        Log.i(
+                                            NANO_TAG,
+                                            "analyseText skipped mode=ONLY_ON_DEVICE task=$task " +
+                                                "preflight=${preflight.state.wireValue} errorCode=$errCode",
+                                        )
+                                        withContext(Dispatchers.Main) {
+                                            replySubmitted = true
+                                            result.success(
+                                                mapOf(
+                                                    "schemaVersion" to schemaVersion,
+                                                    "requestId" to requestId,
+                                                    "status" to wireStatus,
+                                                    "inferenceSource" to "UNKNOWN",
+                                                    "errorCode" to errCode,
+                                                    "message" to userMsg,
+                                                ),
+                                            )
+                                        }
+                                        return@executeSingleOperation
+                                    }
+                                    selectedOnDeviceOption = preflight.modelOption ?: OnDeviceModelOption.PREVIEW
+                                    selectedOnDeviceCategory = preflight.modelCategory
+                                    Log.i(
+                                        NANO_TAG,
+                                        "analyseText start mode=ONLY_ON_DEVICE task=$task " +
+                                            "option=$selectedOnDeviceCategory " +
+                                            "model=${resolvedOnDeviceModelName ?: "unknown"}",
+                                    )
+                                }
 
                                 val ai = Firebase.ai(
                                     backend = GenerativeBackend.googleAI(),
@@ -809,7 +1188,7 @@ class MainActivity : FlutterActivity() {
                                             topK = 20,
                                             seed = null,
                                             candidateCount = 1,
-                                            modelOption = OnDeviceModelOption.PREVIEW
+                                            modelOption = selectedOnDeviceOption,
                                         )
                                     )
                                 } else {
@@ -1016,6 +1395,7 @@ class MainActivity : FlutterActivity() {
                             }
 
                             // Execute strictly once via shared policy guard; never retry pre-output failures.
+                            val generationStartedMs = System.currentTimeMillis()
                             HybridAiPolicy.executeSingleGenerationAttempt(
                                 cloudConsent = cloudConsent,
                                 requestedMode = requestedMode,
@@ -1026,27 +1406,42 @@ class MainActivity : FlutterActivity() {
                                     collectStream(enableThoughts)
                                 }
                             )
+                            val elapsedMs = System.currentTimeMillis() - generationStartedMs
 
                             val responseText = answerBuilder.toString().trim().ifEmpty { "{}" }
                             val actualSource = HybridAiPolicy.mapInferenceSource(lastInferenceSource)
                             val finalThoughtSummary = thoughtBuilder.toString().trim().ifEmpty { null }
                             val finalSignature = signatures.lastOrNull()
 
+                            if (actualSource == "ON_DEVICE" || inferenceMode == InferenceMode.ONLY_ON_DEVICE) {
+                                Log.i(
+                                    NANO_TAG,
+                                    "analyseText complete task=$task inferenceSource=$actualSource " +
+                                        "option=$selectedOnDeviceCategory " +
+                                        "model=${resolvedOnDeviceModelName ?: "unknown"} durationMs=$elapsedMs",
+                                )
+                            } else {
+                                Log.i(
+                                    TAG,
+                                    "analyseText complete task=$task inferenceSource=$actualSource durationMs=$elapsedMs",
+                                )
+                            }
+
                             pushStreamEvent(
                                 stage = "structured_output_received",
-                                label = "Structured response received — validating quotes",
+                                label = "Structured response received, validating quotes",
                                 sourceStr = actualSource
                             )
 
                             val jsonOutput = try {
-                                val cleaned = responseText
-                                    .removePrefix("```json")
-                                    .removePrefix("```")
-                                    .removeSuffix("```")
-                                    .trim()
-                                val jsonObj = JSONObject(cleaned)
+                                val extracted = HybridAiPolicy.extractJsonObject(responseText) ?: responseText
+                                val jsonObj = JSONObject(extracted)
                                 toMap(jsonObj)
                             } catch (e: Exception) {
+                                Log.w(
+                                    if (actualSource == "ON_DEVICE") NANO_TAG else TAG,
+                                    "structured output fallback to rawText (source=$actualSource error=${e.javaClass.simpleName})",
+                                )
                                 mapOf("rawText" to responseText)
                             }
 
@@ -1075,6 +1470,12 @@ class MainActivity : FlutterActivity() {
                                             ce is HybridAiPolicy.AnalysisTimeoutCancellationException ||
                                             ce.cause is TimeoutCancellationException ||
                                             ce.cause is HybridAiPolicy.AnalysisTimeoutCancellationException)
+                                if (isTimeout) {
+                                    Log.w(
+                                        if (resolvedInferenceMode == InferenceMode.ONLY_ON_DEVICE) NANO_TAG else TAG,
+                                        "analyseText timed out mode=$resolvedInferenceMode task=$task",
+                                    )
+                                }
                                 if (!replySubmitted) {
                                     withContext(NonCancellable + Dispatchers.Main) {
                                         replySubmitted = true
@@ -1082,7 +1483,7 @@ class MainActivity : FlutterActivity() {
                                             result.error(
                                                 if (isTimeout) "TIMED_OUT" else "CANCELLED",
                                                 if (isTimeout) {
-                                                    "Cloud AI timed out before completing."
+                                                    HybridAiPolicy.timeoutErrorMessage(resolvedInferenceMode)
                                                 } else {
                                                     "Analysis cancelled."
                                                 },
@@ -1095,10 +1496,11 @@ class MainActivity : FlutterActivity() {
                                 }
                             },
                             onFailure = { info, _ ->
+                                val logTag = if (resolvedInferenceMode == InferenceMode.ONLY_ON_DEVICE) NANO_TAG else TAG
                                 if (info.isUnavailable) {
-                                    Log.i(TAG, "On-device model unavailable on this hardware/emulator; prompting user choice.")
+                                    Log.i(logTag, "analyseText unavailable mode=$resolvedInferenceMode code=${info.errorCode} status=${info.status}")
                                 } else {
-                                    Log.w(TAG, "Inference note (code=${info.errorCode}, status=${info.status})")
+                                    Log.w(logTag, "analyseText failure mode=$resolvedInferenceMode code=${info.errorCode} status=${info.status}")
                                 }
                                 withContext(Dispatchers.Main) {
                                     replySubmitted = true

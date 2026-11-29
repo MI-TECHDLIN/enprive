@@ -66,22 +66,59 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen>
     with WidgetsBindingObserver {
   bool _isCheckingModel = false;
-  bool? _lastCheckWasOnDeviceReady;
+  DeviceCapability? _liveCapability;
+  StreamSubscription<ModelDownloadProgressEvent>? _downloadProgressSub;
   UsageAccessState _usageAccessState = UsageAccessState.denied;
   QuickSettingsTileStatus? _tileStatus;
 
   CompanionBridge get _companion =>
       widget.companionBridge ?? CompanionBridge();
 
+  DeviceCapability? get _effectiveCapability =>
+      _liveCapability ?? widget.capability;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _liveCapability = widget.capability;
+    _downloadProgressSub = widget.bridge.modelDownloadEvents.listen(
+      _handleModelDownloadEvent,
+    );
     unawaited(_refreshCompanionStatuses());
+    if (widget.capability == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          widget.onRefreshCapability();
+        }
+      });
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant SettingsScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.bridge != widget.bridge) {
+      final prevSub = _downloadProgressSub;
+      if (prevSub != null) {
+        unawaited(prevSub.cancel());
+      }
+      _downloadProgressSub = widget.bridge.modelDownloadEvents.listen(
+        _handleModelDownloadEvent,
+      );
+    }
+    if (oldWidget.capability != widget.capability &&
+        widget.capability != null) {
+      _liveCapability = widget.capability;
+    }
   }
 
   @override
   void dispose() {
+    final sub = _downloadProgressSub;
+    if (sub != null) {
+      unawaited(sub.cancel());
+    }
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -90,7 +127,32 @@ class _SettingsScreenState extends State<SettingsScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       unawaited(_refreshCompanionStatuses());
+      widget.onRefreshCapability();
     }
+  }
+
+  void _handleModelDownloadEvent(ModelDownloadProgressEvent event) {
+    if (!mounted) return;
+    final base =
+        _effectiveCapability ??
+        DeviceCapability(
+          isSupported:
+              event.status == ModelDownloadStatus.available ||
+              event.status == ModelDownloadStatus.downloadable ||
+              event.status == ModelDownloadStatus.downloading,
+          modelStatus: event.status,
+          modelCategory: event.modelCategory,
+          modelName: event.modelName,
+          downloadProgressPercent: event.downloadProgressPercent,
+          bytesDownloaded: event.bytesDownloaded,
+          bytesToDownload: event.bytesToDownload,
+          errorCode: event.errorCode,
+          apiLevel: 0,
+          userMessage: '',
+        );
+    setState(() {
+      _liveCapability = base.applyDownloadEvent(event);
+    });
   }
 
   Future<void> _refreshCompanionStatuses() async {
@@ -188,16 +250,14 @@ class _SettingsScreenState extends State<SettingsScreen>
     final updated = await PrivateReadinessSheet.show(
       context,
       bridge: widget.bridge,
-      initialCapability: widget.capability,
+      initialCapability: _effectiveCapability,
     );
     widget.onRefreshCapability();
     if (!mounted) return;
     setState(() {
       _isCheckingModel = false;
       if (updated != null) {
-        _lastCheckWasOnDeviceReady =
-            updated.isSupported &&
-            updated.modelStatus == ModelDownloadStatus.available;
+        _liveCapability = updated;
       }
     });
   }
@@ -254,11 +314,10 @@ class _SettingsScreenState extends State<SettingsScreen>
           final surfaces = context.enpriveSurfaces;
           final semantics = context.enpriveSemantics;
 
-          final cap = widget.capability;
-          final isReady =
+          final cap = _effectiveCapability;
+          final effectiveReady =
               cap?.isSupported == true &&
               cap?.modelStatus == ModelDownloadStatus.available;
-          final effectiveReady = _lastCheckWasOnDeviceReady ?? isReady;
 
           final prefRows = <Widget>[
             SwitchListTile.adaptive(
@@ -461,7 +520,17 @@ class _SettingsScreenState extends State<SettingsScreen>
                             ),
                           ],
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 14),
+                        _buildOnDeviceAiStatusRow(
+                          context: context,
+                          l10n: l10n,
+                          m3e: m3e,
+                          scheme: scheme,
+                          surfaces: surfaces,
+                          semantics: semantics,
+                          capability: cap,
+                        ),
+                        const SizedBox(height: 14),
                         EnpriveTactileButton(
                           label: _isCheckingModel
                               ? l10n.statusChecking
@@ -630,6 +699,160 @@ class _SettingsScreenState extends State<SettingsScreen>
             body: scrollBody,
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildOnDeviceAiStatusRow({
+    required BuildContext context,
+    required AppLocalizations l10n,
+    required M3EThemeData m3e,
+    required M3EColorScheme scheme,
+    required EnpriveSurfaceTokens surfaces,
+    required EnpriveSemanticColors semantics,
+    required DeviceCapability? capability,
+  }) {
+    final reducedMotion = EnpriveMotionTokens.isReducedMotion(context);
+    final isChecking = _isCheckingModel || capability == null;
+    final status = capability?.modelStatus;
+    final progressPercent = capability?.downloadProgressPercent;
+    final isDownloading =
+        !isChecking && status == ModelDownloadStatus.downloading;
+    final isReady =
+        !isChecking &&
+        capability.isSupported &&
+        status == ModelDownloadStatus.available;
+    final isDownloadable =
+        !isChecking && status == ModelDownloadStatus.downloadable;
+    final isError = !isChecking && status == ModelDownloadStatus.failed;
+
+    final String statusText;
+    final IconData statusIcon;
+    final Color iconBg;
+    final Color iconFg;
+    final Color statusTextColor;
+
+    if (isChecking) {
+      statusText = l10n.onDeviceAiStatusChecking;
+      statusIcon = LucideIcons.loaderCircle;
+      iconBg = semantics.onDevice.background;
+      iconFg = semantics.onDevice.foreground;
+      statusTextColor = scheme.onSurface;
+    } else if (isReady) {
+      statusText = l10n.onDeviceAiStatusReady;
+      statusIcon = LucideIcons.circleCheck;
+      iconBg = semantics.noConcern.background;
+      iconFg = semantics.noConcern.foreground;
+      statusTextColor = semantics.noConcern.foreground;
+    } else if (isDownloading) {
+      statusText = progressPercent != null
+          ? l10n.onDeviceAiStatusDownloadingPercent(progressPercent)
+          : l10n.onDeviceAiStatusDownloading;
+      statusIcon = LucideIcons.download;
+      iconBg = semantics.onDevice.background;
+      iconFg = semantics.onDevice.foreground;
+      statusTextColor = semantics.onDevice.foreground;
+    } else if (isDownloadable) {
+      statusText = l10n.onDeviceAiStatusDownloadable;
+      statusIcon = LucideIcons.wifi;
+      iconBg = semantics.onDevice.background;
+      iconFg = semantics.onDevice.foreground;
+      statusTextColor = scheme.onSurface;
+    } else if (isError) {
+      statusText = l10n.onDeviceAiStatusError;
+      statusIcon = LucideIcons.circleAlert;
+      iconBg = semantics.reviewRecommended.background;
+      iconFg = semantics.reviewRecommended.foreground;
+      statusTextColor = semantics.reviewRecommended.foreground;
+    } else {
+      statusText = l10n.onDeviceAiStatusUnsupported;
+      statusIcon = LucideIcons.shieldCheck;
+      iconBg = scheme.surfaceContainerHigh;
+      iconFg = scheme.onSurfaceVariant;
+      statusTextColor = scheme.onSurface;
+    }
+
+    return Semantics(
+      key: const Key('settings_on_device_ai_status_row'),
+      container: true,
+      excludeSemantics: true,
+      liveRegion: isChecking || isDownloading,
+      label:
+          '${l10n.onDeviceAiStatusSemantics(statusText)}. '
+          '${l10n.onDeviceAiStatusExplanation}',
+      child: Container(
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 14, 12),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: surfaces.hairlineBorder),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ExcludeSemantics(
+              child: Container(
+                width: 36,
+                height: 36,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: iconBg,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(statusIcon, size: 18, color: iconFg),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.onDeviceAiStatusLabel,
+                    style: m3e.typeScale.labelLarge.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: scheme.onSurface,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    statusText,
+                    key: const Key('settings_on_device_ai_status_text'),
+                    style: m3e.typeScale.bodyMedium.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: statusTextColor,
+                      height: 1.35,
+                    ),
+                  ),
+                  if (isDownloading) ...[
+                    const SizedBox(height: 8),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(999),
+                      child: LinearProgressIndicator(
+                        key: const Key('settings_on_device_ai_progress_bar'),
+                        value: progressPercent != null
+                            ? progressPercent / 100.0
+                            : (reducedMotion ? 0.5 : null),
+                        minHeight: 6,
+                        backgroundColor: scheme.surfaceContainerHighest,
+                        valueColor: AlwaysStoppedAnimation<Color>(iconFg),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.onDeviceAiStatusExplanation,
+                    key: const Key('settings_on_device_ai_explanation_text'),
+                    style: m3e.typeScale.bodySmall.copyWith(
+                      color: scheme.onSurfaceVariant,
+                      height: 1.35,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
