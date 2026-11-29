@@ -327,7 +327,7 @@ void main() {
             },
             {
               'finding_id': 'f_location',
-              'question': 'This app is certified safe for children — right?',
+              'question': 'This app is certified safe for children, right?',
             },
             {
               'finding_id': 'invented_id_99',

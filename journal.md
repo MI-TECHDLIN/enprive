@@ -13,7 +13,7 @@
 
 ---
 
-## Iteration 14 — "Ask the App Maker" Quote-Locked Inquiry Letter
+## Iteration 65: "Ask the App Maker" Quote-Locked Inquiry Letter (2026-11-29)
 
 - **Date**: 2026-11-29
 - **Branch / Commits**: `fm/enprive-ask-maker` (based on `main` `7176899`)
