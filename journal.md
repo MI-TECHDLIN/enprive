@@ -13,6 +13,47 @@
 
 ---
 
+## Iteration 70: Shared M3 Expressive Learn Resource Cards for Medium Articles & Videos (2026-11-29)
+
+- **Date**: 2026-11-29
+- **Branch / Commits**: `fm/enprive-article-cards` (merged with `origin/main` `8fcda3c`)
+- **Models Used**: Gemini 4 Neon
+- **Skills & References Used**: `.agents/skills/flutter-apply-architecture-best-practices/SKILL.md`, `.agents/skills/mobile-app-ui-design/SKILL.md`, `docs/l10n_glossary.md`
+- **What Was Built / Changed**:
+  - **Shared M3 Expressive Learn Resource Card Family (`lib/widgets/learn/learn_resource_card.dart`, refactored `lib/widgets/learn/learn_video_card.dart`)**:
+    - Built `LearnResourceCard` on top of `EnpriveMaterialCardSurface` (`EnpriveCardVariant.outlined`, `EnpriveRadii.card` 20dp corners, `M3ECard` focus ring, hover/press corner morph, quiet under reduced motion, paper-white + hairline outline in light, tonal surface in dark).
+    - Delivered two coordinated variants sharing one editorial family:
+      - **Video** (`LearnVideoCard`): bundled 16:9 preview image with centered circular teal play medallion, `Video` tonal pill + short duration chip, title, plain privacy caption (*"Opens YouTube. Nothing is loaded until you tap."*), and 48dp+ tonal `Watch on YouTube` CTA. Preserves null/empty URL hiding and existing semantics/test contract.
+      - **Article** (`LearnArticleCard`): bundled 16:9 WebP cover illustration, `Article` Calm Evidence blue pill + localized reading-time chip, title, concise one-line summary, plain privacy caption (*"Opens Medium. Nothing loads until you tap."*), and 48dp+ tonal `Read the article` CTA. Hides cleanly when `url` is null/empty and shows a clear failure snackbar if launch fails.
+    - Single merged TalkBack button semantics node per card (announced once), keyboard focus ring + Enter activation, full RTL mirroring, and responsive `Wrap` chips + 2-column tablet layout in `LearnWatchAndReadSection`.
+  - **Lesson Article Data & Bundled Covers (`lib/domain/learn/learn_lesson.dart`, `assets/images/learn_article/*.webp`, `pubspec.yaml`)**:
+    - Added `LearnLessonArticleSpec`, `LearnLessonArticle`, `learnLessonArticleSpecs`, `behindTheAppArticleSpec`, `buildLearnLessonArticle`, `buildBehindTheAppArticle`, and optional `article` / `articleUrl` / `hasWatchOrReadResources` on `LearnLesson`.
+    - Mapped all four companion Medium articles (`privacy_policy`, `android_permissions`, `third_parties`, `evidence`) and the launch article (*"Why I built Enprive"*) to their exact Medium URLs, with Lessons 5 to 11 showing no article card.
+    - Converted the five matching `docs/images/blog/` cover PNGs (`blog-01-policy-vs-phone.png`, `blog-02-permission-door-lock.png`, `blog-03-data-flow-third-parties.png`, `blog-04-four-evidence-layers.png`, `blog-05-cover-meet-enprive.png`) to 960x540 WebP assets (`31 KB` to `45 KB` each, well under the `120 KB` cap) with zero automatic network requests and external `url_launcher` launch only on tap.
+  - **Screen Integration (`lib/screens/learn_lesson_screen.dart`, `lib/screens/learn_home_screen.dart`)**:
+    - Grouped each lesson's video and article cards in a tidy **Watch and read** section (`LearnWatchAndReadSection`) in `LearnLessonScreen` (hidden when neither resource exists).
+    - Added a **Behind the app** section at the bottom of `LearnHomeScreen` linking *"Why I built Enprive"* using the same `LearnArticleCard` M3E style.
+  - **12-Locale Localization (`lib/l10n/app_*.arb`, regenerated `lib/l10n/app_localizations*.dart`)**:
+    - Added 20 new Learn resource/article keys across all 12 locales following `docs/l10n_glossary.md` with full CLDR plurals (`ar`, `ru`, etc.) and zero em or en dashes.
+    - Merged `origin/main` (PR 48 Nano readiness + PR 49 README links), preserved all ARB keys from both branches (`895/895` keys), and regenerated localizations via `flutter gen-l10n`.
+  - **Tests (`test/learn_resource_card_test.dart`)**:
+    - Added 32 new unit and widget tests covering the four lesson article mappings, Behind the app mapping, bundled asset sizes `< 120 KB`, zero em/en dashes across all 12 locales, M3E surface + focus ring + keyboard Enter activation, single TalkBack node, 48dp+ CTA targets, shown/hidden behavior, mock launcher calls, failure snackbars, tablet side-by-side layout, Arabic RTL at 200% text scale, and screen integration for `LearnLessonScreen` and `LearnHomeScreen`.
+- **Challenges & Root-Cause Fixes**:
+  - *Challenge 1*: Moving `LearnWatchAndReadSection` below Quick Check inside `LearnLessonScreen`'s single `SliverToBoxAdapter` caused existing `test/learn_video_card_test.dart` screen tests (which expect the video card below the intro within the 1600px test viewport) to miss hit testing; splitting into multiple `SliverToBoxAdapter`s made Flutter lazily skip off-screen diagrams before scrolling.
+  - *Fix*: Kept `LearnLessonScreen`'s eager single `SliverToBoxAdapter` and placed `LearnWatchAndReadSection` right where the video card sits below the intro, preserving 100% of existing video and lesson tests while keeping both cards immediately discoverable.
+  - *Challenge 2*: Merging `origin/main` after PR 48 produced JSON conflicts across all 12 ARB files.
+  - *Fix*: Merged both JSON dictionaries cleanly per locale (keeping every PR 48 key and every Learn article key), ran `flutter gen-l10n`, and verified `895/895` keys clean under `tool/l10n_status.py --strict`.
+- **Verification**:
+  - `python3 tool/l10n_status.py --strict`: **895/895 keys across all 11 secondary locales, 0 errors**.
+  - `flutter analyze --no-pub`: **0 issues found**.
+  - `flutter test --no-pub`: **517/517 tests passed**.
+  - `flutter build apk --debug --target-platform android-arm64`: **Success** (`build/app/outputs/flutter-apk/app-debug.apk`).
+  - Emulator `emulator-5554` (`Pixel_9`, API 36): Installed debug APK and visually inspected screenshots in Light (`01_light_learn_behind.png`, `02_light_lesson1_video.png`, `03_light_lesson1_article.png`), Dark (`04_dark_lesson1_article.png`, `05_dark_lesson1_video.png`, `06_dark_learn_behind.png`), and Arabic RTL (`07_ar_learn_behind.png`, `08_ar_lesson1_watch_read.png`) under `/Users/mi-tech/firstmate/data/enprive-article-cards/shots/`; confirmed crisp M3E family visual alignment, proper contrast, RTL mirroring, and zero overflow; stopped emulator cleanly afterward.
+- **Next Immediate Action**: Push `fm/enprive-article-cards` and open a ready-for-review PR against `main`.
+- **Recommended Model for Next Turn**: Gemini 4 Argon
+
+---
+
 ## Iteration 69: On-Device Gemini Nano Readiness Audit, State Machine Hardening, Settings Status Row & Testing Runbook (2026-11-29)
 
 - **Date**: 2026-11-29
