@@ -24,6 +24,8 @@ The signed Android build of **Enprive 1.0.0** is ready to download from the [Git
 
 ## See the app
 
+Watch the 3 minute demo: https://youtu.be/znzfDOz9GXA
+
 All screenshots come from the Android emulator (`Pixel_9`) using a made-up demo app (`SunnyMath`) and pasted synthetic policy text. No real app lists, personal data, or tokens are shown.
 
 <table>
@@ -50,8 +52,6 @@ All screenshots come from the Android emulator (`Pixel_9`) using a made-up demo 
 </table>
 
 Want to watch the four short lesson videos or read the five companion articles? Jump to [Watch and read](#watch-and-read) below.
-
-<!-- Demo video: coming soon -->
 
 ---
 
@@ -96,6 +96,7 @@ Short videos and plain-language articles on how privacy policies and phone permi
 
 ### Videos
 
+- Watch the 3 minute demo: https://youtu.be/znzfDOz9GXA
 - [Lesson 1: What a privacy policy is](https://youtu.be/IRBUYB0n4-w)
 - [Lesson 2: Android permissions explained](https://www.youtube.com/watch?v=M_fX4B4PPks)
 - [Lesson 3: Who else gets your child's app data](https://youtu.be/yl2288TkOLE)
@@ -292,6 +293,8 @@ Release signing keys (`android/key.properties`), private keystores, and Firebase
 ---
 
 ## For hackathon judges (#BuildHybridAI 2026)
+
+Watch the 3 minute demo: https://youtu.be/znzfDOz9GXA
 
 To try it in two minutes, tap **Paste terms or URL** on the Check tab and paste this made-up example policy:
 
