@@ -12,6 +12,16 @@ Enprive is a calm Android privacy companion built for **Google #BuildHybridAI 20
 
 ---
 
+## Try it
+
+The signed Android build of **Enprive 1.0.0** is ready to download from the [GitHub Releases page](https://github.com/MI-TECHDLIN/enprive/releases/tag/v1.0.0) ([download `enprive-1.0.0-release.apk`](https://github.com/MI-TECHDLIN/enprive/releases/download/v1.0.0/enprive-1.0.0-release.apk)).
+
+- **Requirements:** Android 8.0 or newer. It has been tested on an Android 16 emulator and not yet on a physical phone.
+- **What works in the downloaded APK:** Cloud checks are protected by Google Play Integrity, so they work only on a copy installed from Google Play. A sideloaded APK uses the on-device scanner and shows a clear message when cloud is unavailable. If you have a Gemini Nano phone and want to try on-device AI, see [`docs/gemini-nano-testing.md`](docs/gemini-nano-testing.md).
+- **Verify the download (SHA-256):** `da374d847f38a00f7750e947f1257e56dbcfe258adbcf47b66a219eb31746517`
+
+---
+
 ## See the app
 
 All screenshots come from the Android emulator (`Pixel_9`) using a made-up demo app (`SunnyMath`) and pasted synthetic policy text. No real app lists, personal data, or tokens are shown.
@@ -222,7 +232,7 @@ All hackathon features are merged on `main`, and the next goal is to bring Enpri
 
 Before Enprive goes live on Google Play, these steps still need to be completed and verified:
 
-1. **Signed release build and Firebase fingerprint.** `android/app/build.gradle.kts` is already wired to read release signing credentials from `android/key.properties` or `ENPRIVE_RELEASE_*` environment variables (and currently builds unsigned when those credentials are not set). Next is generating and safely storing the upload keystore, producing a signed release App Bundle, and registering the release and Play App Signing SHA-256 certificate fingerprints in Firebase.
+1. **Play App Bundle and Firebase fingerprints.** A signed release APK is already published on the [GitHub Releases page](https://github.com/MI-TECHDLIN/enprive/releases/tag/v1.0.0), and `android/app/build.gradle.kts` is wired to read release signing credentials from `android/key.properties` or `ENPRIVE_RELEASE_*` environment variables. For Google Play, the next steps are producing a signed release App Bundle and registering the release and Play App Signing SHA-256 certificate fingerprints in Firebase.
 2. **Play Integrity for App Check on the release build.** Release and debug App Check installers are already separated in source sets: the debug provider stays strictly in `android/app/src/debug/` for debug builds only, while `android/app/src/release/` wires Play Integrity with no debug provider bundled. Next is linking Google Play Console to Firebase App Check and verifying live Play Integrity tokens on a signed release build running on real hardware.
 3. **Play Console listing, Data safety form, and public privacy policy.** Write the plain-language Google Play store listing, complete the Play Console Data safety declaration accurately (reflecting local-only app inspection and optional per-check consented cloud summaries), and publish a public privacy policy page for Enprive itself.
 4. **Staged rollout: internal testing, then closed testing, then production.** Ship first to an internal testing track to verify signing, installation, updates, and Play Integrity; then open a closed testing track with invited parents and teachers to catch rough edges on real phones before promoting to production.
