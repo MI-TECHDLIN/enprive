@@ -13,6 +13,26 @@
 
 ---
 
+## Iteration 72: Signed Release APK Verification, Emulator Smoke Test & Draft GitHub Release (2026-11-30)
+
+- **Date**: 2026-11-30
+- **Branch / Commits**: `fm/enprive-release-apk` (APK built from `main` `b307575`; `main` then advanced to `631ab05` with docs only, so the APK matches `631ab05`)
+- **Models Used**: Claude Opus 5.5
+- **What Was Built / Changed** (journal only; no app code modified):
+  - Built the signed universal release APK (`flutter build apk --release`, R8 minify + resource shrink) using the `ENPRIVE_RELEASE_*` signing environment read by `android/app/build.gradle.kts`.
+  - Verified the artifact: v2 signature with the release certificate (SHA-256 `8a7819e0a79b74fa338e8abcd9b9828ecb5c4f1b0ca94836a49e827e27508f21`), `com.mitechdlin.enprive` 1.0.0 (1), minSdk 26, targetSdk 36, APK SHA-256 `da374d847f38a00f7750e947f1257e56dbcfe258adbcf47b66a219eb31746517`, no `DebugAppCheckProviderFactory` or `com.google.firebase.appcheck.debug` classes, release installer assigns `PlayIntegrityAppCheckProvider`, not debuggable, no cleartext or network security config, only the normal public Firebase config.
+  - Created a DRAFT GitHub release `Enprive 1.0.0 (hackathon build)` (tag `v1.0.0-hackathon` on publish, target `631ab05`) with the APK and its SHA-256 file.
+- **Verification** (emulator only, `Pixel_9`, API 36, sideloaded release build):
+  - PASS: cold start (2.8 s), onboarding, pasted synthetic policy with `[EMAIL]` redaction on the consent sheet, offline scanner with network disabled, Ask the app maker draft, Learn Lesson 1 video (YouTube) and article (Medium) cards, Settings On-device AI row (not supported), Arabic RTL and back.
+  - Cloud path: Play Integrity token is rejected for a non Play install (`ServerException`), and the app falls back to the on-device result with the "The cloud check could not finish" banner and a retry action; no crash.
+- **Challenges & Root-Cause Fixes**:
+  - `adb shell input text` dropped characters after roughly 200 characters on a single call; appending the remainder in short chunks restored the full synthetic policy (same root cause noted in Iteration 71).
+- **Follow-ups (not blocking)**: cloud fallback banner is below the fold on the result screen; Lesson 1 video thumbnail has the play button over its baked in title and still shows "Lesson 1 of 8"; onboarding screen 1 shows a back arrow.
+- **Next Immediate Action**: Owner reviews and publishes the draft release; Play Console internal testing track to exercise Play Integrity and the cloud path end to end.
+- **Recommended Model for Next Turn**: Claude Opus 5.5
+
+---
+
 ## Iteration 71: README In-App Visual Tour & Post-Hackathon Google Play Launch Plan (2026-11-30)
 
 - **Date**: 2026-11-30
