@@ -13,6 +13,23 @@
 
 ---
 
+## Iteration 74: Devpost Gallery Images in docs/images/devpost (2026-11-30)
+
+- **Date**: 2026-11-30
+- **Branch / Commits**: `fm/enprive-devpost-gallery` (based on `main` `04d9e1e`)
+- **Models Used**: Claude Opus 5.5
+- **What Was Built / Changed** (docs only; no app code modified):
+  - Added the nine finished Devpost gallery images (1500x1000 PNG, demo data only) as `docs/images/devpost/01-home.png`, `02-consent.png`, `03-result.png`, `04-quote.png`, `05-ask-maker.png`, `06-alerts.png`, `07-learn.png`, `08-phone-first-ai.png` and `09-languages.png`, so the #BuildHybridAI 2026 submission gallery is versioned with the project.
+- **Challenges & Root-Cause Fixes**: None.
+- **Verification**:
+  - Checked all nine files are 1500x1000 PNGs and spot checked them visually for demo data only (SunnyMath demo app, `privacy@sunnymath-demo.org`).
+  - Verified zero em dashes (`\u2014`) and zero en dashes (`\u2013`) in this `journal.md` entry.
+  - Docs only; no Dart, Kotlin, or Gradle files modified.
+- **Next Immediate Action**: Merge the ready PR once checks are green.
+- **Recommended Model for Next Turn**: Claude Opus 5.5
+
+---
+
 ## Iteration 73: Link v1.0.0 Signed Release APK in README (2026-11-30)
 
 - **Date**: 2026-11-30
