@@ -13,6 +13,25 @@
 
 ---
 
+## Iteration 73: Link v1.0.0 Signed Release APK in README (2026-11-30)
+
+- **Date**: 2026-11-30
+- **Branch / Commits**: `fm/enprive-readme-release` (based on `main` `f0ee959`)
+- **Models Used**: Gemini 4 Neon
+- **What Was Built / Changed** (docs only; no app code modified):
+  - Added a `## Try it` section near the top of `README.md` linking to the published `v1.0.0` GitHub Release page (`https://github.com/MI-TECHDLIN/enprive/releases/tag/v1.0.0`) and direct signed APK download (`https://github.com/MI-TECHDLIN/enprive/releases/download/v1.0.0/enprive-1.0.0-release.apk`).
+  - Noted Android 8.0+ support, honest emulator-only testing status (Android 16 emulator, not yet tested on a physical phone), Play Integrity cloud limitation on sideloaded APKs (falls back to the on-device scanner with a clear message), link to `docs/gemini-nano-testing.md`, and the APK SHA-256 checksum (`da374d847f38a00f7750e947f1257e56dbcfe258adbcf47b66a219eb31746517`).
+  - Updated item 1 under `### Launch on Google Play` in `README.md` so it accurately reflects that a signed release APK is already published on GitHub while a Play App Bundle and Play Console listing remain to be done.
+- **Challenges & Root-Cause Fixes**: None.
+- **Verification**:
+  - Verified both the release page URL and direct APK download URL resolve with HTTP 200 via `curl -sIL`.
+  - Verified zero em dashes (`\u2014`) and zero en dashes (`\u2013`) in `README.md` and this `journal.md` entry.
+  - Docs only; no Dart, Kotlin, or Gradle files modified.
+- **Next Immediate Action**: Push `fm/enprive-readme-release` and open a ready-for-review PR against `main`.
+- **Recommended Model for Next Turn**: Claude Opus 5.5
+
+---
+
 ## Iteration 72: Signed Release APK Verification, Emulator Smoke Test & Draft GitHub Release (2026-11-30)
 
 - **Date**: 2026-11-30
