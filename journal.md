@@ -13,6 +13,8 @@
 
 ---
 
+## Iteration 75: Link the 3 minute hackathon demo video (https://youtu.be/znzfDOz9GXA) in README (2026-11-30)
+
 ## Iteration 74: Devpost Gallery Images in docs/images/devpost (2026-11-30)
 
 - **Date**: 2026-11-30
